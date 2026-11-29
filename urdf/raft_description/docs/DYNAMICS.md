@@ -9,7 +9,7 @@ carry the full tensor, off-diagonal terms included.
 
 | Link | Mass (g) | COM in the link frame (mm) |
 |---|---:|---|
-| `base_link` | 87.76 | -7.30, -0.42, 10.52 |
+| `base_link` | 216.90 | -13.00, 1.06, -9.59 |
 | `shoulder_link` | 43.14 | 6.83, -0.10, 48.72 |
 | `upper_arm_link` | 18.20 | 0.00, -50.00, -23.15 |
 | `forearm_link` | 71.40 | 14.84, 7.44, 2.50 |
@@ -17,7 +17,7 @@ carry the full tensor, off-diagonal terms included.
 | `wrist_2_link` | 35.10 | 4.64, 0.03, 0.48 |
 | `wrist_3_link` | 55.30 | 1.62, 26.17, -45.71 |
 | `trigger_link` | 14.30 | -13.10, 15.20, 12.78 |
-| total | 371.30 | |
+| total | 500.44 | |
 
 ## Status
 

@@ -1,20 +1,20 @@
 {
   "base_link": {
     "source": "meshes/base_link.stl",
-    "triangles": 10668,
+    "triangles": 20326,
     "servos": 1,
     "parts": {
       "structure": {
         "file": "visual/base_link_structure.stl",
-        "triangles": 1862
+        "triangles": 11362
       },
       "motors": {
         "file": "visual/base_link_motors.stl",
-        "triangles": 1638
+        "triangles": 1868
       },
       "fasteners": {
         "file": "visual/base_link_fasteners.stl",
-        "triangles": 7168
+        "triangles": 7096
       }
     }
   },

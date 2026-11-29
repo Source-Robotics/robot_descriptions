@@ -48,14 +48,14 @@
     "crc_and_assets_valid": true
   },
   "raft_mujoco.zip": {
-    "bytes": 3413820,
+    "bytes": 3640897,
     "variants_checked": 1,
     "bodies": 8,
     "geoms": 34,
     "crc_and_assets_valid": true
   },
   "raft_urdf.zip": {
-    "bytes": 3426755,
+    "bytes": 3653779,
     "variants_checked": 1,
     "links": 9,
     "meshes": 34,

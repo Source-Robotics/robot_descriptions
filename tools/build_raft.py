@@ -47,6 +47,15 @@ def partitions():
     return json.loads((SOURCE/'visual/partitions.json').read_text(encoding='utf-8'))
 
 
+def floor_z():
+    """the table the arm stands on: the lowest point of the base's CAD mesh (m). Since the base of 2026-11-29 (a housing
+    for the ESP32-PoE under the old base plate) it lies below the base frame."""
+    data = (SOURCE/'meshes/base_link.stl').read_bytes()
+    n = int.from_bytes(data[80:84], 'little')
+    tri = np.frombuffer(data, dtype=np.dtype([('n', '<f4', 3), ('v', '<f4', (3, 3)), ('a', '<u2')]), count=n, offset=84)
+    return round(float(tri['v'][:, :, 2].min()), 4)
+
+
 def fmt(values):
     return ' '.join(f'{0.0 if abs(x) < 1e-15 else x:.12g}' for x in values)
 
@@ -154,7 +163,8 @@ def write_mjcf(ref, parts, mats, release):
         '  </asset>',
         '  <worldbody>',
         '    <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>',
-        '    <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>',
+        '    <!-- the floor at the base\'s bottom face, the table the arm stands on -->',
+        f'    <geom name="floor" pos="0 0 {floor_z():g}" size="0 0 0.05" type="plane" material="groundplane"/>',
         '  </worldbody>',
         '</mujoco>'])+'\n', encoding='utf-8')
 
