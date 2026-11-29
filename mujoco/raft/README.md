@@ -40,7 +40,7 @@ optional J2 counterbalance; its stiffness 0 means no spring is fitted.
 
 ## Physical properties and current limits
 
-Complete arm mass: **500.4 g**; moving links and trigger: **283.5 g**. Masses, centres of mass
+Complete arm mass: **505.2 g**; moving links and trigger: **288.3 g**. Masses, centres of mass
 and inertias come from the CAD ([dynamics](docs/DYNAMICS.md)); the joint ranges from the measured mechanical stops
 and a CAD sweep ([joint ranges](docs/JOINT_LIMITS.md)). The servos' friction, damping and rotor inertia are
 estimates, not measurements.

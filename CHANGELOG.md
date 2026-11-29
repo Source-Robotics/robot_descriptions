@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-- RAFT's new base: a housing under the old base plate holds the ESP32-PoE, so the arm stands 47 mm lower than the base
-  frame. Imported from RAFT's model reference (RAFT e17e1c7); the base's mesh, visual pieces and mass properties
-  (216.90 g, from the SolidWorks export) change, the kinematics and the moving links do not. RAFT's scene floor and
-  its two pictures sit at the base's bottom face (`build_raft.floor_z`).
+- RAFT's new base, shoulder and upper arm (SolidWorks export of 2026-11-29), imported from RAFT's model reference
+  (RAFT 1f7382b). A housing under the old base plate holds the ESP32-POE2, so the arm stands 47 mm lower than the base
+  frame; the base's mesh, visual pieces and mass properties change (216.90 g), the shoulder (47.30 g) and the upper arm
+  (18.83 g) take their new meshes and mass properties, the kinematics do not change. RAFT's scene floor and its two
+  pictures sit at the base's bottom face (`build_raft.floor_z`).
 
 ## 2.19.0 - 2026-11-06
 
