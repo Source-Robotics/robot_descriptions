@@ -1,6 +1,6 @@
 # Changelog - Source Robotics robot descriptions
 
-## Unreleased
+## 2.19.1 - 2026-11-29
 
 - RAFT's new base, shoulder and upper arm (SolidWorks export of 2026-11-29), imported from RAFT's model reference
   (RAFT 1f7382b). A housing under the old base plate holds the ESP32-POE2, so the arm stands 47 mm lower than the base

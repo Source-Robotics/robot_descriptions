@@ -1,48 +1,48 @@
 {
   "par6_mujoco.zip": {
-    "bytes": 8973474,
+    "bytes": 8973475,
     "variants_checked": 6,
     "grasp_scenes_compiled": 8,
     "crc_and_assets_valid": true
   },
   "par6_urdf.zip": {
-    "bytes": 8956298,
+    "bytes": 8956300,
     "variants_checked": 6,
     "grasp_scenes_compiled": 0,
     "crc_and_assets_valid": true
   },
   "parol6_mujoco.zip": {
-    "bytes": 9118370,
+    "bytes": 9118369,
     "variants_checked": 6,
     "grasp_scenes_compiled": 8,
     "crc_and_assets_valid": true
   },
   "parol6_urdf.zip": {
-    "bytes": 9118103,
+    "bytes": 9118104,
     "variants_checked": 6,
     "grasp_scenes_compiled": 0,
     "crc_and_assets_valid": true
   },
   "msg_mujoco.zip": {
-    "bytes": 2863556,
+    "bytes": 2863557,
     "variants_checked": 2,
     "standalone_gripper": true,
     "crc_and_assets_valid": true
   },
   "msg_urdf.zip": {
-    "bytes": 2873278,
+    "bytes": 2873280,
     "variants_checked": 2,
     "standalone_gripper": true,
     "crc_and_assets_valid": true
   },
   "ssg48_mujoco.zip": {
-    "bytes": 703061,
+    "bytes": 703062,
     "variants_checked": 2,
     "standalone_gripper": true,
     "crc_and_assets_valid": true
   },
   "ssg48_urdf.zip": {
-    "bytes": 717507,
+    "bytes": 717509,
     "variants_checked": 2,
     "standalone_gripper": true,
     "crc_and_assets_valid": true
@@ -55,20 +55,20 @@
     "crc_and_assets_valid": true
   },
   "raft_urdf.zip": {
-    "bytes": 3663070,
+    "bytes": 3663072,
     "variants_checked": 1,
     "links": 9,
     "meshes": 34,
     "crc_and_assets_valid": true
   },
   "par6_moveit_config.zip": {
-    "bytes": 30216,
+    "bytes": 30217,
     "variants_checked": 6,
     "crc_and_assets_valid": true,
     "dependency": "par6_description"
   },
   "parol6_moveit_config.zip": {
-    "bytes": 30018,
+    "bytes": 30020,
     "variants_checked": 6,
     "crc_and_assets_valid": true,
     "dependency": "parol6_description"
