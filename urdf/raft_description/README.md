@@ -37,7 +37,7 @@ servos' current control; the native MuJoCo package has the torque actuators.
 
 ## Physical properties and current limits
 
-Complete arm mass: **371.3 g**; moving links and trigger: **283.5 g**. Masses, centres of mass
+Complete arm mass: **505.2 g**; moving links and trigger: **288.3 g**. Masses, centres of mass
 and inertias come from the CAD ([dynamics](docs/DYNAMICS.md)); the joint ranges from the measured mechanical stops
 and a CAD sweep ([joint ranges](docs/JOINT_LIMITS.md)). The servos' friction, damping and rotor inertia are
 estimates, not measurements.

@@ -1,5 +1,13 @@
 # Changelog - Source Robotics robot descriptions
 
+## 2.19.1 - 2026-11-29
+
+- RAFT's new base, shoulder and upper arm (SolidWorks export of 2026-11-29), imported from RAFT's model reference
+  (RAFT 1f7382b). A housing under the old base plate holds the ESP32-POE2, so the arm stands 47 mm lower than the base
+  frame; the base's mesh, visual pieces and mass properties change (216.90 g), the shoulder (47.30 g) and the upper arm
+  (18.83 g) take their new meshes and mass properties, the kinematics do not change. RAFT's scene floor and its two
+  pictures sit at the base's bottom face (`build_raft.floor_z`).
+
 ## 2.19.0 - 2026-11-06
 
 - Added RAFT, the teleoperation leader arm for PAR6: `mujoco/raft` and `urdf/raft_description`, with PAR6's joint names,

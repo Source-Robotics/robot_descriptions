@@ -8,8 +8,8 @@ authors:
   - given-names: Petar
     family-names: Crnjak
 abstract: "URDF and MuJoCo models, meshes and generation tools for the Source Robotics arms and grippers, each robot with its end-effector configurations, ready for simulation."
-version: v2.19.0
-date-released: 2026-11-06
+version: v2.19.1
+date-released: 2026-11-29
 repository-code: https://github.com/Source-Robotics/robot_descriptions
 url: https://github.com/Source-Robotics/robot_descriptions
 license:

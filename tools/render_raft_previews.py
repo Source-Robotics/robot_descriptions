@@ -11,10 +11,14 @@ Both use the model's palette colours. Run python tools/build.py --models-only af
     python tools/render_raft_previews.py
 """
 from pathlib import Path
+import sys
 
 import mujoco
 import numpy as np
 from PIL import Image, ImageFilter
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # isolated (-I) mode
+from build_raft import floor_z                               # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MUJOCO = ROOT/'mujoco/raft'
@@ -52,7 +56,7 @@ def hero(out):
   <worldbody>
     <light name="key" pos="0 0 1.4" dir="0 0 -1" directional="true" castshadow="true" diffuse="0.55 0.55 0.55" specular="0.3 0.3 0.3"/>
     <light pos="0.8 -0.8 0.6" dir="-0.6 0.6 -0.4" directional="true" castshadow="false" diffuse="0.18 0.18 0.2" specular="0.1 0.1 0.1"/>
-    <geom name="hero_floor" type="plane" size="4 4 0.01" material="hero_floor" contype="0" conaffinity="0"/>
+    <geom name="hero_floor" type="plane" pos="0 0 {floor_z():g}" size="4 4 0.01" material="hero_floor" contype="0" conaffinity="0"/>
   </worldbody>
 </mujoco>"""
     tmp = MUJOCO / "_hero_scene.xml"                   # next to raft.xml: MuJoCo resolves meshdir from the top file
