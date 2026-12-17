@@ -8,6 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from apply_arm_limits import load as arm_limits
 from moveit_support.model_config import ARM_JOINTS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,20 +49,13 @@ def rigid_collision_pairs(root):
 
 
 def profile_data(family, root):
-    reference = json.loads((ROOT/'source/dynamics/rcb_reference.json').read_text())
     bounds = {}
-    for index, name in enumerate(ARM_JOINTS):
-        joint = root.find(f'joint[@name="{name}"]')
-        if family == 'par6':
-            limits = reference['variants']['flange']['software_joint_limits_rad']
-            offset = reference['rcb_from_mj_offset_rad'][index]
-            bounds[name] = [float(limits[0][index]-offset), float(limits[1][index]-offset)]
-        else:
-            limit = joint.find('limit')
-            bounds[name] = [float(limit.get('lower')), float(limit.get('upper'))]
+    for name in ARM_JOINTS:
+        limit = root.find(f'joint[@name="{name}"]/limit')
+        bounds[name] = [float(limit.get('lower')), float(limit.get('upper'))]
     gripper = root.find('joint[@name="left_finger_joint"]') is not None
     initial = dict.fromkeys(ARM_JOINTS, 0.)
-    states = {'home': dict(initial), 'ready': dict(zip(ARM_JOINTS, [0., -.4, .6, 0., .5, 0.]))}
+    states = {name: dict(zip(ARM_JOINTS, angles)) for name, angles in arm_limits()['poses'].items()}
     if gripper:
         for name in ['left_finger_joint', 'right_finger_joint']:
             limit = root.find(f'joint[@name="{name}"]/limit')
@@ -83,8 +77,7 @@ def profile_data(family, root):
         mimic = root.find('joint[@name="right_finger_joint"]/mimic')
         initial['right_finger_joint'] = opened*float(mimic.get('multiplier', '1'))+float(mimic.get('offset', '0'))
     return dict(family=family, has_gripper=gripper, tcp='tcp', position_limits=bounds,
-                position_limit_source='Captured RCB limits minus RCB/package angle offsets' if family == 'par6'
-                    else 'Maintained PAROL6 URDF finite ranges, including the stored J6 range',
+                position_limit_source="The URDF's soft limits, shared by PAR6 and PAROL6",
                 initial_positions=initial, named_states=states)
 
 
@@ -174,7 +167,7 @@ and pneumatic. `rviz:=false` runs the same planning/execution stack headlessly.
 
 - `config/profiles/*.srdf`: groups, TCP, named poses, collision exemptions.
 - `config/profiles/*.json`: model selection, initial positions and joint ranges.
-- `config/joint_limits.yaml`: editable demo speeds, accelerations and effort placeholders.
+- `config/joint_limits.yaml`: editable demo speeds and accelerations, slower than the robot's limits.
 - `config/kinematics.yaml`: TCP inverse-kinematics solver.
 - `config/ompl*.yaml`: Humble/Jazzy planning pipelines.
 - `config/planning_parameters.yaml`: execution and planning-scene settings.

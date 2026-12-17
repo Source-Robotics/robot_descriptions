@@ -31,6 +31,7 @@ purpose below. Generated JSON records now live in [reports/](../reports/README.m
 | [build_gripper_contacts.py](build_gripper_contacts.py) | Generates the convex finger collision pieces while preserving inertia. |
 | [build_grasp_benches.py](build_grasp_benches.py) | Creates the box/cylinder electric-gripper test fixtures. |
 | [sync_model_dynamics.py](sync_model_dynamics.py) | Applies reference arm mass properties and corrected tool masses to the models. |
+| [apply_arm_limits.py](apply_arm_limits.py) | Writes the shared joint limits, drive values and named poses into every PAR6 and PAROL6 model. |
 | [build_pneumatic.py](build_pneumatic.py) | Splits the original pneumatic assembly into housing/two moving jaws and generates both formats. |
 | [build_parol6.py](build_parol6.py) | Generates PAROL6 from included original CAD exports and shared PAR6 tool/physical data. |
 | [build_standalone_grippers.py](build_standalone_grippers.py) | Exports independent MSG/SSG48 packages from maintained arm-mounted tool subtrees. |
@@ -79,6 +80,7 @@ purpose below. Generated JSON records now live in [reports/](../reports/README.m
 | [jaw_build_common.py](jaw_build_common.py) | Shared jaw-generation helpers. |
 | [ros_urdf.py](ros_urdf.py) | Converts relative URDF mesh references to ROS package URIs. |
 | [import_rcb_reference.py](import_rcb_reference.py) | Explicitly imports a fresh snapshot from a specified RCB checkout. This optional operation needs that external checkout; the normal build does not. |
+| [import_arm_limits.py](import_arm_limits.py) | Reads the arm's limits, drive values and named poses from an RCB checkout into `source/dynamics/arm_limits_and_poses.json`. |
 | [import_raft_reference.py](import_raft_reference.py) | Imports RAFT's model reference and CAD meshes from a RAFT checkout and splits the meshes into visual pieces. Optional, like the RCB import; the normal build does not need the checkout. |
 
 ## ROS support templates

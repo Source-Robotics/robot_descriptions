@@ -40,7 +40,7 @@ def capture(rcb_root,date):
                           'motor_rotor_inertia_kg_m2':float(link.Jm),'gear_ratio':float(link.G)})
         data['variants'][variant]={'tool_name':tool,'links':links,'base_transform':np.asarray(robot.base.A).tolist(),
             'tool_transform':np.asarray(robot.tool.A).tolist(),'gravity_m_s2':np.asarray(robot.gravity).tolist(),
-            'software_joint_limits_rad':np.asarray(robot.qlim).tolist()}
+            }
         for q in [np.asarray(data['rcb_from_mj_offset_rad']),*[rng.uniform(robot.qlim[0],robot.qlim[1]) for _ in range(3)]]:
             checks['cases'].append({'tool_name':tool,'q_rad':q.tolist(),'tcp_pose':np.asarray(robot.fkine(q).A).tolist(),
                 'mass_matrix':np.asarray(robot.inertia(q)).tolist(),'gravity_torque_nm':np.asarray(robot.gravload(q)).tolist()})

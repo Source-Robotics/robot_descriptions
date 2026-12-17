@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_msg_tpu_glue.urdf",
   "snapshot_source": "mujoco/parol6/scene_msg_tpu_glue.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "84a400e692ca5f70893342990ad9951d176a65273ab05f41974850f3d7fd8d48",
-  "native_model_sha256": "a49d2ea730af7134d6ef91c7411f7002dc4b6b772074e668c95eb2a6980f56ba",
+  "urdf_sha256": "f6b44f8fea5b30c9cd198dd4fd7fdedbddbb66358680d2ebc81aa7bb58a3b319",
+  "native_model_sha256": "e6739036db00e0fc87144abbc0f4dc4983b3f5904b816f3d76f5606b435a75ea",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.0009999661146860921,
-      0.00047902784848016046
+      0.0007763927561810522,
+      0.00042237654154076684
     ],
     "dh_urdf": [
-      0.002786978914700188,
-      0.0006786491523869619
+      0.0039209138321250735,
+      0.0008176265292678877
     ],
     "dh_mujoco": [
-      0.002793257962256693,
-      0.0010264355317040539
+      0.0041228169725498615,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

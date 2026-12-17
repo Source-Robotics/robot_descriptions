@@ -3,10 +3,6 @@
   <compiler angle="radian" autolimits="true" meshdir="../assets" />
   <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" />
   <default>
-    <default class="Y">
-      <joint range="-6.28319 6.28319" armature="0.001" damping="25.0" frictionloss="1.5" />
-      <position kp="500" forcerange="-300 300" ctrlrange="-6.28319 6.28319" />
-    </default>
     <default class="MSG_gripper">
       <joint armature="0.1" damping="10.0" frictionloss="0" />
       <position forcerange="-50 50" ctrlrange="-0.0525 0" kp="100" />

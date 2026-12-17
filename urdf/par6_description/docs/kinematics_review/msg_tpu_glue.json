@@ -48,8 +48,8 @@
   "dimension_source": "urdf/par6_description/par6_msg_tpu_glue.urdf",
   "snapshot_source": "mujoco/par6/scene_msg_tpu_glue.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "3ba1f9606a29e99a2ce9763d7d33c7f78db1c8a23862bb3bb9e653c135cba73e",
-  "native_model_sha256": "5d5e678606c66e24453a87707af70718b5b6f9d3613c02d7576606f8d5553f3f",
+  "urdf_sha256": "56ddfff536678bee0ac0cf9ac37a4a25e6b32538f98cf01ea71f6cd45612ba93",
+  "native_model_sha256": "e46315a94141dc74456be0875f3bad9fdb0bf956a5b8d38629a3f5b1798f8a5e",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.0012846189701550454,
-      0.0005473370649163239
+      0.0008064021389102682,
+      0.00042237654154076684
     ],
     "dh_urdf": [
-      0.004992013631332518,
-      0.0008603709662889571
+      0.0040103756917487104,
+      0.0008176265292678877
     ],
     "dh_mujoco": [
-      0.005365866865628705,
-      0.0013500030322907747
+      0.004220252054348116,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

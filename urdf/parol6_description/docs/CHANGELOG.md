@@ -1,5 +1,10 @@
 # PAROL6 description changelog
 
+## Unreleased
+
+- PAR6's joint limits, speeds, torques, drive values and named poses replace those of the original export.
+- Keyframe `parked` is now `park`; `standby`, `dh_reference` and `master` are new.
+
 ## 2.19.1 - 2026-11-03
 
 - Added native ROS 2 installation, RViz display and joint sliders for all six tool profiles.

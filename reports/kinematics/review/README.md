@@ -27,9 +27,9 @@ Each table was evaluated at 128 reproducible poses, including zero and lower/upp
 
 | Comparison | Maximum translation (mm) | Maximum rotation (deg) |
 | --- | ---: | ---: |
-| Actual URDF vs native MuJoCo TCP | 0.004340 | 0.001350 |
-| Ideal standard DH vs actual URDF TCP | 0.005262 | 0.001048 |
-| Ideal standard DH vs native MuJoCo TCP | 0.005366 | 0.001350 |
+| Actual URDF vs native MuJoCo TCP | 0.003147 | 0.001096 |
+| Ideal standard DH vs actual URDF TCP | 0.004010 | 0.000968 |
+| Ideal standard DH vs native MuJoCo TCP | 0.004220 | 0.001096 |
 
 The right-angle DH table approximates the rounded rotations in some exports. Shoulder offset is 23.420721 mm in the flange URDF and 23.421 mm in several tool profiles. These precision differences are retained and their accumulated FK effect is reported above.
 

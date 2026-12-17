@@ -8,6 +8,8 @@ dist/
 tmp/
 .tmp/
 *.log
+# MuJoCo writes its errors here, in the folder a tool is started from.
+MUJOCO_LOG.TXT
 
 # Local downloads of ephemeral CI logs/screenshots; report indexes stay tracked.
 /reports/integration/ros2/

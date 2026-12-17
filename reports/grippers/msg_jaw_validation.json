@@ -2,7 +2,7 @@
   "mujoco_version": "3.3.0",
   "poses_checked": 26,
   "jaw_closing_simulation_steps": 1000,
-  "closing_coupling_error_m": 1.2775938227169159e-05,
+  "closing_coupling_error_m": 1.2210999806590295e-05,
   "unchanged_compiled_arrays": [
     "body_parentid",
     "body_pos",

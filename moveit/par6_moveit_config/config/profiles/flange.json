@@ -4,31 +4,31 @@
   "tcp": "tcp",
   "position_limits": {
     "base_joint": [
-      -2.8647335,
-      2.8647335
+      -2.844887,
+      2.86234
     ],
     "shoulder_joint": [
-      -0.8699371732051033,
-      1.4585298267948965
+      -0.802851,
+      1.43117
     ],
     "elbow_joint": [
-      -1.150326153589793,
-      3.421140846410207
+      -1.151917,
+      3.420845
     ],
     "wrist_1_joint": [
-      -2.6147335,
-      2.5547335
+      -2.617994,
+      2.530727
     ],
     "wrist_2_joint": [
-      -1.73,
-      1.6
+      -1.675516,
+      1.58825
     ],
     "wrist_3_joint": [
-      -3.991592653589793,
-      3.9984073464102066
+      -3.316126,
+      3.316126
     ]
   },
-  "position_limit_source": "Captured RCB limits minus RCB/package angle offsets",
+  "position_limit_source": "The URDF's soft limits, shared by PAR6 and PAROL6",
   "initial_positions": {
     "base_joint": 0.0,
     "shoulder_joint": 0.0,
@@ -46,12 +46,36 @@
       "wrist_2_joint": 0.0,
       "wrist_3_joint": 0.0
     },
-    "ready": {
+    "standby": {
       "base_joint": 0.0,
-      "shoulder_joint": -0.4,
-      "elbow_joint": 0.6,
+      "shoulder_joint": -0.261799,
+      "elbow_joint": -0.261799,
       "wrist_1_joint": 0.0,
-      "wrist_2_joint": 0.5,
+      "wrist_2_joint": -0.698132,
+      "wrist_3_joint": 0.0
+    },
+    "park": {
+      "base_joint": 0.0,
+      "shoulder_joint": -0.767945,
+      "elbow_joint": -1.117011,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": -0.523599,
+      "wrist_3_joint": 0.0
+    },
+    "dh_reference": {
+      "base_joint": 0.0,
+      "shoulder_joint": 0.0,
+      "elbow_joint": 0.0,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": 0.0
+    },
+    "master": {
+      "base_joint": 1.570796,
+      "shoulder_joint": 0.0,
+      "elbow_joint": 0.0,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": 0.0,
       "wrist_3_joint": 0.0
     }
   }

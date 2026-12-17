@@ -316,8 +316,7 @@ retained for provenance and is not part of either runtime distribution.
 
 ## Physical-data warning
 
-The original URDF export supplied zero placeholder joint limits, efforts, and
-velocities. Portable URDF entries therefore represent the six arm axes as
-continuous for visualization and import testing. Those values must be replaced
-with manufacturer-verified PAR6 specifications before hardware control or
-safety/dynamics analysis.
+The arm's joint limits, speeds and torques are the robot's own soft limits
+(docs/LIMITS_AND_POSES.md). The electric grippers' URDF speed and effort limits
+are still zero placeholders. The models are not a safety-rated description of
+the arm.

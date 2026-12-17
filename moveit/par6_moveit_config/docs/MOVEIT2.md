@@ -84,14 +84,16 @@ RViz. It needs no external simulator, `/clock` or joint sliders.
 1. Open the **MotionPlanning** panel and choose the **arm** planning group.
    Its tip is the selected tool's **tcp** frame; changing tools selects the
    matching TCP and collision geometry automatically.
-2. Set **Start State** to the current state. Choose the named **ready** goal,
+2. Set **Start State** to the current state. Choose the named **standby** goal,
    or move/rotate the interactive marker at the TCP.
 3. Click **Plan**. Inspect the preview trajectory, then click **Execute**.
    The mock controllers move the displayed robot along that trajectory.
 4. Select the **gripper** group and choose **open** or **closed**, then plan
    and execute. Only the independent finger is commanded; the opposing finger
    follows its URDF mimic relation. Flange-only has no gripper group/controller.
-5. Return the arm to its named **home** pose when desired.
+5. Return the arm to its named **home** pose when desired. **park**,
+   **dh_reference** and **master** are the robot's other named poses; see
+   [limits and poses](https://github.com/Source-Robotics/robot_descriptions/blob/main/docs/LIMITS_AND_POSES.md).
 
 The translucent orange robot shows the requested goal pose. The solid robot
 shows the current mock-controller state, using the model's normal colors.
@@ -111,21 +113,18 @@ face-contact endpoint. Pneumatic uses its actual endpoints: `open` = 0 and
 
 ## Joint limits and collision checking
 
-The historical PAR6 URDF has continuous arm joints with zero speed/effort
-placeholders. For this planning instance only, those joints become bounded
-revolute joints using the **captured RCB software limits**, converted into the
-package's angle convention by subtracting `rcb_from_mj_offset_rad`. PAROL6
-keeps its own maintained URDF ranges; its stored finite J6 range is also
-enforced for planning. No joint origins, axes, COM, masses, inertia or collision
-shapes are changed. The raw URDFs and MuJoCo models remain unchanged.
+Planning uses the URDF's own position and torque limits: the robot's **soft
+limits**, the same on PAR6 and PAROL6
+([limits and poses](https://github.com/Source-Robotics/robot_descriptions/blob/main/docs/LIMITS_AND_POSES.md)). No joint origins, axes, COM, masses, inertia
+or collision shapes are changed.
 
 `config/profiles/*.json` records the exact position ranges and their source.
 `config/joint_limits.yaml` supplies editable **demo defaults**, currently
-0.5 rad/s and 1 rad/s² for the arm, 0.03 m/s and 0.1 m/s² per finger. These
-rates and effort placeholders are not measured hardware capabilities. MoveIt
-applies trajectory scaling in addition to these maxima.
+0.5 rad/s and 1 rad/s² for the arm, 0.03 m/s and 0.1 m/s² per finger. The arm
+itself is faster: its top speeds are in the URDF and its accelerations on the
+limits page. MoveIt applies trajectory scaling in addition to these maxima.
 Positive URDF effort values are retained; the effort defaults only fill the
-historical zero placeholders. Mock controllers use position commands.
+electric grippers' zero placeholders. Mock controllers use position commands.
 
 SRDF collision exemptions cover links in the **same rigid assembly** and
 directly connected moving assemblies, where bearing/mounting geometry meets.
@@ -166,7 +165,7 @@ time-parameterizes trajectories; it does not validate dynamics or grip force.
 - **No current state / execution unavailable:** stop other displays/demos and
   wait for `joint_state_broadcaster`, `arm_controller` and, if present,
   `gripper_controller` to become active.
-- **No plan:** start from `home`/`ready`, check joint limits, check for collisions
+- **No plan:** start from `home`/`standby`, check joint limits, check for collisions
   and choose a reachable TCP target. A target inside the robot should fail.
 - **KDL root inertia warning:** KDL ignores root-link inertia for its kinematic
   solve. The original base inertial data remains present.

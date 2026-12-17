@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_ssg48_stock.urdf",
   "snapshot_source": "mujoco/parol6/scene_ssg48_stock.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "a373628e2583c389d55a7d005d21275161b236b931b506ebec31b4b2cc97c553",
-  "native_model_sha256": "93e31cee7c308fb2efe3a275704391b75108d03e39114fca999e70b13d5fd958",
+  "urdf_sha256": "ac111e753a47db87052b171f7f8eecddb64299f5134f1b539f27f25a99a2f457",
+  "native_model_sha256": "22b63bb066f1fc7b39f5699187397b81d9c6be2e0e0f50bbe75c9b8775f78e92",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.0008184134951575221,
-      0.0003158890732416561
+      0.0008396607954273156,
+      0.0002947083762344558
     ],
     "dh_urdf": [
-      0.002957400005139312,
-      0.000764121061849683
+      0.003667929633430689,
+      0.0009679095878767852
     ],
     "dh_mujoco": [
-      0.0027382966135150984,
-      0.0010264355317040539
+      0.004085758044110635,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

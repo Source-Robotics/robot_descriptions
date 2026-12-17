@@ -23,7 +23,7 @@ and pneumatic. `rviz:=false` runs the same planning/execution stack headlessly.
 
 - `config/profiles/*.srdf`: groups, TCP, named poses, collision exemptions.
 - `config/profiles/*.json`: model selection, initial positions and joint ranges.
-- `config/joint_limits.yaml`: editable demo speeds, accelerations and effort placeholders.
+- `config/joint_limits.yaml`: editable demo speeds and accelerations, slower than the robot's limits.
 - `config/kinematics.yaml`: TCP inverse-kinematics solver.
 - `config/ompl*.yaml`: Humble/Jazzy planning pipelines.
 - `config/planning_parameters.yaml`: execution and planning-scene settings.

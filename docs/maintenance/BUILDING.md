@@ -130,7 +130,7 @@ from the CAD authoring environment.
 ## Reference data and explicit refresh
 
 `source/dynamics/rcb_reference.json` is a versioned snapshot captured from the
-preferred RCB model. It contains standard-DH geometry, software limits, arm
+preferred RCB model. It contains standard-DH geometry, arm
 mass properties and the captured tool/rotor estimates, with upstream hashes.
 `model_reference.py` evaluates that data using NumPy. Regression fixtures in
 `rcb_reference_checks.json` were recorded from the live runtime and check FK,
@@ -153,6 +153,21 @@ silently update the reference. Do not hand-edit generated
 `rcb_arm_reference.generated.json`; the build recreates it from the snapshot,
 measured masses, mapping and existing model frames.
 
+## Joint limits, drive values and named poses
+
+`source/dynamics/arm_limits_and_poses.json` holds them once for both arms.
+To take over new values from the robot:
+
+```bash
+python tools/import_arm_limits.py --rcb-root /path/to/RCB-Runtime --date YYYY-MM-DD
+python tools/apply_arm_limits.py
+python tools/build_moveit_support.py
+```
+
+All three need only the Python standard library. Review the data diff, update
+the tables in `docs/LIMITS_AND_POSES.md` (a test compares them with the data),
+then run the full build.
+
 ## PAROL6 source and shared model policy
 
 `source/parol6/original` contains the supplied URDF and STL export;
@@ -171,7 +186,7 @@ use PAR6 axes and joint-origin orientations, including J6, and a corrected
 177 mm forearm. `source/parol6/model.json` records the lower-arm origin shift
 and the shorter 50.5 mm flange reference, derived from the CAD housing faces.
 Every flange-relative tool subtree is reused without editing its internals.
-Source joint bounds are converted into these coordinates.
+Joint limits are the ones shared with PAR6, not the export's bounds.
 Mass/COM/tensors and end effectors are inherited from the corresponding PAR6
 format as requested. This includes existing calibration limitations.
 

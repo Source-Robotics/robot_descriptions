@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_pneumatic.urdf",
   "snapshot_source": "mujoco/parol6/scene_pneumatic.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "e0e2fcc587dd8349c896f4520b70b06aa7fc59accccdf1cbfc1e8da8d5f9a0a4",
-  "native_model_sha256": "2a0e2bf87f933c541ce5c767d675c78019d11d16c7c38b001d3bd6338e763aa7",
+  "urdf_sha256": "87055e334c8c8f7ec72909bd1c17f1c57f61ed1b3ab7452ab801e42119314d86",
+  "native_model_sha256": "74bc9ada977795a46ccd000705ca75b66cd48386347da2c95e99bf6a959a8b2d",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.002447459140307898,
-      0.0010264355322815873
+      0.0030499838092301387,
+      0.0010955285333949065
     ],
     "dh_urdf": [
-      2.7143938350477127e-12,
-      1.0843332651977617e-12
+      2.7824259205972887e-12,
+      9.999355341297709e-13
     ],
     "dh_mujoco": [
-      0.0024474591390583078,
-      0.0010264355317040539
+      0.003049983809599058,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

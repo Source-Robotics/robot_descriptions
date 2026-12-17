@@ -9,7 +9,8 @@ base_link is the fixed package root. Public axes and origin orientations now
 match PAR6, including J6. The forearm is corrected to 177 mm; the lower-arm
 mesh origin moves -0.65 mm on local Z and J5 moves to -177 mm. The wrist's
 flange reach is 50.5 mm, matching PAR6 spacing against the shorter housing.
-Source joint types are retained and bounds converted.
+Joint types, limits, speeds and torques are PAR6's, not the export's
+(docs/LIMITS_AND_POSES.md).
 New PAR6 and PAROL6 package angles are identical. When migrating trajectories
 from the old 2.9.0 raw-export convention, negate joints 3 through 6 once.
 The original source URDF remains unchanged for reference.

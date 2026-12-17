@@ -1,24 +1,24 @@
 {
   "par6_mujoco.zip": {
-    "bytes": 8973475,
+    "bytes": 9024487,
     "variants_checked": 6,
     "grasp_scenes_compiled": 8,
     "crc_and_assets_valid": true
   },
   "par6_urdf.zip": {
-    "bytes": 8956300,
+    "bytes": 9006803,
     "variants_checked": 6,
     "grasp_scenes_compiled": 0,
     "crc_and_assets_valid": true
   },
   "parol6_mujoco.zip": {
-    "bytes": 9118369,
+    "bytes": 9148364,
     "variants_checked": 6,
     "grasp_scenes_compiled": 8,
     "crc_and_assets_valid": true
   },
   "parol6_urdf.zip": {
-    "bytes": 9118104,
+    "bytes": 9147758,
     "variants_checked": 6,
     "grasp_scenes_compiled": 0,
     "crc_and_assets_valid": true
@@ -62,13 +62,13 @@
     "crc_and_assets_valid": true
   },
   "par6_moveit_config.zip": {
-    "bytes": 30217,
+    "bytes": 31024,
     "variants_checked": 6,
     "crc_and_assets_valid": true,
     "dependency": "par6_description"
   },
   "parol6_moveit_config.zip": {
-    "bytes": 30020,
+    "bytes": 31155,
     "variants_checked": 6,
     "crc_and_assets_valid": true,
     "dependency": "parol6_description"

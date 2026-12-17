@@ -49,8 +49,8 @@
     "dimension_source": "urdf/par6_description/par6_flange.urdf",
     "snapshot_source": "mujoco/par6/scene_flange.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "353e91c3c838cdae6047f1493a58bf3d80a817e1eba5ea268706f7a773f2a84f",
-    "native_model_sha256": "b6e0819df0137110772556c89f45f905211c6217a57e5c57f9b31b52992b9bbb",
+    "urdf_sha256": "ae02ca0cda91ddd71ccf14ba6ff4366445fb1ed35984fa659515d35b9ac6ea5f",
+    "native_model_sha256": "967fa3e3aaee50da72755d69a385428a174e1a9f54892a4f4eeac55ec77462f6",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -122,16 +122,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.004047578874950707,
-        0.0013500030326437647
+        0.0029259764318395917,
+        0.001095528533401456
       ],
       "dh_urdf": [
-        3.094342145192671e-12,
-        1.1661527832982517e-12
+        2.739554051352632e-12,
+        9.96904030489692e-13
       ],
       "dh_mujoco": [
-        0.00404757887618255,
-        0.0013500030322907747
+        0.0029259764320796154,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -219,8 +219,8 @@
     "dimension_source": "urdf/par6_description/par6_msg.urdf",
     "snapshot_source": "mujoco/par6/scene_msg.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "25d63047623997ee174a60d5ca3d930e2960ca7d3068bc0df3e2a550542dde06",
-    "native_model_sha256": "e90ad6e2b00174ae7c21db618d06bba5420e22d2497e3be48bd8094fbf5085b0",
+    "urdf_sha256": "a35658a4f058c434d56dcd9f7b7476a70360535c42e3f3ec1576db6421c2187a",
+    "native_model_sha256": "6e7e5d2be7f5d1384a7905d976b2e59c35f16ff929f47b7fed353923d4d26ebd",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -292,16 +292,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0012846189701550454,
-        0.0005473370649163239
+        0.0008064021389102682,
+        0.00042237654154076684
       ],
       "dh_urdf": [
-        0.004992013631332518,
-        0.0008603709662889571
+        0.0040103756917487104,
+        0.0008176265292678877
       ],
       "dh_mujoco": [
-        0.005365866865628705,
-        0.0013500030322907747
+        0.004220252054348116,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -389,8 +389,8 @@
     "dimension_source": "urdf/par6_description/par6_msg_tpu_glue.urdf",
     "snapshot_source": "mujoco/par6/scene_msg_tpu_glue.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "3ba1f9606a29e99a2ce9763d7d33c7f78db1c8a23862bb3bb9e653c135cba73e",
-    "native_model_sha256": "5d5e678606c66e24453a87707af70718b5b6f9d3613c02d7576606f8d5553f3f",
+    "urdf_sha256": "56ddfff536678bee0ac0cf9ac37a4a25e6b32538f98cf01ea71f6cd45612ba93",
+    "native_model_sha256": "e46315a94141dc74456be0875f3bad9fdb0bf956a5b8d38629a3f5b1798f8a5e",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -462,16 +462,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0012846189701550454,
-        0.0005473370649163239
+        0.0008064021389102682,
+        0.00042237654154076684
       ],
       "dh_urdf": [
-        0.004992013631332518,
-        0.0008603709662889571
+        0.0040103756917487104,
+        0.0008176265292678877
       ],
       "dh_mujoco": [
-        0.005365866865628705,
-        0.0013500030322907747
+        0.004220252054348116,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -559,8 +559,8 @@
     "dimension_source": "urdf/par6_description/par6_ssg48.urdf",
     "snapshot_source": "mujoco/par6/scene_ssg48.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "1502215131eb3df0b6722f3d91ff6632cbfa8ed51ed005b75522761fa783649a",
-    "native_model_sha256": "2bd859d90e2a11d74f59406707ab8fe1212fe5c78894c8641c97d7b98c0eada3",
+    "urdf_sha256": "02b668509cb713e315adbc4465815da5bf01bd7d5b753fc713a3e8f79b260b4e",
+    "native_model_sha256": "61984c58b8caef9b80eed4dd73eddeb6cd8b9b6badb813b361725c4fbe72bb4a",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -632,16 +632,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0009146280025623083,
-        0.00033876424764752675
+        0.0008720268349583187,
+        0.0002947083762344558
       ],
       "dh_urdf": [
-        0.005262095434717223,
-        0.0010475394717103638
+        0.0037579155721626004,
+        0.0009679095878767852
       ],
       "dh_mujoco": [
-        0.0052931514783523155,
-        0.0013500030322907747
+        0.0041831249684468556,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -729,8 +729,8 @@
     "dimension_source": "urdf/par6_description/par6_ssg48_stock.urdf",
     "snapshot_source": "mujoco/par6/scene_ssg48_stock.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "fe644ef8f40e300531b19c0151e9d5e82bf5a8dd05d41ac919426ab8bcccaf0e",
-    "native_model_sha256": "790aad95357fe2bd332c57c28d9ee2038ed65dab073133e0a45316c43933c0ff",
+    "urdf_sha256": "ce27f6095ce04512af45ab0e4b97c98f26494b5a0f6bad4767c084f242ed7c4e",
+    "native_model_sha256": "11d70a463d089ce3dace6962acbea173aeda45c39a21caa9e6376c89a6768eeb",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -802,16 +802,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0009146280025623083,
-        0.00033876424764752675
+        0.0008720268349583187,
+        0.0002947083762344558
       ],
       "dh_urdf": [
-        0.005262095434717223,
-        0.0010475394717103638
+        0.0037579155721626004,
+        0.0009679095878767852
       ],
       "dh_mujoco": [
-        0.0052931514783523155,
-        0.0013500030322907747
+        0.0041831249684468556,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -899,8 +899,8 @@
     "dimension_source": "urdf/par6_description/par6_pneumatic.urdf",
     "snapshot_source": "mujoco/par6/scene_pneumatic.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "dd1d4f449abbac55f37b4930ac4a3f5a176c03f270199d9d6d0d1a743e3d6891",
-    "native_model_sha256": "95496e0e4c518a6a167c802230d3870380e3b36eec18c36ff0f76f672a1c72c3",
+    "urdf_sha256": "6a243911762b6af8201dc1c67a165a372d354991dc9770fed025b767d8350099",
+    "native_model_sha256": "8e2fab595879d6f313c2c3c7d0bf5c7b692af0fc46bf697ea73ab7cf6821071c",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -972,16 +972,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.004340181669040412,
-        0.00135000303265123
+        0.0031472071756279197,
+        0.0010955285333949065
       ],
       "dh_urdf": [
-        3.220753215237717e-12,
-        1.1553440352969728e-12
+        2.8053755830202404e-12,
+        9.999355341297709e-13
       ],
       "dh_mujoco": [
-        0.004340181670229353,
-        0.0013500030322907747
+        0.0031472071760195036,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -1069,8 +1069,8 @@
     "dimension_source": "urdf/parol6_description/parol6_flange.urdf",
     "snapshot_source": "mujoco/parol6/scene_flange.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "f15629dbd8b32c53c94af00b61e543414d039211ca385c075fd3a45e241d92bf",
-    "native_model_sha256": "bcab3358caf71f81d7f4ddd67e0af1c360e341cefcd7bb1b9495f8dfc483b441",
+    "urdf_sha256": "755c97ebfda4d03b102feb6d38eae7eaf2645a80c319102ba97e01e7d68171d3",
+    "native_model_sha256": "3bead7342c2b66994755770ab177c82bec6723c931dfcd5b1f3a58629941972f",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1142,16 +1142,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.002206127864302903,
-        0.0010264355322798272
+        0.0028293541328482967,
+        0.001095528533401456
       ],
       "dh_urdf": [
-        2.391675404521451e-12,
-        1.096740308852387e-12
+        2.6782063102251835e-12,
+        9.96904030489692e-13
       ],
       "dh_mujoco": [
-        0.0022061278634445593,
-        0.0010264355317040539
+        0.0028293541330597157,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -1239,8 +1239,8 @@
     "dimension_source": "urdf/parol6_description/parol6_msg.urdf",
     "snapshot_source": "mujoco/parol6/scene_msg.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "ab81504976dc109e5ac8892a081feb85961a72f6710e40528ea22b4d96d3fa44",
-    "native_model_sha256": "f2baddfb34046d8030a413c74f06f88b99b04d60a624cde2f2916167376ebca3",
+    "urdf_sha256": "d10031764966ce84ac4255835e5f33d65fd73ca54ec563e6ceecb4916a76dfa5",
+    "native_model_sha256": "9866fe0ce103dc1d34a2b1921e736aa2b81dd0ac13e7097c881b6d98ec83e619",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1312,16 +1312,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0009999661146860921,
-        0.00047902784848016046
+        0.0007763927561810522,
+        0.00042237654154076684
       ],
       "dh_urdf": [
-        0.002786978914700188,
-        0.0006786491523869619
+        0.0039209138321250735,
+        0.0008176265292678877
       ],
       "dh_mujoco": [
-        0.002793257962256693,
-        0.0010264355317040539
+        0.0041228169725498615,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -1409,8 +1409,8 @@
     "dimension_source": "urdf/parol6_description/parol6_msg_tpu_glue.urdf",
     "snapshot_source": "mujoco/parol6/scene_msg_tpu_glue.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "84a400e692ca5f70893342990ad9951d176a65273ab05f41974850f3d7fd8d48",
-    "native_model_sha256": "a49d2ea730af7134d6ef91c7411f7002dc4b6b772074e668c95eb2a6980f56ba",
+    "urdf_sha256": "f6b44f8fea5b30c9cd198dd4fd7fdedbddbb66358680d2ebc81aa7bb58a3b319",
+    "native_model_sha256": "e6739036db00e0fc87144abbc0f4dc4983b3f5904b816f3d76f5606b435a75ea",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1482,16 +1482,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0009999661146860921,
-        0.00047902784848016046
+        0.0007763927561810522,
+        0.00042237654154076684
       ],
       "dh_urdf": [
-        0.002786978914700188,
-        0.0006786491523869619
+        0.0039209138321250735,
+        0.0008176265292678877
       ],
       "dh_mujoco": [
-        0.002793257962256693,
-        0.0010264355317040539
+        0.0041228169725498615,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -1579,8 +1579,8 @@
     "dimension_source": "urdf/parol6_description/parol6_ssg48.urdf",
     "snapshot_source": "mujoco/parol6/scene_ssg48.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "4c5bc887a40726dc500111da302236dd1d8db3fb2f48dfc1dfde4c404b169c3c",
-    "native_model_sha256": "99876cf6c453687d616d373939a94dab18118a637714860510691e30c0109533",
+    "urdf_sha256": "13124616abf929501b75794b24e35cf5dfd6f2639520d5144cf67a175b0d352f",
+    "native_model_sha256": "511071f98ca9e24ed071006c3d7ae9be65a90f247ecdc1cda7065a0b573a2abb",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1652,16 +1652,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0008184134951575221,
-        0.0003158890732416561
+        0.0008396607954273156,
+        0.0002947083762344558
       ],
       "dh_urdf": [
-        0.002957400005139312,
-        0.000764121061849683
+        0.003667929633430689,
+        0.0009679095878767852
       ],
       "dh_mujoco": [
-        0.0027382966135150984,
-        0.0010264355317040539
+        0.004085758044110635,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -1749,8 +1749,8 @@
     "dimension_source": "urdf/parol6_description/parol6_ssg48_stock.urdf",
     "snapshot_source": "mujoco/parol6/scene_ssg48_stock.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "a373628e2583c389d55a7d005d21275161b236b931b506ebec31b4b2cc97c553",
-    "native_model_sha256": "93e31cee7c308fb2efe3a275704391b75108d03e39114fca999e70b13d5fd958",
+    "urdf_sha256": "ac111e753a47db87052b171f7f8eecddb64299f5134f1b539f27f25a99a2f457",
+    "native_model_sha256": "22b63bb066f1fc7b39f5699187397b81d9c6be2e0e0f50bbe75c9b8775f78e92",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1822,16 +1822,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.0008184134951575221,
-        0.0003158890732416561
+        0.0008396607954273156,
+        0.0002947083762344558
       ],
       "dh_urdf": [
-        0.002957400005139312,
-        0.000764121061849683
+        0.003667929633430689,
+        0.0009679095878767852
       ],
       "dh_mujoco": [
-        0.0027382966135150984,
-        0.0010264355317040539
+        0.004085758044110635,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
@@ -1919,8 +1919,8 @@
     "dimension_source": "urdf/parol6_description/parol6_pneumatic.urdf",
     "snapshot_source": "mujoco/parol6/scene_pneumatic.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "e0e2fcc587dd8349c896f4520b70b06aa7fc59accccdf1cbfc1e8da8d5f9a0a4",
-    "native_model_sha256": "2a0e2bf87f933c541ce5c767d675c78019d11d16c7c38b001d3bd6338e763aa7",
+    "urdf_sha256": "87055e334c8c8f7ec72909bd1c17f1c57f61ed1b3ab7452ab801e42119314d86",
+    "native_model_sha256": "74bc9ada977795a46ccd000705ca75b66cd48386347da2c95e99bf6a959a8b2d",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1992,16 +1992,16 @@
     "poses_checked": 128,
     "max_error_mm_deg": {
       "urdf_mujoco": [
-        0.002447459140307898,
-        0.0010264355322815873
+        0.0030499838092301387,
+        0.0010955285333949065
       ],
       "dh_urdf": [
-        2.7143938350477127e-12,
-        1.0843332651977617e-12
+        2.7824259205972887e-12,
+        9.999355341297709e-13
       ],
       "dh_mujoco": [
-        0.0024474591390583078,
-        0.0010264355317040539
+        0.003049983809599058,
+        0.0010955285331187446
       ]
     },
     "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

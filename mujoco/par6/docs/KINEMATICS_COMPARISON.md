@@ -64,11 +64,9 @@ The wrist_3_link-to-flange transform has identity rotation and local XYZ
 All flange-relative tools, cameras,
 finger coupling, contacts and TCP definitions are unchanged.
 
-Source PAROL6 joint types/physical bounds are retained with bounds converted
-to the normalized coordinates; for example old L3 `[-2, 1.3]` becomes
-elbow_joint `[-1.3, 2]`. The first five joints remain revolute and J6 remains
-continuous. Existing PAR6 packages use continuous arm joints. Joint types,
-limits, arm meshes and actuation assumptions are separate from a DH table.
+Both robots have the same revolute joints, limits, speeds, torques and named
+poses: see LIMITS_AND_POSES.md. The original PAROL6 export's narrower bounds are
+no longer used. Limits, arm meshes and actuation are separate from a DH table.
 
 ## Historical export conversion
 
@@ -107,12 +105,12 @@ along the wrist's local axial direction; an explicit vector check verifies it.
 
 After applying the intentional +0.65 mm forearm correction to the sign-mapped
 historical export, its arm comparison is within
-**0.001714 mm / 0.000880 degrees**; the residue comes
+**0.001715 mm / 0.000818 degrees**; the residue comes
 from replacing its rounded joint-origin angles with the PAR6 orientations.
 The raw historical-source discrepancy is recorded separately in the JSON.
-Native/URDF TCP agreement is within **0.002474 mm /
-0.000932 degrees**. Maximum ideal-DH approximation error across
-both formats is **0.002357 mm / 0.000932 degrees**; the existing
+Native/URDF TCP agreement is within **0.002973 mm /
+0.000946 degrees**. Maximum ideal-DH approximation error across
+both formats is **0.002818 mm / 0.000946 degrees**; the existing
 PAR6 native quaternion precision is inherited, and its URDF uses full precision.
 
 Mass/COM/central inertia, native armature and complete native tool subtrees

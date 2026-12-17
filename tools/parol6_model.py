@@ -112,12 +112,6 @@ def source_flange_adapter():
     return pose((0., 0., -FLANGE_DISTANCE), (0., np.pi, 0.))
 
 
-def normalized_joint_limits(source, index):
-    limit = source.find(f'joint[@name="L{index}"]/limit')
-    low, high = float(limit.get('lower')), float(limit.get('upper'))
-    return (low, high) if SOURCE_FROM_PAROL6[index-1] > 0 else (-high, -low)
-
-
 def ideal_dh(q, robot='parol6'):
     """Standard DH approximation at the common flange, using package angles.
 

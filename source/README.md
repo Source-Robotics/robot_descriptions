@@ -9,7 +9,7 @@ package from `mujoco/` or `urdf/`.
 | --- | --- |
 | [appearance/](appearance/) | Shared `colors.json` palette and per-part overrides. |
 | [artwork/](artwork/) | Editable SVG badge, placement settings and checked texture cache. |
-| [dynamics/](dynamics/) | Measured masses, captured RCB data and frame/property mappings. |
+| [dynamics/](dynamics/) | Measured masses, captured RCB data, joint limits and named poses, frame/property mappings. |
 | [jaws/](jaws/) | STEP jaw sources, build settings and checked tessellation caches. |
 | [parol6/](parol6/) | Supplied original export and normalization/material policy. |
 | [raft/](raft/README.md) | RAFT's model reference, CAD meshes, visual pieces, documents and previews, imported from the RAFT repository. |

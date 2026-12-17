@@ -1,5 +1,18 @@
 # Changelog - Source Robotics robot descriptions
 
+## Unreleased
+
+- PAR6 and PAROL6 now carry the robot's own joint limits, top speeds and torque limits, one shared set for every tool
+  in MuJoCo, URDF and MoveIt. PAR6's URDF joints were `continuous` with zero limits and are now `revolute`. PAROL6's
+  narrower limits from its original export are replaced.
+- Named poses `standby`, `park`, `dh_reference` and `master`, next to `home`: MuJoCo keyframes, MoveIt named states and
+  `config/named_poses.json` in the URDF packages. **Renamed:** the keyframe `parked` is now `park`, at the robot's real
+  park pose; the MoveIt state `ready` gives way to `standby`.
+- The MuJoCo arm joints use the robot's drive gains, friction, armature and torque limits instead of one estimate for
+  all six (kp 500, damping 25, ±300 Nm). A simulation that relied on the old stiffness will behave differently.
+- Fixed: the MuJoCo models no longer report a permanent contact between the base and the shoulder. It braked J1.
+- New page [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md), also in the model packages.
+
 ## 2.19.1 - 2026-11-29
 
 - RAFT's new base, shoulder and upper arm (SolidWorks export of 2026-11-29), imported from RAFT's model reference

@@ -1,0 +1,46 @@
+{
+  "unit": "rad",
+  "angles": "URDF joint angles, the same as in the MuJoCo models",
+  "poses": {
+    "home": {
+      "base_joint": 0.0,
+      "shoulder_joint": 0.0,
+      "elbow_joint": 0.0,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": 0.0
+    },
+    "standby": {
+      "base_joint": 0.0,
+      "shoulder_joint": -0.261799,
+      "elbow_joint": -0.261799,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": -0.698132,
+      "wrist_3_joint": 0.0
+    },
+    "park": {
+      "base_joint": 0.0,
+      "shoulder_joint": -0.767945,
+      "elbow_joint": -1.117011,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": -0.523599,
+      "wrist_3_joint": 0.0
+    },
+    "dh_reference": {
+      "base_joint": 0.0,
+      "shoulder_joint": 0.0,
+      "elbow_joint": 0.0,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": 0.0
+    },
+    "master": {
+      "base_joint": 1.570796,
+      "shoulder_joint": 0.0,
+      "elbow_joint": 0.0,
+      "wrist_1_joint": 0.0,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": 0.0
+    }
+  }
+}

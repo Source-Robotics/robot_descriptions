@@ -1,7 +1,7 @@
 {
   "scope": "RCB arm link properties + user-measured tool masses. RCB runtime is read-only.",
   "sources_sha256": {
-    "source/dynamics/rcb_reference.json": "9a96ceccbef275bd01f142b0282b9e91df9fa90f217f4c0ce181926d8356c862",
+    "source/dynamics/rcb_reference.json": "6699a44fb80a7ed1901416b528316d105255e732cb43784f331b71b1bb7ea973",
     "source/dynamics/physical_measurements.json": "73a3fc2010d5ffa0030cfd1dd52651babb3217c6c1586e7533657321e63633fd",
     "source/dynamics/model_mapping.json": "7576d73531763650bd52f183cd7d564323b6839eea7988c16c4539d7f3b9b593"
   },

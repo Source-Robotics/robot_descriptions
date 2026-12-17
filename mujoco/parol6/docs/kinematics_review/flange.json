@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_flange.urdf",
   "snapshot_source": "mujoco/parol6/scene_flange.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "f15629dbd8b32c53c94af00b61e543414d039211ca385c075fd3a45e241d92bf",
-  "native_model_sha256": "bcab3358caf71f81d7f4ddd67e0af1c360e341cefcd7bb1b9495f8dfc483b441",
+  "urdf_sha256": "755c97ebfda4d03b102feb6d38eae7eaf2645a80c319102ba97e01e7d68171d3",
+  "native_model_sha256": "3bead7342c2b66994755770ab177c82bec6723c931dfcd5b1f3a58629941972f",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.002206127864302903,
-      0.0010264355322798272
+      0.0028293541328482967,
+      0.001095528533401456
     ],
     "dh_urdf": [
-      2.391675404521451e-12,
-      1.096740308852387e-12
+      2.6782063102251835e-12,
+      9.96904030489692e-13
     ],
     "dh_mujoco": [
-      0.0022061278634445593,
-      0.0010264355317040539
+      0.0028293541330597157,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",
