@@ -205,7 +205,7 @@ def metadata_and_support():
             (documentation(target)/document).write_text(text, encoding='utf-8')
         (documentation(target)/'CHANGELOG.md').write_text(f'''# PAROL6 description changelog
 
-## Unreleased
+## 3.0.0 - 2026-12-17
 
 - PAR6's joint limits, speeds, torques, drive values and named poses replace those of the original export.
 - Keyframe `parked` is now `park`; `standby`, `dh_reference` and `master` are new.
