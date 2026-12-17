@@ -1,6 +1,6 @@
 # Changelog - Source Robotics robot descriptions
 
-## Unreleased
+## 3.0.0 - 2026-12-17
 
 - PAR6 and PAROL6 now carry the robot's own joint limits, top speeds and torque limits, one shared set for every tool
   in MuJoCo, URDF and MoveIt. PAR6's URDF joints were `continuous` with zero limits and are now `revolute`. PAROL6's
