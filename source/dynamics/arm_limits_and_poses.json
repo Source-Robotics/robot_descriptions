@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-17",
+  "upstream": "RCB-Runtime",
+  "upstream_files_sha256": {
+    "robots/PAR6.xml": "c51183d31304a8581e42330e282c6e9656eae2d9d390580ee1c8976e566fc988",
+    "robots/PAR6_actuators.json": "8cb6b997fab2b3a4b599420c636c5446196e6274f218ded18f6c42469b6ff86e"
+  },
+  "applies_to": [
+    "par6",
+    "parol6"
+  ],
+  "status": "Measured on PAR6 arms. PAROL6 shares the mechanics and uses the same values by decision; its motors run open loop, so its drive gains, friction and torque are not measured.",
+  "angle_convention": "Robot (RCB) joint angles. Model angle = robot angle - rcb_from_mj_offset_rad in rcb_reference.json.",
+  "joint_names": [
+    "base_joint",
+    "shoulder_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "soft_limits_rad": [
+    [
+      -2.8448867,
+      -2.3736478,
+      1.9896753,
+      -2.6179939,
+      -1.6755161,
+      -0.1745329
+    ],
+    [
+      2.86234,
+      -0.1396263,
+      6.562438,
+      2.5307274,
+      1.5882496,
+      6.4577182
+    ]
+  ],
+  "mechanical_limits_rad": [
+    [
+      -2.9443704,
+      -2.4766222,
+      1.8954276,
+      -2.7104963,
+      -2.244,
+      -0.2617994
+    ],
+    [
+      2.9565878,
+      -0.0436332,
+      6.65,
+      2.6284659,
+      2.262,
+      6.5449847
+    ]
+  ],
+  "velocity_limits_rad_s": [
+    3.1416,
+    1.571,
+    1.745,
+    7.7,
+    7.7,
+    3.927
+  ],
+  "acceleration_limits_rad_s2": [
+    10.0,
+    6.0,
+    8.0,
+    20.0,
+    15.0,
+    45.0
+  ],
+  "torque_limits_nm": [
+    4.21478,
+    20.5759,
+    14.44,
+    1.7934,
+    1.7934,
+    1.7214
+  ],
+  "position_actuator": {
+    "kp_nm_per_rad": [
+      369.352,
+      2299.44,
+      1082.25,
+      35.1483,
+      16.8353,
+      194.978
+    ],
+    "kv_nm_s_per_rad": [
+      2.93079,
+      8.62292,
+      4.8668,
+      0.299293,
+      0.374117,
+      0.897743
+    ],
+    "armature_kg_m2": [
+      0.000417792,
+      0.006375,
+      0.00186639,
+      9.12e-05,
+      9.12e-05,
+      0.00015
+    ],
+    "damping_nm_s_per_rad": [
+      0.081,
+      0.618,
+      0.442,
+      0.01,
+      0.041,
+      0.04
+    ],
+    "frictionloss_nm": [
+      0.202,
+      0.547,
+      0.591,
+      0.12,
+      0.104,
+      0.081
+    ]
+  },
+  "named_poses_rad": {
+    "standby": [
+      0.0,
+      -1.8325957,
+      2.8797933,
+      0.0,
+      -0.6981317,
+      3.1415927
+    ],
+    "park": [
+      0.0,
+      -2.3387412,
+      2.0245819,
+      0.0,
+      -0.5235988,
+      3.1415927
+    ],
+    "dh_reference": [
+      0.0,
+      -1.5707963,
+      3.1415927,
+      0.0,
+      0.0,
+      3.1415927
+    ],
+    "master": [
+      1.570796327,
+      -1.570796327,
+      3.141592654,
+      0.0,
+      0.0,
+      3.141592654
+    ]
+  }
+}

@@ -14,12 +14,13 @@ from scipy.spatial.transform import Rotation
 from parol6_model import (ROOT, ORIGINAL, URDF, MJCF, PROFILES, ARM_JOINTS,
                           ARM_LINKS, PAR6_FROM_PAROL6, SOURCE_FROM_PAROL6,
                           urdf_fk, flange_adapter, source_flange_adapter,
-                          ideal_dh, normalized_joint_limits, pose,
+                          ideal_dh, pose,
                           FOREARM_DISTANCE, SOURCE_FOREARM_DISTANCE,
                           FLANGE_DISTANCE, PAR6_FLANGE_DISTANCE,
                           LOWER_ARM_MESH_OFFSET, wrist_mount_geometry)
 from verify_msg_jaws import canonical
 from model_colors import load as load_colors, color as part_color, rgba
+from apply_arm_limits import load as arm_limits
 
 PAR6_MJCF = ROOT/'mujoco/par6'
 PAR6_URDF = ROOT/'urdf/par6_description'
@@ -71,7 +72,8 @@ def verify(poses=160):
     source_path = ORIGINAL/'urdf/parol6.urdf'
     source = ET.parse(source_path).getroot()
     rng = np.random.default_rng(61031)
-    low, high = np.array([normalized_joint_limits(source, i) for i in range(1, 7)]).T
+    arm = arm_limits()
+    low, high = np.array(arm['lower']), np.array(arm['upper'])
     samples = [np.zeros(6), low, high, *[rng.uniform(low, high) for _ in range(poses-3)]]
     report = {'package_version': ET.parse(URDF/'package.xml').findtext('version'),
               'joint_convention': 'PAR6 normalized', 'poses_per_profile': len(samples), 'reference': 'PAR6 arm chain with the user-corrected 177 mm forearm; PAROL6 flange reach corrected to match PAR6 housing-to-tool spacing. Original export retained unchanged.',
@@ -115,17 +117,15 @@ def verify(poses=160):
         assert canonical(native_xml.find(f'.//body[@name="{tool}"]')) == canonical(previous_xml.find(f'.//body[@name="{tool}"]'))
         for i, name in enumerate(ARM_JOINTS, start=1):
             a = urdf.find(f'joint[@name="{name}"]')
-            b = source.find(f'joint[@name="L{i}"]')
             shared = reference_urdf.find(f'joint[@name="{name}"]')
-            assert a.get('type') == b.get('type')
+            assert a.get('type') == shared.get('type') == 'revolute'
+            assert a.find('limit').attrib == shared.find('limit').attrib
             assert canonical(a.find('axis')) == canonical(shared.find('axis'))
             assert a.find('origin').get('rpy') == shared.find('origin').get('rpy')
             expected_pos = [0., 0., -FOREARM_DISTANCE] if i == 5 else np.fromstring(shared.find('origin').get('xyz'), sep=' ')
             np.testing.assert_allclose(np.fromstring(a.find('origin').get('xyz'), sep=' '), expected_pos, rtol=0, atol=1e-15)
-            np.testing.assert_allclose([float(a.find('limit').get(key)) for key in ['lower', 'upper']], normalized_joint_limits(source, i), rtol=0, atol=1e-15)
-            for key in ['effort', 'velocity']:
-                assert a.find('limit').get(key) == b.find('limit').get(key)
-            assert bool(model.joint(name).limited[0]) == (b.get('type') != 'continuous')
+            assert bool(model.joint(name).limited[0])
+            np.testing.assert_array_equal(model.joint(name).range, reference.joint(name).range)
             np.testing.assert_array_equal(model.joint(name).axis, reference.joint(name).axis)
             np.testing.assert_array_equal(model.body(ARM_LINKS[i-1]).quat, reference.body(ARM_LINKS[i-1]).quat)
         np.testing.assert_allclose(np.fromstring(urdf.find('joint[@name="flange_fixed_joint"]/origin').get('xyz'), sep=' '), [0., 0., FLANGE_DISTANCE], atol=1e-15)

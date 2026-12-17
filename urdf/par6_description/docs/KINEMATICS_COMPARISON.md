@@ -64,11 +64,9 @@ The wrist_3_link-to-flange transform has identity rotation and local XYZ
 All flange-relative tools, cameras,
 finger coupling, contacts and TCP definitions are unchanged.
 
-Source PAROL6 joint types/physical bounds are retained with bounds converted
-to the normalized coordinates; for example old L3 `[-2, 1.3]` becomes
-elbow_joint `[-1.3, 2]`. The first five joints remain revolute and J6 remains
-continuous. Existing PAR6 packages use continuous arm joints. Joint types,
-limits, arm meshes and actuation assumptions are separate from a DH table.
+Both robots have the same revolute joints, limits, speeds, torques and named
+poses: see LIMITS_AND_POSES.md. The original PAROL6 export's narrower bounds are
+no longer used. Limits, arm meshes and actuation are separate from a DH table.
 
 ## Historical export conversion
 

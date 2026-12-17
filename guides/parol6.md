@@ -90,7 +90,14 @@ execute them with mock controllers. Select the `gripper` group for its
 `open`/`closed` presets. This is an offline planning/control demo; RCB hardware
 control and contact/physics simulation are separate integrations.
 
-## 5. Check dimensions and frames
+## 5. Joint limits and named poses
+
+All files carry the robot's own joint limits, speeds and torques, the same on
+PAR6 and PAROL6. The poses `standby`, `park`, `dh_reference`, `master` and
+`home` are MuJoCo keyframes and MoveIt named states. For URDF they are in
+`config/named_poses.json`. [All values](../docs/LIMITS_AND_POSES.md).
+
+## 6. Check dimensions and frames
 
 For MSG configurations, see [the built-in camera view](../docs/MSG_CAMERA.md).
 

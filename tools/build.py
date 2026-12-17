@@ -41,6 +41,8 @@ def build(models_only=False, render=False):
     synchronize()
     from build_pneumatic import build as pneumatic
     pneumatic()
+    from apply_arm_limits import build as arm_limits
+    arm_limits()
     for package in [ROOT/'mujoco/par6',ROOT/'urdf/par6_description']:
         apply_package(package, 'par6', palette)
     benches();verify()

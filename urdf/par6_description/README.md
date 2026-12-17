@@ -47,6 +47,7 @@ The entry files, README, license and package metadata stay at the package root.
 - [DH and joint conventions](docs/DH.md)
 - [PAR6/PAROL6 comparison](docs/KINEMATICS_COMPARISON.md)
 - [Dimensioned review sheets](docs/KINEMATIC_REVIEW.md)
+- [Joint limits and named poses](docs/LIMITS_AND_POSES.md)
 - [Mass, COM and inertia status](docs/DYNAMICS.md)
 - [Simulation actuation settings](docs/ACTUATION.md)
 - [Pneumatic gripper](docs/PNEUMATIC.md)

@@ -8,19 +8,21 @@ position tracking, not evidence that the real arm has a position PID loop.
 
 ## Current finite simulation settings
 
-The six arm position actuators retain the PAR6 simulation estimates:
+Both robots use PAR6's drive values, one set per joint (integrator `implicitfast`):
 
-| Parameter | Current value |
-| --- | --- |
-| Position gain Kp | `500` Nm/rad |
-| Explicit actuator Kv | `0` Nms/rad |
-| Passive joint damping | `25.0` Nms/rad |
-| Passive joint friction loss | `1.5` Nm |
-| Actuator torque range | `-300 300` Nm |
-| Integrator | `implicitfast` |
+| Joint | Kp, Nm/rad | Kv, Nms/rad | Damping, Nms/rad | Friction loss, Nm | Torque limit, Nm |
+| --- | --- | --- | --- | --- | --- |
+| `base_joint` | 369.352 | 2.93079 | 0.081 | 0.202 | 4.21478 |
+| `shoulder_joint` | 2299.44 | 8.62292 | 0.618 | 0.547 | 20.5759 |
+| `elbow_joint` | 1082.25 | 4.8668 | 0.442 | 0.591 | 14.44 |
+| `wrist_1_joint` | 35.1483 | 0.299293 | 0.01 | 0.12 | 1.7934 |
+| `wrist_2_joint` | 16.8353 | 0.374117 | 0.041 | 0.104 | 1.7934 |
+| `wrist_3_joint` | 194.978 | 0.897743 | 0.04 | 0.081 | 1.7214 |
 
-These gains and torque limits are uncalibrated estimates, not measured PAROL6
-motor specifications. Gripper actuators keep their separate existing settings.
+The gains and torque limits follow PAR6's drive settings and the friction was
+measured on PAR6 arms. They are not measured PAROL6 motor specifications.
+A position actuator has no integral term: a loaded joint sags by load / Kp.
+Gripper actuators keep their separate existing settings.
 No gains were increased solely because PAROL6 uses open-loop hardware.
 For PAROL6 the user selected finite position control with torque limits as
 the default.

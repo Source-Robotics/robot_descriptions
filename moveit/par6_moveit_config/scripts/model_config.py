@@ -28,8 +28,8 @@ def assemble_description(description_share, family, profile, data, limits, *,
     """Apply explicit planning limits and add only mock ros2_control hardware.
 
     Saved meshes, joint origins/axes, inertia and collisions are never edited.
-    The planning instance bounds historical continuous joints so the planner
-    respects the captured software ranges instead of wrapping through a stop.
+    A joint an older description package still calls continuous is bounded too,
+    so the planner cannot wrap through a stop.
     """
     helper = description_helper(description_share)
     root = ET.fromstring(helper.load_description(Path(description_share)/f'{family}_{profile}.urdf',

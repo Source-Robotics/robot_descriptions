@@ -30,5 +30,5 @@ corrected wrist origin; inherited PAR6 local inertials are retained.
 The original export's
 reversed axes are documented only as a historical source conversion.
 Neither actuator calibration nor physical PAROL6 validation is established
-by inheriting these parameters. Finite position gains and torque limits
-remain existing estimates; see ACTUATION.md.
+by inheriting these parameters. Position gains, friction and torque limits
+are PAR6's; see ACTUATION.md and LIMITS_AND_POSES.md.

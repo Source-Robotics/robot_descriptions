@@ -62,12 +62,12 @@
       </geometry>
     </collision>
   </link>
-  <joint name="base_joint" type="continuous">
+  <joint name="base_joint" type="revolute">
     <origin xyz="0 0 0" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="shoulder_link" />
     <axis xyz="0 0 1" />
-    <limit effort="0" velocity="0" />
+    <limit lower="-2.844887" upper="2.86234" effort="4.21478" velocity="3.1416" />
   </joint>
   <link name="upper_arm_link">
     <inertial>
@@ -97,12 +97,12 @@
       </geometry>
     </collision>
   </link>
-  <joint name="shoulder_joint" type="continuous">
+  <joint name="shoulder_joint" type="revolute">
     <origin xyz="0.023421 0 0.1105" rpy="-1.5708 0 0" />
     <parent link="shoulder_link" />
     <child link="upper_arm_link" />
     <axis xyz="0 0 1" />
-    <limit effort="0" velocity="0" />
+    <limit lower="-0.802851" upper="1.43117" effort="20.5759" velocity="1.571" />
   </joint>
   <link name="forearm_link">
     <inertial>
@@ -126,12 +126,12 @@
       </geometry>
     </collision>
   </link>
-  <joint name="elbow_joint" type="continuous">
+  <joint name="elbow_joint" type="revolute">
     <origin xyz="0 -0.18 0" rpy="3.1416 0 -1.5708" />
     <parent link="upper_arm_link" />
     <child link="forearm_link" />
     <axis xyz="0 0 1" />
-    <limit effort="0" velocity="0" />
+    <limit lower="-1.151917" upper="3.420845" effort="14.44" velocity="1.745" />
   </joint>
   <link name="wrist_1_link">
     <inertial>
@@ -155,12 +155,12 @@
       </geometry>
     </collision>
   </link>
-  <joint name="wrist_1_joint" type="continuous">
+  <joint name="wrist_1_joint" type="revolute">
     <origin xyz="0.0435 0 0" rpy="1.5708 0 -3.1416" />
     <parent link="forearm_link" />
     <child link="wrist_1_link" />
     <axis xyz="0 0 1" />
-    <limit effort="0" velocity="0" />
+    <limit lower="-2.617994" upper="2.530727" effort="1.7934" velocity="7.7" />
   </joint>
   <link name="wrist_2_link">
     <inertial>
@@ -184,12 +184,12 @@
       </geometry>
     </collision>
   </link>
-  <joint name="wrist_2_joint" type="continuous">
+  <joint name="wrist_2_joint" type="revolute">
     <origin xyz="0 0 -0.177" rpy="-1.5708 0 0" />
     <parent link="wrist_1_link" />
     <child link="wrist_2_link" />
     <axis xyz="0 0 1" />
-    <limit effort="0" velocity="0" />
+    <limit lower="-1.675516" upper="1.58825" effort="1.7934" velocity="7.7" />
   </joint>
   <link name="ssg48_gripper_link">
     <inertial>
@@ -214,12 +214,12 @@
     </collision>
   </link>
   <link name="wrist_3_link" />
-  <joint name="wrist_3_joint" type="continuous">
+  <joint name="wrist_3_joint" type="revolute">
     <origin xyz="0 0 0" rpy="1.5707963267949 0 3.141592653589793" />
     <parent link="wrist_2_link" />
     <child link="wrist_3_link" />
     <axis xyz="0 0 -1" />
-    <limit effort="0" velocity="0" />
+    <limit lower="-3.316126" upper="3.316126" effort="1.7214" velocity="3.927" />
   </joint>
   <link name="flange" />
   <joint name="flange_fixed_joint" type="fixed">

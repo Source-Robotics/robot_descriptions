@@ -1,9 +1,9 @@
-# Demo defaults, NOT measured hardware capabilities.
+# Demo rates, slower than the arm's own limits (docs/LIMITS_AND_POSES.md in the description package).
 # Position ranges are profile-specific; this file only controls demo rates.
 arm:
   max_velocity: 0.5       # rad/s
   max_acceleration: 1.0   # rad/s^2
-  effort: 300.0          # Nm; fills a zero URDF effort placeholder only
+  effort: 300.0          # Nm; unused while the URDF gives the arm's torque limits
 gripper:
   max_velocity: 0.03     # m/s per finger
   max_acceleration: 0.1  # m/s^2 per finger

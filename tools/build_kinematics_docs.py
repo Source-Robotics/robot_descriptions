@@ -64,8 +64,13 @@ def diagram():
 
 def actuation_document():
     root = ET.parse(MJCF/'parol6_flange.xml')
-    servo = root.find('default/default[@class="Y"]/position')
-    joint = root.find('default/default[@class="Y"]/joint')
+    rows = []
+    for name in ARM_JOINTS:
+        servo = root.find(f'actuator/position[@joint="{name}"]')
+        joint = root.find(f'.//joint[@name="{name}"]')
+        rows.append(f'| `{name}` | {servo.get("kp")} | {servo.get("kv")} | {joint.get("damping")} '
+                    f'| {joint.get("frictionloss")} | {servo.get("forcerange").split()[1]} |')
+    table = '\n'.join(rows)
     return f'''# Position actuation and open-loop hardware
 
 Open-loop stepper control means that commanded step counts are not corrected
@@ -76,19 +81,16 @@ position tracking, not evidence that the real arm has a position PID loop.
 
 ## Current finite simulation settings
 
-The six arm position actuators retain the PAR6 simulation estimates:
+Both robots use PAR6's drive values, one set per joint (integrator `implicitfast`):
 
-| Parameter | Current value |
-| --- | --- |
-| Position gain Kp | `{servo.get('kp')}` Nm/rad |
-| Explicit actuator Kv | `{servo.get('kv', '0')}` Nms/rad |
-| Passive joint damping | `{joint.get('damping')}` Nms/rad |
-| Passive joint friction loss | `{joint.get('frictionloss')}` Nm |
-| Actuator torque range | `{servo.get('forcerange')}` Nm |
-| Integrator | `implicitfast` |
+| Joint | Kp, Nm/rad | Kv, Nms/rad | Damping, Nms/rad | Friction loss, Nm | Torque limit, Nm |
+| --- | --- | --- | --- | --- | --- |
+{table}
 
-These gains and torque limits are uncalibrated estimates, not measured PAROL6
-motor specifications. Gripper actuators keep their separate existing settings.
+The gains and torque limits follow PAR6's drive settings and the friction was
+measured on PAR6 arms. They are not measured PAROL6 motor specifications.
+A position actuator has no integral term: a loaded joint sags by load / Kp.
+Gripper actuators keep their separate existing settings.
 No gains were increased solely because PAROL6 uses open-loop hardware.
 For PAROL6 the user selected finite position control with torque limits as
 the default.
@@ -202,11 +204,9 @@ The wrist_3_link-to-flange transform has identity rotation and local XYZ
 All flange-relative tools, cameras,
 finger coupling, contacts and TCP definitions are unchanged.
 
-Source PAROL6 joint types/physical bounds are retained with bounds converted
-to the normalized coordinates; for example old L3 `[-2, 1.3]` becomes
-elbow_joint `[-1.3, 2]`. The first five joints remain revolute and J6 remains
-continuous. Existing PAR6 packages use continuous arm joints. Joint types,
-limits, arm meshes and actuation assumptions are separate from a DH table.
+Both robots have the same revolute joints, limits, speeds, torques and named
+poses: see LIMITS_AND_POSES.md. The original PAROL6 export's narrower bounds are
+no longer used. Limits, arm meshes and actuation are separate from a DH table.
 
 ## Historical export conversion
 

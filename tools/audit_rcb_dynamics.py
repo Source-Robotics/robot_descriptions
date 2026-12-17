@@ -185,7 +185,7 @@ def audit():
            'Motor rotor inertias in RCB and simulation are uncalibrated estimates; the user has deferred correcting them.',
            'COM and inertia are transformed into matching DH frames before comparison.','',
            f'Reference: the versioned `source/dynamics/rcb_reference.json` snapshot captured {REFERENCE["captured_date"]}. Builds do not import a local runtime or motion application.',
-           'Upstream arm data originates in `robots/PAR6.py`, tool data in `grippers/*.xml`, and limits in `robots/PAR6.xml`. Source hashes are recorded in the snapshot. Refresh only with `tools/import_rcb_reference.py --rcb-root PATH --date YYYY-MM-DD`.',
+           'Upstream arm data originates in `robots/PAR6.py`, tool data in `grippers/*.xml`. Joint limits come from `source/dynamics/arm_limits_and_poses.json`. Source hashes are recorded in the snapshot. Refresh only with `tools/import_rcb_reference.py --rcb-root PATH --date YYYY-MM-DD`.',
            'The live dynamics builder is `utility/pinocchio_attach.py::build_pinocchio_dynamics`; it consumes those RTB link mass/COM/inertia values and reflected rotor inertia. A separate kinematic helper uses placeholder inertias and is not the measured dynamics reference.','']
     if measurements:
         lines += ['## Physical mass updates reported 2026-10-28','',
@@ -212,7 +212,7 @@ def audit():
                   'This includes the existing estimated rotor/armature settings; see JSON for both arrays.',
                   f'With rotor terms removed from both models, the largest relative arm mass-matrix difference is {item["mass_matrix_without_rotor_max_relative_difference"]:.1%}.','']
         lines += [f'TCP maximum position/angle error against RCB: `{item["tcp_max_error"]}` (metres/radians).',
-                  'Joint-limit arrays are in the JSON. Portable URDF arm joints remain continuous and native MJCF ranges are permissive simulation ranges; neither is a copy of the RCB hardware limits.','']
+                  'Joint-limit arrays are in the JSON. URDF and MJCF use the soft limits of the robot.','']
     lines+=['## Interpretation','',
             '- Version 2.8 synchronizes arm link properties and measured simulation tool masses. RCB runtime tool masses remain at their older configured values.',
             '- Whole-robot discrepancies below include unresolved tool COM/inertia and estimated rotor terms. The separate dynamics_sync_validation.json isolates and validates the five-link arm without these terms.',

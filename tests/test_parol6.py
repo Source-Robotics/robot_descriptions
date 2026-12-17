@@ -112,11 +112,6 @@ def test_standard_dh_matches_normalized_urdf_flange():
         np.testing.assert_allclose(ideal_dh(q)[-1], normalized['flange'], rtol=0, atol=2e-14)
 
 
-def test_old_elbow_bounds_are_converted_into_the_new_coordinate_direction():
-    joint = ET.parse(URDF/'parol6_flange.urdf').find('joint[@name="elbow_joint"]/limit')
-    np.testing.assert_array_equal([float(joint.get('lower')), float(joint.get('upper'))], [-1.3, 2.])
-
-
 def test_ros_mesh_resolution_does_not_rewrite_portable_files():
     path = URDF/'parol6_msg.urdf'
     before = path.read_bytes()

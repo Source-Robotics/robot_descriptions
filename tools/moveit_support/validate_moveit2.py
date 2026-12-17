@@ -200,18 +200,18 @@ def run_case(index,family,tool,jaws,profile,output,gui=False):
         try:
             probe=Probe(data)
             start=dict(data['initial_positions']);assert all(abs(probe.current[n]-q)<1e-7 for n,q in start.items())
-            for state in ['home','ready']:
+            for state in ['home','standby','park','dh_reference','master']:
                 result=probe.validity(data['named_states'][state])
                 assert result.valid, (state,[(c.contact_body_1,c.contact_body_2) for c in result.contacts])
-            ready=data['named_states']['ready']
-            plan=probe.plan(start,ready);checks=probe.check_trajectory(plan,start);probe.execute(plan)
+            standby=data['named_states']['standby']
+            plan=probe.plan(start,standby);checks=probe.check_trajectory(plan,start);probe.execute(plan)
             # Exercise actual IK for the selected TCP, then plan a pose target.
-            target=dict(ready);target['base_joint']+=.12;target['shoulder_joint']+=.03
+            target=dict(standby);target['base_joint']+=.12;target['shoulder_joint']+=.03
             pose=probe.fk(target)
             from moveit_msgs.srv import GetPositionIK
             request=GetPositionIK.Request();request.ik_request.group_name='arm'
             request.ik_request.ik_link_name='tcp';request.ik_request.pose_stamped=pose
-            request.ik_request.robot_state=probe.state(ready);request.ik_request.avoid_collisions=True
+            request.ik_request.robot_state=probe.state(standby);request.ik_request.avoid_collisions=True
             request.ik_request.timeout.sec=1
             solved=probe.call('/compute_ik',request)
             assert solved.error_code.val == 1, solved.error_code
@@ -233,7 +233,7 @@ def run_case(index,family,tool,jaws,profile,output,gui=False):
                     gripper_states.append(state)
             # MoveIt versions may reject an out-of-range joint constraint or
             # clamp it to the physical range. Either response must stay bounded.
-            invalid=probe.plan(dict(probe.current),dict(ready,base_joint=data['position_limits']['base_joint'][1]+.5))
+            invalid=probe.plan(dict(probe.current),dict(standby,base_joint=data['position_limits']['base_joint'][1]+.5))
             out_of_range_response='rejected'
             if invalid.error_code.val == 1:
                 checks+=probe.check_trajectory(invalid,dict(probe.current))
@@ -249,7 +249,7 @@ def run_case(index,family,tool,jaws,profile,output,gui=False):
             pose_box=Pose();pose_box.orientation.w=1.;box.primitives=[primitive];box.primitive_poses=[pose_box]
             request.scene.world.collision_objects=[box];assert probe.call('/apply_planning_scene',request).success
             assert not probe.validity(probe.current).valid
-            blocked=probe.plan(dict(probe.current),ready);assert blocked.error_code.val != 1
+            blocked=probe.plan(dict(probe.current),standby);assert blocked.error_code.val != 1
             box.operation=CollisionObject.REMOVE;box.primitives=[];box.primitive_poses=[]
             assert probe.call('/apply_planning_scene',request).success
             assert probe.validity(probe.current).valid

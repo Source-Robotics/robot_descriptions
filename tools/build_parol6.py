@@ -6,7 +6,6 @@ Normal builds read only files in this description repository.
 
 from pathlib import Path
 import argparse
-import copy
 import hashlib
 import json
 import shutil
@@ -22,7 +21,7 @@ from parol6_model import (ROOT, SOURCE, ORIGINAL, URDF, MJCF, PROFILES,
                           ARM_JOINTS, ARM_LINKS, PAR6_FROM_PAROL6,
                           SOURCE_FROM_PAROL6, FOREARM_DISTANCE,
                           FLANGE_DISTANCE, LOWER_ARM_MESH_OFFSET,
-                          config, normalized_joint_limits, wrist_mount_geometry)
+                          config, wrist_mount_geometry)
 from split_motor_visuals import read_parts, BLACK
 from sync_model_dynamics import numbers
 from model_colors import apply_tree, load as load_colors
@@ -68,7 +67,7 @@ def import_source(directory):
         'par6_from_parol6_joint_signs': PAR6_FROM_PAROL6.tolist(),
         'source_from_parol6_joint_signs': SOURCE_FROM_PAROL6.tolist(),
         'dynamics_policy': 'Inherit PAR6 mass, local COM and central inertia in corresponding CAD link frames, separately for each format. These are user-authorized shared estimates for PAROL6, not a PAROL6 measurement.',
-        'actuation_policy': 'User selected finite position control with torque limits. Retain PAR6 simulation estimates; open-loop hardware does not imply infinite stiffness.',
+        'actuation_policy': 'User selected finite position control with torque limits. Use PAR6 drive gains, friction and torque limits; open-loop hardware does not imply infinite stiffness.',
         'tool_policy': config()['tool_policy'],
         'arm_meshes': dict(zip(['base_link', *ARM_LINKS[:5]], ['base_link', 'L1', 'L2', 'L3', 'L4', 'L5'])),
         'visual_components': SPLITS,
@@ -93,20 +92,12 @@ def visual_parts(settings):
     return result
 
 
-def replace_urdf_arm(root, source, settings):
+def replace_urdf_arm(root, settings):
     for index, joint_name in enumerate(ARM_JOINTS, start=1):
         joint = root.find(f'joint[@name="{joint_name}"]')
-        imported = source.find(f'joint[@name="L{index}"]')
-        joint.set('type', imported.get('type'))
-        # PAR6 axes/orientations are already present in this template.
+        # PAR6 axes/orientations and the shared limits are already present in this template.
         if index == 5:
             joint.find('origin').set('xyz', numbers([0., 0., -FOREARM_DISTANCE]))
-        for child in joint.findall('limit'):
-            joint.remove(child)
-        limit = copy.deepcopy(imported.find('limit'))
-        low, high = normalized_joint_limits(source, index)
-        limit.set('lower', numbers([low]));limit.set('upper', numbers([high]))
-        joint.append(limit)
     root.find('joint[@name="flange_fixed_joint"]/origin').set('xyz', numbers([0., 0., FLANGE_DISTANCE]))
     for link_name, mesh_name in settings['arm_meshes'].items():
         link = root.find(f'link[@name="{link_name}"]')
@@ -142,20 +133,9 @@ def copy_urdf_assets(root, settings):
             shutil.copyfile(PAR6_URDF/relative, target)
 
 
-def replace_native_arm(root, source, settings, profile):
-    for index, (joint_name, body_name) in enumerate(zip(ARM_JOINTS, ARM_LINKS), start=1):
-        body = root.find(f'.//body[@name="{body_name}"]')
-        imported = source.find(f'joint[@name="L{index}"]')
-        # Public arm frames match PAR6; the source's rounded forearm is corrected.
-        if index == 5:
-            body.set('pos', numbers([0., 0., -FOREARM_DISTANCE]))
-        joint = body.find(f'joint[@name="{joint_name}"]')
-        joint.set('limited', 'false' if imported.get('type') == 'continuous' else 'true')
-        if imported.get('type') != 'continuous':
-            bounds = numbers(normalized_joint_limits(source, index))
-            joint.set('range', bounds)
-            actuator = root.find(f'actuator/position[@joint="{joint_name}"]')
-            actuator.set('ctrlrange', bounds)
+def replace_native_arm(root, settings, profile):
+    # Public arm frames and limits match PAR6; the source's rounded forearm is corrected.
+    root.find(f'.//body[@name="{ARM_LINKS[4]}"]').set('pos', numbers([0., 0., -FOREARM_DISTANCE]))
     root.find('.//body[@name="flange"]').set('pos', numbers([0., 0., FLANGE_DISTANCE]))
     for geom in root.findall('.//body[@name="wrist_1_link"]/geom'):
         geom.set('pos', numbers(LOWER_ARM_MESH_OFFSET))
@@ -225,7 +205,12 @@ def metadata_and_support():
             (documentation(target)/document).write_text(text, encoding='utf-8')
         (documentation(target)/'CHANGELOG.md').write_text(f'''# PAROL6 description changelog
 
-## {version} - 2026-11-03
+## Unreleased
+
+- PAR6's joint limits, speeds, torques, drive values and named poses replace those of the original export.
+- Keyframe `parked` is now `park`; `standby`, `dh_reference` and `master` are new.
+
+## 2.19.1 - 2026-11-03
 
 - Added native ROS 2 installation, RViz display and joint sliders for all six tool profiles.
 - Retained ROS 1 compatibility and portable model/physical definitions.
@@ -295,7 +280,8 @@ base_link is the fixed package root. Public axes and origin orientations now
 match PAR6, including J6. The forearm is corrected to 177 mm; the lower-arm
 mesh origin moves -0.65 mm on local Z and J5 moves to -177 mm. The wrist's
 flange reach is 50.5 mm, matching PAR6 spacing against the shorter housing.
-Source joint types are retained and bounds converted.
+Joint types, limits, speeds and torques are PAR6's, not the export's
+(docs/LIMITS_AND_POSES.md).
 New PAR6 and PAROL6 package angles are identical. When migrating trajectories
 from the old 2.9.0 raw-export convention, negate joints 3 through 6 once.
 The original source URDF remains unchanged for reference.
@@ -353,6 +339,8 @@ moving finger/jaw/slider assembly. See [DYNAMICS.md](docs/DYNAMICS.md) for limit
 this assumption and [DYNAMICS_AUDIT.md](docs/DYNAMICS_AUDIT.md) for validation.
 See [ACTUATION.md](docs/ACTUATION.md) for finite position-control settings;
 open-loop hardware does not imply infinite simulated joint stiffness.
+Joint limits, speeds, torques and named poses (`standby`, `park`, ...) are the
+same as PAR6's: [LIMITS_AND_POSES.md](docs/LIMITS_AND_POSES.md).
 See [KINEMATIC_REVIEW.md](docs/KINEMATIC_REVIEW.md) for dimensioned model snapshots
 and tool-specific DH tables for all six configurations.
 
@@ -390,8 +378,8 @@ corrected wrist origin; inherited PAR6 local inertials are retained.
 The original export's
 reversed axes are documented only as a historical source conversion.
 Neither actuator calibration nor physical PAROL6 validation is established
-by inheriting these parameters. Finite position gains and torque limits
-remain existing estimates; see ACTUATION.md.
+by inheriting these parameters. Position gains, friction and torque limits
+are PAR6's; see ACTUATION.md and LIMITS_AND_POSES.md.
 ''', encoding='utf-8')
     # Seed shared support; native ROS packaging is regenerated below.
     for name in ['package.xml', 'CMakeLists.txt']:
@@ -434,17 +422,16 @@ def build():
     URDF.mkdir(parents=True, exist_ok=True)
     MJCF.mkdir(parents=True, exist_ok=True)
     partitions = visual_parts(settings)
-    source = ET.parse(ORIGINAL/'urdf/parol6.urdf').getroot()
     for profile in PROFILES:
         tree = ET.parse(PAR6_URDF/f'par6_{profile}.urdf')
         tree.getroot().set('name', f'parol6_{profile}')
-        replace_urdf_arm(tree.getroot(), source, settings)
+        replace_urdf_arm(tree.getroot(), settings)
         apply_tree(tree.getroot(), 'parol6', profile, palette)
         copy_urdf_assets(tree.getroot(), settings)
         write_xml(tree, URDF/f'parol6_{profile}.urdf')
         tree = ET.parse(PAR6_MJCF/f'par6_{profile}.xml')
         tree.getroot().set('model', f'PAROL6_{profile.upper()}')
-        replace_native_arm(tree.getroot(), source, settings, profile)
+        replace_native_arm(tree.getroot(), settings, profile)
         apply_tree(tree.getroot(), 'parol6', profile, palette)
         copy_native_assets(tree.getroot(), settings)
         write_xml(tree, MJCF/f'parol6_{profile}.xml')

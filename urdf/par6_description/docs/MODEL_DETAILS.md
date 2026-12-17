@@ -165,11 +165,9 @@ roslaunch par6_description display.launch end_effector:=ssg48_stock
 
 ## Important physical-data status
 
-The original CAD exports contained zero placeholder position, effort, and
-velocity limits. To avoid falsely presenting zero-width joints as fixed, the six
-arm axes in these portable viewer files are represented as `continuous` joints.
-This makes the model inspectable, but it is **not verified hardware-limit data**.
-Use manufacturer-verified position, velocity, effort, damping, and transmission
-values before commanding a physical PAR6 or relying on dynamics results.
+The arm's joint limits, speeds and torques are the robot's own soft limits; see
+[LIMITS_AND_POSES.md](LIMITS_AND_POSES.md). The electric grippers' speed and
+effort limits are still zero placeholders. The models are not a safety-rated
+description of the arm.
 
 The gripper travel ranges come from the corresponding working MJCF models.

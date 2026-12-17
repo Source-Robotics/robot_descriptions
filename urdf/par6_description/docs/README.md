@@ -13,6 +13,7 @@
 - [Jaw-specific grasp frames: proposed implementation](GRASP_FRAMES.md)
 - [PAR6 kinematic review sheets](KINEMATIC_REVIEW.md)
 - [PAR6 and PAROL6: common DH and joint convention](KINEMATICS_COMPARISON.md)
+- [Joint limits, speeds, torques and named poses](LIMITS_AND_POSES.md)
 - [PAR6 1.x to 2.0 migration](MIGRATION.md)
 - [Source Robotics PAR6 URDF package](MODEL_DETAILS.md)
 - [MoveIt 2: plan and preview robot movements](MOVEIT2.md)

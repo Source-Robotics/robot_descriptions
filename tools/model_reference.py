@@ -13,6 +13,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
 REFERENCE_PATH=ROOT/'source/dynamics/rcb_reference.json'
 REFERENCE=json.loads(REFERENCE_PATH.read_text(encoding='utf-8'))
+ARM_LIMITS=json.loads((ROOT/'source/dynamics/arm_limits_and_poses.json').read_text(encoding='utf-8'))
 RCB_FROM_MJ_OFFSET=np.asarray(REFERENCE['rcb_from_mj_offset_rad'])
 ARM_JOINTS=tuple(REFERENCE['arm_joint_names'])
 GRIPPER_FOR_VARIANT={key:value['tool_name'] for key,value in REFERENCE['variants'].items()}
@@ -28,7 +29,7 @@ class ReferenceRobot:
             self.links.append(SimpleNamespace(d=item['d'],a=item['a'],alpha=item['alpha'],offset=item['offset'],
                 m=item['mass_kg'],r=np.asarray(item['com_m']),I=np.asarray(item['central_inertia_kg_m2']),
                 Jm=0. if arm_only else item['motor_rotor_inertia_kg_m2'],G=item['gear_ratio']))
-        self.qlim=np.asarray(definition['software_joint_limits_rad'])[:,:len(self.links)]
+        self.qlim=np.asarray(ARM_LIMITS['soft_limits_rad'])[:,:len(self.links)]
         self._definition=definition
 
     def arm_only(self):

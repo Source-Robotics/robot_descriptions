@@ -2,10 +2,10 @@ import copy
 import json
 import xml.etree.ElementTree as ET
 
-import numpy as np
 import pytest
 
-from model_reference import ROOT, REFERENCE, RCB_FROM_MJ_OFFSET
+from apply_arm_limits import load as arm_limits
+from model_reference import ROOT
 from build_moveit_support import PROFILES, profile_data, rigid_collision_pairs, semantic
 from moveit_support.model_config import ARM_JOINTS, assemble_description, controller_configuration, select_profile
 from ros_support.robot_description import load_description
@@ -42,13 +42,11 @@ def test_moveit_adapter_preserves_all_physical_data_and_bounds_every_actuated_jo
     # Whole-tree equality covers inertia/COM, all visual/collision geometry,
     # every frame, joint axis, camera frame, dynamics and mimic relationship.
     assert ET.tostring(before) == ET.tostring(after)
-    if family == 'par6':
-        expected = np.asarray(REFERENCE['variants']['flange']['software_joint_limits_rad'])-RCB_FROM_MJ_OFFSET
-        np.testing.assert_allclose(np.asarray([data['position_limits'][n] for n in ARM_JOINTS]).T, expected, atol=1e-15)
-    else:
-        for name in ARM_JOINTS:
-            old = root.find(f'joint[@name="{name}"]/limit')
-            assert data['position_limits'][name] == [float(old.get('lower')),float(old.get('upper'))]
+    arm = arm_limits()
+    assert [data['position_limits'][n] for n in ARM_JOINTS] == [list(pair) for pair in zip(arm['lower'], arm['upper'])]
+    # The demo stays slower than the arm's own limits.
+    assert all(DEMO_LIMITS['arm']['max_velocity'] < v for v in arm['velocity'])
+    assert all(DEMO_LIMITS['arm']['max_acceleration'] < a for a in arm['acceleration'])
     controller, moveit = controller_configuration(data)
     names = moveit['moveit_simple_controller_manager']['controller_names']
     assert ('gripper_controller' in names) == data['has_gripper']
@@ -71,6 +69,8 @@ def test_semantics_use_selected_tcp_and_leave_nonadjacent_collisions_enabled(fam
     assert frozenset(['base_link','forearm_link']) not in disabled
     assert frozenset(['upper_arm_link','wrist_2_link']) not in disabled
     assert frozenset(['base_link','shoulder_link']) in disabled
+    states = [state.get('name') for state in srdf.findall('group_state') if state.get('group') == 'arm']
+    assert states == ['home', 'standby', 'park', 'dh_reference', 'master']
     for state in srdf.findall('group_state'):
         for joint in state.findall('joint'):
             low, high = data['position_limits'][joint.get('name')]

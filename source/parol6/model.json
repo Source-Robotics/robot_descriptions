@@ -12,7 +12,7 @@
     "meshes/L5.STL": "a6128037ab3bb73d8cc75e3b8c95ff617f3741da4d8e6eea566e4b6805ee11c4",
     "meshes/L6.STL": "8bb5aeba3923421418f2498080cac2c61b898aee343e4dc52c8a24b852742446"
   },
-  "joint_policy": "Use PAR6 axes and joint-origin orientations, including J6, and the user-corrected 177 mm forearm. Move the lower-arm mesh and wrist origin outward by 0.65 mm from the supplied export. Convert source joint bounds into the normalized coordinates.",
+  "joint_policy": "Use PAR6 axes and joint-origin orientations, including J6, and the user-corrected 177 mm forearm. Move the lower-arm mesh and wrist origin outward by 0.65 mm from the supplied export. Joint limits, speeds and torques are the ones shared with PAR6 (source/dynamics/arm_limits_and_poses.json).",
   "par6_from_parol6_joint_signs": [
     1.0,
     1.0,
@@ -122,5 +122,5 @@
     -1.0,
     -1.0
   ],
-  "actuation_policy": "User selected finite position control with torque limits. Retain PAR6 simulation estimates; open-loop hardware does not imply infinite stiffness."
+  "actuation_policy": "User selected finite position control with torque limits. Use PAR6 drive gains, friction and torque limits; open-loop hardware does not imply infinite stiffness."
 }

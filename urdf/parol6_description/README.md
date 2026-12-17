@@ -43,6 +43,8 @@ moving finger/jaw/slider assembly. See [DYNAMICS.md](docs/DYNAMICS.md) for limit
 this assumption and [DYNAMICS_AUDIT.md](docs/DYNAMICS_AUDIT.md) for validation.
 See [ACTUATION.md](docs/ACTUATION.md) for finite position-control settings;
 open-loop hardware does not imply infinite simulated joint stiffness.
+Joint limits, speeds, torques and named poses (`standby`, `park`, ...) are the
+same as PAR6's: [LIMITS_AND_POSES.md](docs/LIMITS_AND_POSES.md).
 See [KINEMATIC_REVIEW.md](docs/KINEMATIC_REVIEW.md) for dimensioned model snapshots
 and tool-specific DH tables for all six configurations.
 

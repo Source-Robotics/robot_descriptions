@@ -8,6 +8,7 @@
 | --- | --- |
 | [Product guides](../guides/README.md) | Downloads, tool/jaw options and opening instructions. |
 | [Current model status](MODEL_STATUS.md) | Measured data, remaining estimates and pending checks. |
+| [Joint limits and named poses](LIMITS_AND_POSES.md) | Limits, speeds, torques, drive values and poses, the same on PAR6 and PAROL6. |
 | [Colors and appearance](COLORS.md) | One shared palette, overrides and illustrated examples. |
 | [MSG camera](MSG_CAMERA.md) | Simulated views from the built-in camera. |
 | [Dimensioned review booklet](kinematics/robot_kinematics_review.pdf) | Both arms with all six tools, dimensions and DH tables. |

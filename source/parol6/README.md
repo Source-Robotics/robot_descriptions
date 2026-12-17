@@ -10,9 +10,9 @@ Normal generation uses only this repository. Refresh explicitly with
 component-assignment changes, and run `python tools/build.py`.
 
 Generated axes and origin orientations now match PAR6, including J6; names
-are mapped from L1-L6 to the common descriptive names. Original joint types
-are retained, with bounds converted into normalized coordinates. The old
-export angles are [q1,q2,-q3,-q4,-q5,-q6] relative to the public package.
+are mapped from L1-L6 to the common descriptive names. Joint types, limits,
+speeds and torques are PAR6's (`source/dynamics/arm_limits_and_poses.json`).
+The old export angles are [q1,q2,-q3,-q4,-q5,-q6] relative to the public package.
 The original fixed world attachment is omitted because base_link is the fixed
 root. L1-L5 are arm bodies; the
 L6 end-tool mesh is preserved here as reference and is replaced by whichever

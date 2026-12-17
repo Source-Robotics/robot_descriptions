@@ -5,7 +5,7 @@ Motor rotor inertias in RCB and simulation are uncalibrated estimates; the user 
 COM and inertia are transformed into matching DH frames before comparison.
 
 Reference: the versioned `source/dynamics/rcb_reference.json` snapshot captured 2026-10-31. Builds do not import a local runtime or motion application.
-Upstream arm data originates in `robots/PAR6.py`, tool data in `grippers/*.xml`, and limits in `robots/PAR6.xml`. Source hashes are recorded in the snapshot. Refresh only with `tools/import_rcb_reference.py --rcb-root PATH --date YYYY-MM-DD`.
+Upstream arm data originates in `robots/PAR6.py`, tool data in `grippers/*.xml`. Joint limits come from `source/dynamics/arm_limits_and_poses.json`. Source hashes are recorded in the snapshot. Refresh only with `tools/import_rcb_reference.py --rcb-root PATH --date YYYY-MM-DD`.
 The live dynamics builder is `utility/pinocchio_attach.py::build_pinocchio_dynamics`; it consumes those RTB link mass/COM/inertia values and reflected rotor inertia. A separate kinematic helper uses placeholder inertias and is not the measured dynamics reference.
 
 ## Physical mass updates reported 2026-10-28
@@ -38,7 +38,7 @@ This includes the existing estimated rotor/armature settings; see JSON for both 
 With rotor terms removed from both models, the largest relative arm mass-matrix difference is 0.4%.
 
 TCP maximum position/angle error against RCB: `{'mujoco': {'position_m': 2.5545220552182024e-06, 'angle_rad': 8.904398594191226e-06}, 'urdf': {'position_m': 7.21061038483164e-07, 'angle_rad': 1.5063370459637487e-14}}` (metres/radians).
-Joint-limit arrays are in the JSON. Portable URDF arm joints remain continuous and native MJCF ranges are permissive simulation ranges; neither is a copy of the RCB hardware limits.
+Joint-limit arrays are in the JSON. URDF and MJCF use the soft limits of the robot.
 
 ## msg (MSG_small_motor_150mm_rail)
 
@@ -57,7 +57,7 @@ This includes the existing estimated rotor/armature settings; see JSON for both 
 With rotor terms removed from both models, the largest relative arm mass-matrix difference is 1.3%.
 
 TCP maximum position/angle error against RCB: `{'mujoco': {'position_m': 3.0935994823844436e-06, 'angle_rad': 8.904398594191226e-06}, 'urdf': {'position_m': 3.1691857816043674e-06, 'angle_rad': 8.624398452343e-06}}` (metres/radians).
-Joint-limit arrays are in the JSON. Portable URDF arm joints remain continuous and native MJCF ranges are permissive simulation ranges; neither is a copy of the RCB hardware limits.
+Joint-limit arrays are in the JSON. URDF and MJCF use the soft limits of the robot.
 
 ## ssg48 (SSG48)
 
@@ -76,7 +76,7 @@ This includes the existing estimated rotor/armature settings; see JSON for both 
 With rotor terms removed from both models, the largest relative arm mass-matrix difference is 5.1%.
 
 TCP maximum position/angle error against RCB: `{'mujoco': {'position_m': 3.080888761319944e-06, 'angle_rad': 8.904398594191226e-06}, 'urdf': {'position_m': 3.4596975227391915e-06, 'angle_rad': 1.0913461085021562e-05}}` (metres/radians).
-Joint-limit arrays are in the JSON. Portable URDF arm joints remain continuous and native MJCF ranges are permissive simulation ranges; neither is a copy of the RCB hardware limits.
+Joint-limit arrays are in the JSON. URDF and MJCF use the soft limits of the robot.
 
 ## Interpretation
 
