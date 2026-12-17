@@ -48,8 +48,8 @@
   "dimension_source": "urdf/par6_description/par6_flange.urdf",
   "snapshot_source": "mujoco/par6/scene_flange.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "353e91c3c838cdae6047f1493a58bf3d80a817e1eba5ea268706f7a773f2a84f",
-  "native_model_sha256": "b6e0819df0137110772556c89f45f905211c6217a57e5c57f9b31b52992b9bbb",
+  "urdf_sha256": "ae02ca0cda91ddd71ccf14ba6ff4366445fb1ed35984fa659515d35b9ac6ea5f",
+  "native_model_sha256": "967fa3e3aaee50da72755d69a385428a174e1a9f54892a4f4eeac55ec77462f6",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.004047578874950707,
-      0.0013500030326437647
+      0.0029259764318395917,
+      0.001095528533401456
     ],
     "dh_urdf": [
-      3.094342145192671e-12,
-      1.1661527832982517e-12
+      2.739554051352632e-12,
+      9.96904030489692e-13
     ],
     "dh_mujoco": [
-      0.00404757887618255,
-      0.0013500030322907747
+      0.0029259764320796154,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

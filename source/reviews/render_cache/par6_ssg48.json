@@ -1,5 +1,5 @@
 {
-  "visual_signature": "c6977055bab694cc5b6f7bb1a500491f34280b185c5827aa72fbea3525cc1863",
+  "visual_signature": "3276490cb42625c1926f3b5a32c71d14e675ce9d26f034bcca60763d90015f52",
   "visual_inputs": {
     "mesh:base_link.STL": "916731a1863cc0b2b4da0b64942dcb25cafbf31ab1c7fef280218f038e1c26d4",
     "mesh:shoulder.STL": "4b774a3b0902aa79c10e799201ef72c554bd0eacfc17b144e992a81fa37d254e",
@@ -28,7 +28,7 @@
     "mesh:contacts/ssg48_solid/right_04.STL": "6cfe751a3ad1d0adef7a7fa3e1fc23f791882f3f17f47281b16c484943305924",
     "mesh:contacts/ssg48_solid/right_05.STL": "4b3272546ebcfc0f2586c1f1578a70371e410568ecceff2448d6f5a088d6a26c",
     "texture:assets/branding/par6_badge.png": "70c52397ef3928c5c1cb144b4b76bd6537c736d6bf1ce5d3fb675492e0ca08b9",
-    "xml:par6_ssg48.xml": "8a0fd2f59e824453907f3800eb2a96b332acc0164a86b1fbb3189b3077ea1add",
+    "xml:par6_ssg48.xml": "507ea953bd9425fedb5391e34becad30501ba37ceb0ce276becec52a02e291ca",
     "xml:scene_ssg48.xml": "5ebc773cfb9ffe101d90ca9d4d287e4d3703b0e665940f35c437b4b827a54e2d"
   },
   "projection": {
@@ -54,5 +54,5 @@
     "orthographic": true,
     "registration_error_max_px": 0.4088001034451091
   },
-  "image_sha256": "f23ad19dc3f7edd61412f47fc6668914593822ac40ed75ebe108bc72b2f74aea"
+  "image_sha256": "2c42afa79b1e0bc2ca211b20099556a1f2617b6ab0a9105e540cc17a4ef5a596"
 }

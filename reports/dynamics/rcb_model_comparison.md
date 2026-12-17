@@ -33,7 +33,7 @@ MSG moving assemblies include finger, jaw and sliding elements; the 39.3 g figur
 | complete_tool | 55.500 | 55.500 | 55.500 | 8.046 | 8.046 | n/a | n/a |
 
 Largest gravity torque differences over 25 poses, J1-J6 (Nm): `[0.0, 0.004, 0.004, 0.001, 0.004, 0.0]`.
-Largest relative arm mass-matrix difference: 5.3%.
+Largest relative arm mass-matrix difference: 0.4%.
 This includes the existing estimated rotor/armature settings; see JSON for both arrays.
 With rotor terms removed from both models, the largest relative arm mass-matrix difference is 0.4%.
 
@@ -52,7 +52,7 @@ Joint-limit arrays are in the JSON. URDF and MJCF use the soft limits of the rob
 | complete_tool | 370.000 | 380.000 | 380.000 | 5.849 | 6.208 | 28.1% | 24.3% |
 
 Largest gravity torque differences over 25 poses, J1-J6 (Nm): `[0.0, 0.043, 0.035, 0.019, 0.022, 0.02]`.
-Largest relative arm mass-matrix difference: 3.8%.
+Largest relative arm mass-matrix difference: 1.3%.
 This includes the existing estimated rotor/armature settings; see JSON for both arrays.
 With rotor terms removed from both models, the largest relative arm mass-matrix difference is 1.3%.
 
@@ -71,7 +71,7 @@ Joint-limit arrays are in the JSON. URDF and MJCF use the soft limits of the rob
 | complete_tool | 414.840 | 440.000 | 440.000 | 20.881 | 20.881 | 27.9% | 27.9% |
 
 Largest gravity torque differences over 25 poses, J1-J6 (Nm): `[0.0, 0.069, 0.046, 0.019, 0.065, 0.001]`.
-Largest relative arm mass-matrix difference: 6.6%.
+Largest relative arm mass-matrix difference: 4.9%.
 This includes the existing estimated rotor/armature settings; see JSON for both arrays.
 With rotor terms removed from both models, the largest relative arm mass-matrix difference is 5.1%.
 

@@ -102,7 +102,7 @@
     "pneumatic"
   ],
   "dynamics": "Inherit PAR6 mass, local COM and central inertia in corresponding CAD link frames, separately for each format. These are user-authorized shared estimates for PAROL6, not a PAROL6 measurement.",
-  "joint_policy": "Use PAR6 axes and joint-origin orientations, including J6, and the user-corrected 177 mm forearm. Move the lower-arm mesh and wrist origin outward by 0.65 mm from the supplied export. Convert source joint bounds into the normalized coordinates.",
+  "joint_policy": "Use PAR6 axes and joint-origin orientations, including J6, and the user-corrected 177 mm forearm. Move the lower-arm mesh and wrist origin outward by 0.65 mm from the supplied export. Joint limits, speeds and torques are the ones shared with PAR6 (source/dynamics/arm_limits_and_poses.json).",
   "par6_from_parol6_joint_signs": [
     1.0,
     1.0,
@@ -119,7 +119,7 @@
     -1.0,
     -1.0
   ],
-  "actuation_policy": "User selected finite position control with torque limits. Retain PAR6 simulation estimates; open-loop hardware does not imply infinite stiffness.",
+  "actuation_policy": "User selected finite position control with torque limits. Use PAR6 drive gains, friction and torque limits; open-loop hardware does not imply infinite stiffness.",
   "geometry": {
     "forearm_distance_m": 0.177,
     "source_forearm_distance_m": 0.17635,

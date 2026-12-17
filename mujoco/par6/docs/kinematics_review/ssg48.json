@@ -48,8 +48,8 @@
   "dimension_source": "urdf/par6_description/par6_ssg48.urdf",
   "snapshot_source": "mujoco/par6/scene_ssg48.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "1502215131eb3df0b6722f3d91ff6632cbfa8ed51ed005b75522761fa783649a",
-  "native_model_sha256": "2bd859d90e2a11d74f59406707ab8fe1212fe5c78894c8641c97d7b98c0eada3",
+  "urdf_sha256": "02b668509cb713e315adbc4465815da5bf01bd7d5b753fc713a3e8f79b260b4e",
+  "native_model_sha256": "61984c58b8caef9b80eed4dd73eddeb6cd8b9b6badb813b361725c4fbe72bb4a",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
@@ -121,16 +121,16 @@
   "poses_checked": 128,
   "max_error_mm_deg": {
     "urdf_mujoco": [
-      0.0009146280025623083,
-      0.00033876424764752675
+      0.0008720268349583187,
+      0.0002947083762344558
     ],
     "dh_urdf": [
-      0.005262095434717223,
-      0.0010475394717103638
+      0.0037579155721626004,
+      0.0009679095878767852
     ],
     "dh_mujoco": [
-      0.0052931514783523155,
-      0.0013500030322907747
+      0.0041831249684468556,
+      0.0010955285331187446
     ]
   },
   "dh_convention": "Rz(theta) Tz(d) Tx(a) Rx(alpha)",

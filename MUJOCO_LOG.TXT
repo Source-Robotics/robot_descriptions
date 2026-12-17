@@ -1,0 +1,6 @@
+Thu Dec 17 13:14:14 2026
+ERROR: plugin 'mujoco.sdf.bolt' is already registered
+
+Thu Dec 17 13:14:25 2026
+ERROR: plugin 'mujoco.sdf.bolt' is already registered
+
