@@ -28,7 +28,7 @@ robot_descriptions/
   reports/      Results grouped by topic
   LICENSES/     Support-code license text
   .github/      Build and release automation
-  dist/         Local ZIPs/checksums; ignored by Git
+  dist/         Local ZIPs, pip wheel and checksums; ignored by Git
 ```
 
 Each browsing folder has a README explaining its contents. Detailed results

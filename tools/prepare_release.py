@@ -1,4 +1,4 @@
-"""Validate release versions and prepare checksummed GitHub release assets."""
+"""Validate release versions and prepare checksummed GitHub release assets, the pip wheel among them."""
 
 from pathlib import Path
 import argparse
@@ -6,8 +6,13 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import xml.etree.ElementTree as ET
 import zipfile
+
+# Also support Python's isolated (-I) mode, which the workflow uses: it leaves this folder out of the import path.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from build_wheel import build as build_wheel  # noqa: E402
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGES={'par6_mujoco.zip':'par6','par6_urdf.zip':'par6_description',
@@ -43,6 +48,8 @@ def prepare(root=ROOT,tag=None):
             actual=ET.fromstring(archive.read(f'{package}/package.xml')).findtext('version')
             if actual!=version:raise ValueError(f'Archive version mismatch: {filename}')
         files.append(path)
+    # The pip package, made from the ten model ZIPs just checked (tools/build_wheel.py)
+    files.append(build_wheel(root/'dist',PACKAGES,version))
     booklet=root/'docs/kinematics/robot_kinematics_review.pdf'
     if not booklet.read_bytes().startswith(b'%PDF-'):raise ValueError('Invalid review booklet')
     pdf=root/'dist'/booklet.name
@@ -59,7 +66,7 @@ def prepare(root=ROOT,tag=None):
     files.append(path)
     checksums=''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n' for p in files)
     (root/'dist/SHA256SUMS').write_text(checksums,encoding='ascii',newline='\n')
-    print(f'Prepared {expected}: {len(PACKAGES)} model ZIPs, {len(MOVEIT_PACKAGES)} MoveIt ZIPs, review PDF, manifest and SHA256SUMS.',flush=True)
+    print(f'Prepared {expected}: {len(PACKAGES)} model ZIPs, {len(MOVEIT_PACKAGES)} MoveIt ZIPs, the pip wheel, review PDF, manifest and SHA256SUMS.',flush=True)
     return manifest
 
 

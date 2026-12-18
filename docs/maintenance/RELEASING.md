@@ -1,7 +1,7 @@
 # Publishing a description release
 
-This repository is the source for ten model distributions and two MoveIt
-configuration distributions. Model changes and
+This repository is the source for ten model distributions, two MoveIt
+configuration distributions and one pip package made from the ten. Model changes and
 generation tools belong here. Hardware repositories contain product guides,
 previews and release links. Software consumers can pin this repository as a
 submodule when they load models directly from a source checkout.
@@ -34,11 +34,65 @@ git push origin v2.13.0
 ```
 
 The GitHub Actions workflow tests and builds that tag, checks every ZIP's
-version against it, and publishes ten model ZIPs, two MoveIt ZIPs, the review PDF, a source
+version against it, and publishes ten model ZIPs, two MoveIt ZIPs, the pip wheel, the review PDF, a source
 manifest and SHA-256 checksums. Only the tag's release job has repository
 write permission. Release publishing waits for the portable build, ROS display
 tests and MoveIt planning/mock-execution tests on both Humble and Jazzy.
 Existing releases are not overwritten.
+
+## The pip package
+
+`python -I tools/prepare_release.py` also writes
+`dist/source_robotics_descriptions-VERSION-py3-none-any.whl`, the pip package
+`source-robotics-descriptions`. [tools/build_wheel.py](../../tools/build_wheel.py)
+makes it from the ten model ZIPs, so pip and a downloaded ZIP hold the same
+bytes under the same version. It is listed in `release_manifest.json` and
+`SHA256SUMS` and attached to the GitHub release, where a computer without
+access to PyPI can take it from (`pip install FILE.whl`).
+
+What is in it besides the model packages:
+
+| Part | Source |
+| --- | --- |
+| The Python module `source_robotics_descriptions` | [tools/pip_support/source_robotics_descriptions/](../../tools/pip_support/source_robotics_descriptions/) |
+| The page shown on PyPI | [tools/pip_support/README.md](../../tools/pip_support/README.md) |
+| Name, summary, licenses, links | the constants at the top of `tools/build_wheel.py` |
+
+The two MoveIt configurations are not in it. A new product needs its name in
+`PRODUCTS` of the module; the build refuses ZIPs the module does not name.
+
+### Uploading to PyPI
+
+The workflow's `pypi` job uploads the release's wheel by PyPI trusted
+publishing: PyPI accepts the upload because GitHub proves which repository and
+workflow sent it, and no password or token is stored. The job runs only for a
+`v*` tag, after the GitHub release, and only when it is switched on. Set up
+once:
+
+1. On pypi.org, in the account that will own the project, add a trusted
+   publisher (a "pending" one before the first upload) with: project name
+   `source-robotics-descriptions`, owner `Source-Robotics`, repository
+   `robot_descriptions`, workflow `models.yml`, environment `pypi`.
+2. In this repository's settings, create the environment `pypi`. Adding
+   yourself as a required reviewer makes every upload wait for your approval.
+3. In this repository's settings, add the Actions variable `PYPI_PUBLISH` with
+   the value `true`. Without it the job is skipped and nothing is uploaded.
+
+A version on PyPI can never be replaced, only withdrawn ("yanked"): a mistake
+is fixed by a new version. The package's name is permanent.
+
+### A trial upload
+
+TestPyPI (test.pypi.org) is a separate practice copy of PyPI with its own
+accounts. Register the same trusted publisher there with the environment
+`testpypi`, then start the workflow by hand on a branch (Actions, "Build and
+release description packages", "Run workflow") with `testpypi` ticked. The
+`testpypi` job uploads that branch's wheel. A version can be uploaded there
+only once too. Install it for a look with:
+
+```bash
+pip install --index-url https://test.pypi.org/simple/ source-robotics-descriptions
+```
 
 ## Update hardware-repository guides
 

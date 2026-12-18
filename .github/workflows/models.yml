@@ -6,6 +6,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      testpypi:
+        description: Upload this branch's pip wheel to TestPyPI (a version can be uploaded there only once)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -184,7 +189,49 @@ jobs:
             dist/ssg48_mujoco.zip dist/ssg48_urdf.zip \
             dist/raft_mujoco.zip dist/raft_urdf.zip \
             dist/par6_moveit_config.zip dist/parol6_moveit_config.zip \
+            "dist/source_robotics_descriptions-${GITHUB_REF_NAME#v}-py3-none-any.whl" \
             dist/robot_kinematics_review.pdf dist/release_manifest.json dist/SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "Robot descriptions $GITHUB_REF_NAME" \
             --notes-file "docs/releases/$GITHUB_REF_NAME.md"
+
+  pypi:
+    # The same wheel the release job attached, uploaded to PyPI by trusted publishing: GitHub proves which
+    # repository and workflow this is, so nothing secret is stored. It runs only when the repository variable
+    # PYPI_PUBLISH is "true" (docs/maintenance/RELEASING.md, "The pip package").
+    if: startsWith(github.ref, 'refs/tags/v') && vars.PYPI_PUBLISH == 'true'
+    needs: [release]
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: robot-description-packages
+          path: artifact
+      - name: Keep only the wheel
+        run: mkdir upload && cp artifact/source_robotics_descriptions-*.whl upload/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: upload
+
+  testpypi:
+    # A trial upload to TestPyPI, started by hand: Actions, this workflow, "Run workflow", tick "testpypi".
+    if: github.event_name == 'workflow_dispatch' && inputs.testpypi
+    needs: [standalone]
+    runs-on: ubuntu-24.04
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: robot-description-packages
+          path: artifact
+      - name: Keep only the wheel
+        run: mkdir upload && cp artifact/source_robotics_descriptions-*.whl upload/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: upload
+          repository-url: https://test.pypi.org/legacy/

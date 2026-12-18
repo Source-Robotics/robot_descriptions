@@ -17,7 +17,8 @@ purpose below. Generated JSON records now live in [reports/](../reports/README.m
 | --- | --- |
 | [build.py](build.py) | Main build: generates assets, synchronizes physical data, builds all products, validates them and writes ZIPs. |
 | [package_models.py](package_models.py) | Creates all ten independent ZIPs, extracts them and checks their contents/assets. |
-| [prepare_release.py](prepare_release.py) | Checks version consistency and prepares release assets, manifest and SHA-256 checksums. |
+| [build_wheel.py](build_wheel.py) | Makes the pip package `source-robotics-descriptions` (one wheel) from the ten model ZIPs and checks it. `prepare_release.py` calls it. |
+| [prepare_release.py](prepare_release.py) | Checks version consistency and prepares release assets, the pip wheel, manifest and SHA-256 checksums. |
 | [export_hardware_guide.py](export_hardware_guide.py) | Copies a product guide and its local previews to a hardware repository, linking model/docs paths to a chosen central revision. |
 
 ## Generate models and documentation
@@ -87,6 +88,7 @@ purpose below. Generated JSON records now live in [reports/](../reports/README.m
 
 - [ros_support/](ros_support/): installed URDF helpers, display launch template and Linux display checks.
 - [moveit_support/](moveit_support/): planning/mock-control templates and Linux integration checks.
+- [pip_support/](pip_support/): the Python module that goes into the pip package, and the page shown on PyPI.
 
 These are support-code sources. Users launch the installed packages under
 `urdf/` or `moveit/`; see [ROS 2](../docs/ROS2.md) and [MoveIt](../docs/MOVEIT2.md).
