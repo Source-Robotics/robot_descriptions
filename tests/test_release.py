@@ -39,9 +39,9 @@ def test_release_rejects_mixed_package_versions(tmp_path):
 
 def test_release_checksums_match_every_downloadable_asset(tmp_path):
     release_fixture(tmp_path);manifest=prepare(tmp_path,tag='v2.12.1')
-    assert len(manifest['assets'])==13
+    assert len(manifest['assets'])==14
     lines=(tmp_path/'dist/SHA256SUMS').read_text().splitlines()
-    assert len(lines)==14
+    assert len(lines)==15
     for line in lines:
         digest,name=line.split('  ')
         assert digest==hashlib.sha256((tmp_path/'dist'/name).read_bytes()).hexdigest()
@@ -62,5 +62,8 @@ def test_release_workflow_publishes_every_prepared_package():
     workflow = (Path(__file__).resolve().parents[1]/'.github/workflows/models.yml').read_text(encoding='utf-8')
     command = workflow[workflow.index('gh release create'):workflow.index('--repo', workflow.index('gh release create'))]
     uploads = set(re.findall(r'dist/([\w.-]+)', command))
-    assert set(PACKAGES) | set(MOVEIT_PACKAGES) | {'robot_kinematics_review.pdf', 'release_manifest.json', 'SHA256SUMS'} == uploads
+    # the wheel's name carries the version, so the job spells it with the tag: the pattern stops at the '$'
+    assert '"dist/source_robotics_descriptions-${GITHUB_REF_NAME#v}-py3-none-any.whl"' in command
+    assert set(PACKAGES) | set(MOVEIT_PACKAGES) | {'source_robotics_descriptions-', 'robot_kinematics_review.pdf',
+                                                   'release_manifest.json', 'SHA256SUMS'} == uploads
 
