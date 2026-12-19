@@ -7,7 +7,7 @@ https://github.com/Source-Robotics/robot_descriptions, in one Python package:
 
     import source_robotics_descriptions as srd
 
-    srd.__version__                           # '3.0.0', the description release
+    srd.__version__                           # '3.1.0', the description release
     srd.package_dir('par6')                   # .../urdf/par6_description
     srd.package_dir('par6', 'mujoco')         # .../mujoco/par6
     srd.variants('par6')                      # ['flange', 'msg', 'msg-tpu-glue', ...]

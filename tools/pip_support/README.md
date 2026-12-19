@@ -23,7 +23,7 @@ library: open the files with the one you use.
 ```python
 import source_robotics_descriptions as srd
 
-srd.__version__                           # the description release, e.g. '3.0.0'
+srd.__version__                           # the description release, e.g. '3.1.0'
 srd.package_dir('par6')                   # .../urdf/par6_description
 srd.package_dir('par6', 'mujoco')         # .../mujoco/par6
 srd.variants('par6')                      # ['flange', 'msg', 'msg-tpu-glue', ...]

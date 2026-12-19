@@ -6,7 +6,7 @@
   "license": "CC-BY-4.0",
   "sourceUrl": "https://github.com/Source-Robotics/robot_descriptions",
   "sourceRevision": "PAROL6 included export; see source/parol6/model.json in the authoring repository",
-  "packageVersion": "3.0.0",
+  "packageVersion": "3.1.0",
   "entry": "parol6_msg.urdf",
   "dof": 6,
   "armActuators": [

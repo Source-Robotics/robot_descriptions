@@ -8,7 +8,7 @@ collision geometry, joints and mass properties, ready to open without a CAD buil
 
 [![Model validation](https://github.com/Source-Robotics/robot_descriptions/actions/workflows/models.yml/badge.svg)](https://github.com/Source-Robotics/robot_descriptions/actions/workflows/models.yml)
 
-[**Downloads**](#downloads) · [**Quick start**](#quick-start) · [**Change colors**](#customize) · [**Documentation**](docs/README.md) · [**Folder map**](REPOSITORY_GUIDE.md)
+[**Downloads**](#downloads) · [**Quick start**](#quick-start) · [**Python (pip)**](#python-pip) · [**Change colors**](#customize) · [**Documentation**](docs/README.md) · [**Folder map**](REPOSITORY_GUIDE.md)
 
 ## Meet the models
 
@@ -96,6 +96,26 @@ explains the scope and the separate hardware integration. ROS 1 display entry
 points remain available in the URDF packages.
 
 </details>
+
+## Python (pip)
+
+Every URDF and MuJoCo model is also one Python package, with the same files and
+version as the release ZIPs:
+
+```bash
+pip install source-robotics-descriptions
+```
+
+```python
+import source_robotics_descriptions as srd
+
+srd.model_file('par6', 'msg')             # path of PAR6 with MSG, URDF
+srd.model_file('par6', 'msg', 'mujoco')   # the same in MuJoCo
+srd.variants('par6')                      # the six end-effector configurations
+```
+
+It holds data and path functions only; open the files with the library you use.
+The [package's page](tools/pip_support/README.md) lists every function.
 
 ## Customize
 

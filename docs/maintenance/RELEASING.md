@@ -74,9 +74,15 @@ once:
    `source-robotics-descriptions`, owner `Source-Robotics`, repository
    `robot_descriptions`, workflow `models.yml`, environment `pypi`.
 2. In this repository's settings, create the environment `pypi`. Adding
-   yourself as a required reviewer makes every upload wait for your approval.
+   yourself as a required reviewer makes every upload wait for your approval;
+   a deployment rule for tags `v*` keeps a branch from using it.
 3. In this repository's settings, add the Actions variable `PYPI_PUBLISH` with
    the value `true`. Without it the job is skipped and nothing is uploaded.
+
+All three are in place for this repository since 3.1.0: the `pypi` environment
+waits for the maintainer's approval and accepts only tags `v*`. After a tag's
+release job, approve the waiting `pypi` job in the workflow run; the package is
+on PyPI a minute later.
 
 A version on PyPI can never be replaced, only withdrawn ("yanked"): a mistake
 is fixed by a new version. The package's name is permanent.

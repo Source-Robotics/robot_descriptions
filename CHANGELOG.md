@@ -1,5 +1,13 @@
 # Changelog - Source Robotics robot descriptions
 
+## 3.1.0 - 2026-12-19
+
+- New: every URDF and MuJoCo model as one Python package, `pip install source-robotics-descriptions`. It holds the
+  same files as the release ZIPs, under the same version; `source_robotics_descriptions.model_file('par6', 'msg')`
+  gives the path of the file to open. See [Python (pip)](README.md#python-pip).
+- Each release also attaches the package file (`.whl`) for computers without access to PyPI.
+- Models, geometry, physical data, the ZIP downloads and the MoveIt packages are unchanged.
+
 ## 3.0.0 - 2026-12-17
 
 - PAR6 and PAROL6 now carry the robot's own joint limits, top speeds and torque limits, one shared set for every tool
