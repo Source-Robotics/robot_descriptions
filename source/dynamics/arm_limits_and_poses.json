@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "captured_date": "2026-12-17",
+  "captured_date": "2026-12-20",
   "upstream": "RCB-Runtime",
   "upstream_files_sha256": {
-    "robots/PAR6.xml": "c51183d31304a8581e42330e282c6e9656eae2d9d390580ee1c8976e566fc988",
-    "robots/PAR6_actuators.json": "8cb6b997fab2b3a4b599420c636c5446196e6274f218ded18f6c42469b6ff86e"
+    "robots/PAR6.xml": "9fd55e58ac1ad2f21ade7e460dfd38a23500ac3d8cd9097a924be1333087a264",
+    "robots/PAR6_actuators.json": "f612f5b52645fe08b40fa39bbb9392930ee40d8e5f2ae4b66a6c631b835e6517"
   },
   "applies_to": [
     "par6",
@@ -120,6 +120,24 @@
       0.12,
       0.104,
       0.081
+    ]
+  },
+  "pd_actuator": {
+    "kp_nm_per_rad": [
+      11.9869,
+      80.0015,
+      60.105,
+      4.9982,
+      4.9982,
+      5.0124
+    ],
+    "kv_nm_s_per_rad": [
+      2.93079,
+      6.94624,
+      3.11475,
+      0.294804,
+      0.317251,
+      0.149624
     ]
   },
   "named_poses_rad": {

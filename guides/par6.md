@@ -97,6 +97,10 @@ PAR6 and PAROL6. The poses `standby`, `park`, `dh_reference`, `master` and
 `home` are MuJoCo keyframes and MoveIt named states. For URDF they are in
 `config/named_poses.json`. [All values](../docs/LIMITS_AND_POSES.md).
 
+The MuJoCo package has the arm twice: with the gains of the robot's position control, and in `pd/` with those of its PD
+control, for contact and reinforcement learning. [What to send, and how to use the same gains on the
+robot](../docs/LIMITS_AND_POSES.md#pd-control).
+
 ## 6. Check dimensions and frames
 
 For MSG configurations, see [the built-in camera view](../docs/MSG_CAMERA.md).

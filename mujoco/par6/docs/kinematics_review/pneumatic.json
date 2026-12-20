@@ -48,8 +48,8 @@
   "dimension_source": "urdf/par6_description/par6_pneumatic.urdf",
   "snapshot_source": "mujoco/par6/scene_pneumatic.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "6a243911762b6af8201dc1c67a165a372d354991dc9770fed025b767d8350099",
-  "native_model_sha256": "8e2fab595879d6f313c2c3c7d0bf5c7b692af0fc46bf697ea73ab7cf6821071c",
+  "urdf_sha256": "6caafb9340036f54e0c18899d7eb7d38f6484430218054dcb7883b08d6dee77c",
+  "native_model_sha256": "76ee23bb2b37ceb6851ceb8c785f83d2c354fbd33b813aab93c2e3649e48409e",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

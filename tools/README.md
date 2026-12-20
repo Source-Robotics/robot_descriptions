@@ -32,7 +32,7 @@ purpose below. Generated JSON records now live in [reports/](../reports/README.m
 | [build_gripper_contacts.py](build_gripper_contacts.py) | Generates the convex finger collision pieces while preserving inertia. |
 | [build_grasp_benches.py](build_grasp_benches.py) | Creates the box/cylinder electric-gripper test fixtures. |
 | [sync_model_dynamics.py](sync_model_dynamics.py) | Applies reference arm mass properties and corrected tool masses to the models. |
-| [apply_arm_limits.py](apply_arm_limits.py) | Writes the shared joint limits, drive values and named poses into every PAR6 and PAROL6 model. |
+| [apply_arm_limits.py](apply_arm_limits.py) | Writes the shared joint limits, drive values and named poses into every PAR6 and PAROL6 model, and makes PAR6's PD models (`mujoco/par6/pd/`). |
 | [build_pneumatic.py](build_pneumatic.py) | Splits the original pneumatic assembly into housing/two moving jaws and generates both formats. |
 | [build_parol6.py](build_parol6.py) | Generates PAROL6 from included original CAD exports and shared PAR6 tool/physical data. |
 | [build_standalone_grippers.py](build_standalone_grippers.py) | Exports independent MSG/SSG48 packages from maintained arm-mounted tool subtrees. |

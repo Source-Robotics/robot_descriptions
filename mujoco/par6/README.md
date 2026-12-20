@@ -34,6 +34,7 @@ python -m mujoco.viewer --mjcf=scene_msg.xml
 | `assets/` | Geometry, textures and collision pieces. |
 | [`docs/`](docs) | DH tables, physical-data notes, actuation assumptions, contact checks and dimensioned review sheets. |
 | [`previews/`](previews) | Model preview images. |
+| [`pd/`](pd) | The same six arms with the gains of the robot's PD control. |
 | `bench/` | Eight electric-gripper grasp-test fixtures. |
 
 The entry files, README, license and package metadata stay at the package root.

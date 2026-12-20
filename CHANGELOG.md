@@ -1,5 +1,17 @@
 # Changelog - Source Robotics robot descriptions
 
+## Unreleased
+
+- **The MuJoCo arms now carry their own weight**, as the robot does: `gravcomp="1"` on every moving body, inside the joint's torque
+  limit. The joints no longer sag without a payload. A simulation that adds a gravity torque itself must stop doing so, or
+  the arm carries its weight twice; `model.body_gravcomp[:] = 0` gives the arm from before.
+- New: PAR6 in PD control, `mujoco/par6/pd/`: the same six arms with the stiffness and damping the robot uses there, in the units
+  of `robot.set_joint_stiffness()`.
+- The PAR6 and PAROL6 URDF files now have each arm joint's damping and friction (`<dynamics>`), the values the MuJoCo models have.
+- [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md) says what to send to the MuJoCo actuators so that the arm
+  follows as the real one, and how to use the same PD gains on the robot.
+- Geometry, masses, limits, position gains, the standalone grippers and RAFT are unchanged.
+
 ## 3.1.0 - 2026-12-19
 
 - New: every URDF and MuJoCo model as one Python package, `pip install source-robotics-descriptions`. It holds the

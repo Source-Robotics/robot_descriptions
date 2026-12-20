@@ -68,6 +68,7 @@
     <child link="shoulder_link" />
     <axis xyz="0 0 1" />
     <limit lower="-2.844887" upper="2.86234" effort="4.21478" velocity="3.1416" />
+    <dynamics damping="0.081" friction="0.202" />
   </joint>
   <link name="upper_arm_link">
     <inertial>
@@ -103,6 +104,7 @@
     <child link="upper_arm_link" />
     <axis xyz="0 0 1" />
     <limit lower="-0.802851" upper="1.43117" effort="20.5759" velocity="1.571" />
+    <dynamics damping="0.618" friction="0.547" />
   </joint>
   <link name="forearm_link">
     <inertial>
@@ -132,6 +134,7 @@
     <child link="forearm_link" />
     <axis xyz="0 0 1" />
     <limit lower="-1.151917" upper="3.420845" effort="14.44" velocity="1.745" />
+    <dynamics damping="0.442" friction="0.591" />
   </joint>
   <link name="wrist_1_link">
     <inertial>
@@ -161,6 +164,7 @@
     <child link="wrist_1_link" />
     <axis xyz="0 0 1" />
     <limit lower="-2.617994" upper="2.530727" effort="1.7934" velocity="7.7" />
+    <dynamics damping="0.01" friction="0.12" />
   </joint>
   <link name="wrist_2_link">
     <inertial>
@@ -190,6 +194,7 @@
     <child link="wrist_2_link" />
     <axis xyz="0 0 1" />
     <limit lower="-1.675516" upper="1.58825" effort="1.7934" velocity="7.7" />
+    <dynamics damping="0.041" friction="0.104" />
   </joint>
   <link name="wrist_3_link" />
   <joint name="wrist_3_joint" type="revolute">
@@ -198,6 +203,7 @@
     <child link="wrist_3_link" />
     <axis xyz="0 0 -1" />
     <limit lower="-3.316126" upper="3.316126" effort="1.7214" velocity="3.927" />
+    <dynamics damping="0.04" friction="0.081" />
   </joint>
   <link name="flange" />
   <joint name="flange_fixed_joint" type="fixed">

@@ -58,6 +58,9 @@ def capture(rcb_root, date):
             'armature_kg_m2': rounded(drive['armature_kgm2']),
             'damping_nm_s_per_rad': rounded(drive['friction_viscous_nm_s']),
             'frictionloss_nm': rounded(drive['friction_coulomb_nm'])},
+        # The same drives in PD control: a spring with a damper at each joint, no integral.
+        'pd_actuator': {'kp_nm_per_rad': rounded(drive['pd_stiffness_nm_per_rad']),
+                        'kv_nm_s_per_rad': rounded(drive['pd_damping_nm_s_per_rad'])},
         'named_poses_rad': {name: poses[name] for name in ('standby', 'park', 'dh_reference', 'master')},
     }
 

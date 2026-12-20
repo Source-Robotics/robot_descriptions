@@ -80,6 +80,7 @@ its two jaw options. They have a fixed mounting frame and moving fingers.
 | `scene.xml` | Default viewer scene: MSG for either arm; Solid jaws for either standalone gripper. |
 | `scene_<option>.xml` | Viewer scene for one option; includes the model and adds a floor, lighting and viewer settings. Open this for a quick look. |
 | `<product>_<option>.xml` | Native MJCF robot/gripper definition: bodies, joints, inertials, visuals, collisions and actuators. Use this when integrating into another MuJoCo world. |
+| `pd/` | PAR6 only: the same six models and scenes with the gains of the robot's PD control. Generated; they use `../assets/`. |
 | `assets/` | Meshes and textures referenced by that package. Keep them with the XML files. |
 | `assets/visual/` | Mesh partitions that let motors, gearboxes, lens and structural parts use different materials. |
 | `assets/branding/` | Textured side-panel visuals, UV meshes/materials and the baked badge PNG. |

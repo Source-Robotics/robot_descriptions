@@ -19,7 +19,8 @@ Angles on this page are the models' joint angles. All zeros is the DH reference 
 
 - The models stop at the **soft limits**, the range the robot itself allows. The mechanical stops are here for reference.
 - The robot's own program also keeps the arm from hitting itself. Joint limits alone do not.
-- URDF holds position, speed and torque limits. It has no field for acceleration.
+- URDF holds position, speed and torque limits, and each joint's damping and friction (`<dynamics>`, the same values as in
+  MuJoCo below). It has no field for acceleration, gains or the motor's inertia.
 - MuJoCo holds position and torque limits. It has no joint speed limit, so limit the speed of the targets you send.
 
 ## Named poses
@@ -72,14 +73,82 @@ Real torque limits only work with real gains and friction, so all of them change
 | J5 | 16.8353 | 0.374117 | 0.041 | 0.104 | 0.0000912 |
 | J6 | 194.978 | 0.897743 | 0.04 | 0.081 | 0.00015 |
 
-The gains come from the robot's drive settings and the friction from measurements. The armature is an estimate. Two differences from the real arm remain:
+The gains come from the robot's drive settings and the friction from measurements. The armature is an estimate.
 
-- A position actuator has no integral term, so a joint sags by load / kp. That is below 1° without a payload, most on J5.
+### The arm carries its own weight
+
+The robot always adds the torque that holds its own weight, gripper included. The models do the same: every moving body has
+`gravcomp="1"`, and that torque counts as motor torque, inside the joint's limit.
+
+- Do not add a gravity torque yourself: the arm would carry its weight twice.
+- What the gripper picks up is not included. The joints sag under it by load / kp.
+- For an arm without this: `model.body_gravcomp[:] = 0`.
+
+### What to send
+
+The robot's drives get a target position and a target speed. A MuJoCo position actuator takes one number, so put the speed
+into it:
+
+```python
+kp = model.actuator_gainprm[:6, 0]
+kv = -model.actuator_biasprm[:6, 2]
+data.ctrl[:6] = target + kv / kp * target_speed   # rad, rad/s
+```
+
+With the target position alone, every joint trails a moving target by kv / kp seconds. Compared with a recording of a real
+PAR6 (position control, 144 joint moves at 10 to 100 % speed, no payload), the simulated joints are off by this much, RMS:
+
+| Sent to the model | J1 | J2 | J3 | J4 | J5 | J6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Target position | 0.14° | 0.05° | 0.09° | 0.36° | 0.73° | 0.26° |
+| Target position and speed | 0.04° | 0.02° | 0.04° | 0.17° | 0.31° | 0.07° |
+
+- MuJoCo cuts the sum off at the joint's limits, so close to a limit the speed has less effect.
 - Send smooth targets. A sudden jump of the target hits the torque limit and the joint overshoots.
+- A position actuator has no integral term. The robot's drives have one, and it makes up most of the difference that is left.
+
+## PD control
+
+PAR6 can also run its drives in PD control: each joint is a spring with a damper and gives way when something pushes it. It is
+meant for contact, handling and reinforcement learning. The MuJoCo package has the six arms with those gains in `pd/`:
+
+| Joint | Stiffness kp (Nm/rad) | Damping kv (Nm·s/rad) |
+| --- | --- | --- |
+| J1 | 11.9869 | 2.93079 |
+| J2 | 80.0015 | 6.94624 |
+| J3 | 60.105 | 3.11475 |
+| J4 | 4.9982 | 0.294804 |
+| J5 | 4.9982 | 0.317251 |
+| J6 | 5.0124 | 0.149624 |
+
+```bash
+python -m mujoco.viewer --mjcf=par6/pd/scene_msg.xml
+```
+
+The robot (RCB runtime 5.0.0 or newer) takes the same two numbers in the same units, so a gain found in simulation goes to
+the arm as it is:
+
+```python
+robot.set_exec_control_mode("pd")
+robot.set_joint_stiffness(3, 60.105, 3.11475)   # J3: stiffness, damping
+```
+
+The same gains act the same only when the same things are sent with them:
+
+- **Speed.** A program on the robot, and a stream with its rate limiter on, send each joint's target speed too: use the line
+  from *What to send*. With the target position alone the damping brakes every movement and the joints trail by kv / kp:
+  0.24 s on J1, 0.03 s on J6.
+- **Friction.** In PD control the robot also adds the torque each joint's friction takes at the target speed. The models do
+  not. Add it with `data.qfrc_applied`, or switch it off on the robot (`robot.rti_set_dynamics_ff("off")`, streams only).
+- **At rest** nothing makes up for friction: a joint stops anywhere within friction / kp of its target, 0.4° to 1.4°. Friction
+  differs from arm to arm, so vary it when you train a policy.
+
+With the same gains and the same targets, these models stay within 0.02° RMS of an exact simulation of PAR6's drives. They have not
+been compared with a real arm in PD control yet. PAROL6's motors have no PD control, so its package has no `pd/` folder.
 
 ## For maintainers
 
 The values live in `source/dynamics/arm_limits_and_poses.json` in the
 [authoring repository](https://github.com/Source-Robotics/robot_descriptions). `tools/import_arm_limits.py` refreshes
-that file from an RCB-Runtime checkout and `tools/apply_arm_limits.py` writes it into all 24 models. Run
-`tools/build_moveit_support.py` after it. The tables on this page are checked against the file by the tests.
+that file from an RCB-Runtime checkout and `tools/apply_arm_limits.py` writes it into all 24 models and makes PAR6's
+`pd/` folder from them. Run `tools/build_moveit_support.py` after it. The tables on this page are checked against the file by the tests.

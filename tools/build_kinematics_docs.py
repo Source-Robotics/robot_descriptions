@@ -89,7 +89,9 @@ Both robots use PAR6's drive values, one set per joint (integrator `implicitfast
 
 The gains and torque limits follow PAR6's drive settings and the friction was
 measured on PAR6 arms. They are not measured PAROL6 motor specifications.
-A position actuator has no integral term: a loaded joint sags by load / Kp.
+The arm carries its own weight (`gravcomp`), as the robot's software does for PAR6.
+A position actuator has no integral term: a joint sags under a payload by load / Kp.
+What to send to the actuators, and PAR6's gains in PD control: LIMITS_AND_POSES.md.
 Gripper actuators keep their separate existing settings.
 No gains were increased solely because PAROL6 uses open-loop hardware.
 For PAROL6 the user selected finite position control with torque limits as
@@ -116,8 +118,8 @@ separate from the frame convention and package actuation described here.
 
 ## URDF
 
-Standard URDF describes joint structure, inertias, limits and optional passive
-damping/friction. Position PID gains belong in the selected simulator/controller
+Standard URDF describes joint structure, inertias, limits and passive damping and
+friction, which the arm's joints have. Position PID gains belong in the selected simulator/controller
 configuration, for example a ROS controller YAML file. A position-command
 interface may prescribe positions directly, or a simulator adapter may implement
 a finite servo. Therefore a URDF alone cannot promise a particular stiffness.
