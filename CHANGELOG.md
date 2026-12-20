@@ -10,6 +10,11 @@
 - The PAR6 and PAROL6 URDF files now have each arm joint's damping and friction (`<dynamics>`), the values the MuJoCo models have.
 - Fixed: with contacts on, J3 stopped at about 137° of its 196° in every PAR6 and PAROL6 MuJoCo model. The simplified shapes of the
   upper arm and wrist 1 touched; the real parts stay at least 8 mm apart. That pair no longer collides.
+- Fixed: on MuJoCo 3.5 and newer, J6 could shake for ever after a jump of its target. **The PAR6 and PAROL6 arm files now step at
+  0.25 ms** instead of 2 ms; the ones in `pd/` and `bench/` and the standalone grippers keep 2 ms. A simulation that counts steps needs
+  eight where it had one: `round(seconds / model.opt.timestep)` is right for both. An arm added to a scene of your own takes that
+  scene's step, so set it there.
+- J3's armature is 0.00334 kg·m² instead of 0.00187: J3 has the same motor as J1 and J2. That is about 3 % of what J3 moves.
 - [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md) says what to send to the MuJoCo actuators so that the arm
   follows as the real one, and how to use the same PD gains on the robot.
 - Shapes, masses, limits, position gains, the standalone grippers and RAFT are unchanged.

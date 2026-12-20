@@ -68,12 +68,22 @@ Real torque limits only work with real gains and friction, so all of them change
 | --- | --- | --- | --- | --- | --- |
 | J1 | 369.352 | 2.93079 | 0.081 | 0.202 | 0.000417792 |
 | J2 | 2299.44 | 8.62292 | 0.618 | 0.547 | 0.006375 |
-| J3 | 1082.25 | 4.8668 | 0.442 | 0.591 | 0.00186639 |
+| J3 | 1082.25 | 4.8668 | 0.442 | 0.591 | 0.00333986 |
 | J4 | 35.1483 | 0.299293 | 0.01 | 0.12 | 0.0000912 |
 | J5 | 16.8353 | 0.374117 | 0.041 | 0.104 | 0.0000912 |
 | J6 | 194.978 | 0.897743 | 0.04 | 0.081 | 0.00015 |
 
 The gains come from the robot's drive settings and the friction from measurements. The armature is an estimate.
+
+### Time step
+
+These files step at 0.25 ms (`<option timestep="0.00025">`), the ones in `pd/` at 2 ms. The wrist is light and its gains are high:
+with a longer step and MuJoCo 3.5 or newer, J6 can shake after its target jumps, for seconds or for ever. One core of a PC still runs
+the arm 15 to 40 times faster than real time.
+
+- Count time, not steps. For a new target every 20 ms: `steps = round(0.02 / model.opt.timestep)`.
+- In a scene of your own (`MjSpec.attach`), set `timestep="0.00025"` and `integrator="implicitfast"` there. An attached arm takes the
+  scene's settings, not its own.
 
 ### The arm carries its own weight
 
@@ -100,8 +110,8 @@ PAR6 (position control, 144 joint moves at 10 to 100 % speed, no payload), the s
 
 | Sent to the model | J1 | J2 | J3 | J4 | J5 | J6 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Target position | 0.14° | 0.05° | 0.09° | 0.36° | 0.73° | 0.26° |
-| Target position and speed | 0.04° | 0.02° | 0.04° | 0.17° | 0.31° | 0.07° |
+| Target position | 0.15° | 0.06° | 0.10° | 0.38° | 0.75° | 0.29° |
+| Target position and speed | 0.05° | 0.03° | 0.05° | 0.19° | 0.32° | 0.10° |
 
 - MuJoCo cuts the sum off at the joint's limits, so close to a limit the speed has less effect.
 - Send smooth targets. A sudden jump of the target hits the torque limit and the joint overshoots.
@@ -164,7 +174,7 @@ For training:
   | --- | --- | --- | --- | --- | --- |
   | 0.8 to 1.7 | 0.9 to 1.4 | 0.8 to 2.5 | 0.6 to 1.5 | 0.8 to 4 | 0.8 to 2 |
 
-- Keep the files' time step of 2 ms. Steps of 4 to 5 ms are less exact, and the pneumatic gripper's fingers shake there.
+- Keep the time step of the files in `pd/`, 2 ms. Steps of 4 to 5 ms are less exact, and the pneumatic gripper's fingers shake there.
 - Keep targets inside the joint limits. The robot ends a stream that sends one outside; the model only cuts it off.
 - With the speed in the command, J1 brakes late when a move ends within a few degrees of its limit, because MuJoCo cuts the
   command off there. `model.actuator_ctrllimited[:6] = 0` removes that; then limit your targets yourself.

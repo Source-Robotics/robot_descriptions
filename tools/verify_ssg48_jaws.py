@@ -34,7 +34,8 @@ def verify():
             np.testing.assert_array_equal(getattr(a,name),getattr(b,name),err_msg=name)
     mujoco.mj_resetDataKeyframe(new,b,0)
     b.ctrl[new.actuator('gripper_actuator').id]=-.0235
-    for _ in range(1000):
+    steps=round(2./new.opt.timestep)
+    for _ in range(steps):
         mujoco.mj_step(new,b)
         assert np.all(np.isfinite(b.qpos)) and np.all(np.isfinite(b.qvel))
     coupling_error=float(abs(b.qpos[new.joint('left_finger_joint').qposadr[0]]+
@@ -64,7 +65,7 @@ def verify():
                 'exact_carriage_and_verified_finger_records':True,'triangles':len(combined)}
     report={'mujoco_version':mujoco.__version__,'default':'pinch','poses_checked':26,
             'unchanged_compiled_arrays':arrays,'arm_and_tcp_kinematics_unchanged':True,
-            'urdf_non_jaw_definitions_unchanged':True,'jaw_closing_steps':1000,
+            'urdf_non_jaw_definitions_unchanged':True,'jaw_closing_steps':steps,
             'closing_coupling_error_m':coupling_error,'geoms_before':old.ngeom,'geoms_after':new.ngeom,
             'meshes':meshes,'inertia_scope':'Existing finger mass and inertia retained as an approximation; new collision geometry is intentional.'}
     (ROOT/'reports/grippers/ssg48_jaw_validation.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

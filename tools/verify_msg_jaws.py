@@ -56,7 +56,8 @@ def verify():
     # or an unstable mechanism that static pose comparisons would miss.
     mujoco.mj_resetDataKeyframe(selected,b,0)
     b.ctrl[selected.actuator('gripper_actuator').id]=-.0525
-    for _ in range(1000):
+    steps=round(2./selected.opt.timestep)
+    for _ in range(steps):
         mujoco.mj_step(selected,b)
         assert np.all(np.isfinite(b.qpos)) and np.all(np.isfinite(b.qvel))
     left=selected.joint('left_finger_joint').qposadr[0]
@@ -83,7 +84,7 @@ def verify():
                 'visual_triangles':sum(len(x.faces) for x in parts),
                 'collision_triangles':len(hull.faces)}
     report={'mujoco_version':mujoco.__version__,'poses_checked':26,
-            'jaw_closing_simulation_steps':1000,'closing_coupling_error_m':coupling_error,
+            'jaw_closing_simulation_steps':steps,'closing_coupling_error_m':coupling_error,
             'unchanged_compiled_arrays':arrays,'urdf_non_jaw_definitions_unchanged':True,
             'kinematics_and_mass_matrices_identical':True,
             'collision_geoms_before':int(np.count_nonzero((stock.geom_contype!=0)|(stock.geom_conaffinity!=0))),

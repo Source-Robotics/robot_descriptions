@@ -1,5 +1,5 @@
 {
-  "visual_signature": "2ae607e1058a492e1fe9fe2fdeda02aa45557fac6189393be55e998710c1b02c",
+  "visual_signature": "8223c22e9ba4c3bae96cb11368035cd2bdfc2963b4233e6d0f4c2e9346dff465",
   "visual_inputs": {
     "mesh:arm/base_link.STL": "a775b6e791a3f8f49a669b20ad96bd9eb20544d9f54334a13f591034619d0931",
     "mesh:arm/L1.STL": "f4f7446b9fd8ddccee2e4948d14270d1bb1544ccc72d301315f316fe52d9d0db",
@@ -33,7 +33,7 @@
     "mesh:pneumatic/right_finger_link_contact_03.STL": "39f5fba40f9cdacd789e92244c8716485df0d7dfc9ba90df5b0835ae6b2df43c",
     "mesh:pneumatic/right_finger_link_contact_04.STL": "6c24b3bb9ae0d35685f62f6a4d823609fede8c75b0afc0ab6e30d2242ad0fe81",
     "mesh:pneumatic/right_finger_link_contact_05.STL": "e410645ce9134688e1a78ef2e0400131e805ab52789db86e877f148a842e34ea",
-    "xml:parol6_pneumatic.xml": "792ef658427c73df044f959ddb1de2c2d61dc3bd4a683823e5cdeee5d015b252",
+    "xml:parol6_pneumatic.xml": "619f69d97ce79021cece456eba5f94ab6862c6034f3450622e3eb9d246964334",
     "xml:scene_pneumatic.xml": "9de7b7d6e2dd7b6c678861a9b5ac07379446faf5750a30d1986949e1c7e0ebdb"
   },
   "projection": {

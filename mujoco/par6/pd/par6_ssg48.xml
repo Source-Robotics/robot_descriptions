@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mujoco model="PAR6_SSG48_PINCH_PD">
   <compiler angle="radian" autolimits="true" meshdir="../assets" />
-  <option integrator="implicitfast" />
+  <option integrator="implicitfast" timestep="0.002" />
   <default>
     <default class="SSG48_gripper">
       <joint armature="0.1" damping="10.0" frictionloss="0" />
@@ -60,7 +60,7 @@
           <geom name="j3_actuator_visual" type="mesh" mesh="j3_actuator_visual" material="j3_actuator_black" contype="0" conaffinity="0" mass="0" group="2" />
           <body name="forearm_link" pos="0 -0.18 0" quat="-2.59734e-06 0.707105 -0.707108 2.59735e-06" gravcomp="1">
             <inertial mass="0.68511" pos="0.009579921725692964 -0.022189068113424793 -0.0037390326700816288" quat="0.95017743248201225 0.27055221356823922 0.05447127762204923 0.14490419748730013" diaginertia="0.00058995072364846472 0.00075780807896230697 0.00089575254738922801" />
-            <joint name="elbow_joint" pos="0 0 0" axis="0 0 1" armature="0.00186639" damping="0.442" frictionloss="0.591" actuatorgravcomp="true" actuatorfrcrange="-14.44 14.44" range="-1.151917 3.420845" solreffriction="0.004 1" solimpfriction="0.9999 0.9999" />
+            <joint name="elbow_joint" pos="0 0 0" axis="0 0 1" armature="0.00333986" damping="0.442" frictionloss="0.591" actuatorgravcomp="true" actuatorfrcrange="-14.44 14.44" range="-1.151917 3.420845" solreffriction="0.004 1" solimpfriction="0.9999 0.9999" />
             <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="forearm_link" />
             <body name="wrist_1_link" pos="0.0435 0 0" quat="-2.59734e-06 -2.59735e-06 -0.707108 -0.707105" gravcomp="1">
               <inertial mass="0.57955999999999996" pos="-9.04185253414453e-05 -0.017128705537790025 -0.11142923743879764" quat="0.69732013010439631 0.11967668477403055 -0.69525822075856802 -0.12664175354248516" diaginertia="0.00025344979304637043 0.0011455583122489197 0.0011704694247047097" />

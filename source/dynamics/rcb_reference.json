@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "captured_date": "2026-10-31",
+  "captured_date": "2026-12-20",
   "upstream": "RCB-Runtime",
   "upstream_files_sha256": {
-    "robots/PAR6.py": "dab53204a7f105647e09f9f080396275159846f6dde52a43f7a4128cf9654ca5",
-    "robots/PAR6.xml": "11a08b9e9e365ddd491fee740d05316b24e20869ffa44a00302f5fa8b3119b29",
+    "robots/PAR6.py": "e0ef617907822bba600378cbf1cbdbc37e6d3ac75864efc75aa8806d9c468db8",
+    "robots/PAR6.xml": "9fd55e58ac1ad2f21ade7e460dfd38a23500ac3d8cd9097a924be1333087a264",
     "utility/pinocchio_attach.py": "c38cbe11bbcbd7dd4913b48171cef7ff433ba5611d15704317be83acd63a2142",
-    "grippers/Flange.xml": "04dbd6f7a98e8bc883e4d41b935e012bc19ed98f44507a2f08c5837a8ec19ef9",
-    "grippers/MSG_small_motor_150mm_rail.xml": "d29128adaeadafcb8d130b5ef7c7f52392fe04d4c01245873ca8a5225bd1df7b",
-    "grippers/SSG48.xml": "8b3f40824ff53ccead856507c63616ab882c1b0ea221c91106151e409814b108"
+    "grippers/Flange.xml": "09d0d9fc27934056f93ae9729b37923a1118d86fbe3d3b3c1b3d264f42af38cc",
+    "grippers/MSG_small_motor_150mm_rail.xml": "f4cb8e431ea8cf26fe781ad1902f5b0f08601fac4a039b22623fd6a8c0cc127e",
+    "grippers/SSG48.xml": "92b7ae60fcf65e7dd177d90117f1bd53984477e819651bc52c5928131b792613"
   },
   "status": "Arm link mass/COM/central inertia preferred by user. Tool data is the captured runtime configuration; rotor values are uncalibrated estimates.",
   "rcb_from_mj_offset_rad": [
@@ -121,7 +121,7 @@
               0.0007764695500000001
             ]
           ],
-          "motor_rotor_inertia_kg_m2": 5.7e-06,
+          "motor_rotor_inertia_kg_m2": 1.02e-05,
           "gear_ratio": -18.095238095238095
         },
         {
@@ -369,7 +369,7 @@
               0.0007764695500000001
             ]
           ],
-          "motor_rotor_inertia_kg_m2": 5.7e-06,
+          "motor_rotor_inertia_kg_m2": 1.02e-05,
           "gear_ratio": -18.095238095238095
         },
         {
@@ -617,7 +617,7 @@
               0.0007764695500000001
             ]
           ],
-          "motor_rotor_inertia_kg_m2": 5.7e-06,
+          "motor_rotor_inertia_kg_m2": 1.02e-05,
           "gear_ratio": -18.095238095238095
         },
         {

@@ -49,7 +49,7 @@
   "snapshot_source": "mujoco/parol6/scene_flange.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
   "urdf_sha256": "11cb310421f57a9e87fc45ae78d97a37de665879208b85eec1955ef0d81c4998",
-  "native_model_sha256": "e05d33a5a5ebc62c3b8aaeb90840b2648e78bf6823d83533abe48e72b0e63123",
+  "native_model_sha256": "3e8c960db3f3fe4285b7889e961fefae02dae6d04290aec936b50f422af27432",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

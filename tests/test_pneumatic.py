@@ -57,7 +57,7 @@ def test_pneumatic_finite_open_close_cycle_is_stable_and_force_limited(robot):
     actuator = model.actuator('gripper_actuator').id
     for target in [.0035, 0.]:
         data.ctrl[:6] = 0.; data.ctrl[actuator] = target
-        for _ in range(400):
+        for _ in range(round(.8/model.opt.timestep)):
             mujoco.mj_step(model, data)
             assert np.isfinite(data.qpos).all()
             assert abs(data.actuator_force[actuator]) <= 20.+1e-9

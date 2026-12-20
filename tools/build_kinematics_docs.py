@@ -81,7 +81,7 @@ position tracking, not evidence that the real arm has a position PID loop.
 
 ## Current finite simulation settings
 
-Both robots use PAR6's drive values, one set per joint (integrator `implicitfast`):
+Both robots use PAR6's drive values, one set per joint (integrator `implicitfast`, time step 0.25 ms):
 
 | Joint | Kp, Nm/rad | Kv, Nms/rad | Damping, Nms/rad | Friction loss, Nm | Torque limit, Nm |
 | --- | --- | --- | --- | --- | --- |

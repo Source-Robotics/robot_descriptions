@@ -139,7 +139,7 @@
         1.1188630228279524e-13,
         0.0
       ],
-      "mapped_par6_mass_matrix_max_relative_difference": 0.003978851741110108,
+      "mapped_par6_mass_matrix_max_relative_difference": 0.003957488615750317,
       "mapped_par6_gravity_max_difference_nm": 0.0035934029999331596,
       "shared_mass_com_inertia_and_armature_checked": true,
       "shared_tool_subtree_identical": true,
@@ -174,7 +174,7 @@
         1.1188630228279524e-13,
         0.0
       ],
-      "mapped_par6_mass_matrix_max_relative_difference": 0.012756040118762971,
+      "mapped_par6_mass_matrix_max_relative_difference": 0.012739022037779244,
       "mapped_par6_gravity_max_difference_nm": 0.024603479999541378,
       "shared_mass_com_inertia_and_armature_checked": true,
       "shared_tool_subtree_identical": true,
@@ -209,7 +209,7 @@
         1.1188630228279524e-13,
         0.0
       ],
-      "mapped_par6_mass_matrix_max_relative_difference": 0.012756040118762971,
+      "mapped_par6_mass_matrix_max_relative_difference": 0.012739022037779244,
       "mapped_par6_gravity_max_difference_nm": 0.024603479999541378,
       "shared_mass_com_inertia_and_armature_checked": true,
       "shared_tool_subtree_identical": true,
@@ -244,7 +244,7 @@
         1.1188630228279524e-13,
         0.0
       ],
-      "mapped_par6_mass_matrix_max_relative_difference": 0.014855898075119302,
+      "mapped_par6_mass_matrix_max_relative_difference": 0.014835441102791816,
       "mapped_par6_gravity_max_difference_nm": 0.02848823999946859,
       "shared_mass_com_inertia_and_armature_checked": true,
       "shared_tool_subtree_identical": true,
@@ -279,7 +279,7 @@
         1.1188630228279524e-13,
         0.0
       ],
-      "mapped_par6_mass_matrix_max_relative_difference": 0.014855898075119302,
+      "mapped_par6_mass_matrix_max_relative_difference": 0.014835441102791816,
       "mapped_par6_gravity_max_difference_nm": 0.02848823999946859,
       "shared_mass_com_inertia_and_armature_checked": true,
       "shared_tool_subtree_identical": true,
@@ -314,7 +314,7 @@
         1.1188630228279524e-13,
         0.0
       ],
-      "mapped_par6_mass_matrix_max_relative_difference": 0.0128243745528484,
+      "mapped_par6_mass_matrix_max_relative_difference": 0.01276287134593769,
       "mapped_par6_gravity_max_difference_nm": 0.012625469999764993,
       "shared_mass_com_inertia_and_armature_checked": true,
       "shared_tool_subtree_identical": true,

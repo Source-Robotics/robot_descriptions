@@ -20,6 +20,11 @@ PROFILES = ('flange', 'msg', 'msg_tpu_glue', 'ssg48', 'ssg48_stock', 'pneumatic'
 # real drives do, and the creep stands in for it (2026-12-20, against a recording of the arm).
 PD_FRICTION = {'solreffriction': '0.004 1', 'solimpfriction': '0.9999 0.9999'}
 
+# Position control needs short steps (s): since MuJoCo 3.5 an actuator at its torque limit has no implicit damping, and a joint can
+# then shake if the step is longer than 2 * inertia / kv. That is 0.347 ms for J6 with the bare flange, 0.49 with the pneumatic
+# gripper (2026-12-20). PD's limit is 2.08 ms: it keeps MuJoCo's own 2 ms.
+POSITION_STEP, PD_STEP = '0.00025', '0.002'
+
 
 def load():
     """The shared values with every angle in the models' own convention (rad, 1e-6 resolution)."""
@@ -59,6 +64,7 @@ def apply_urdf(root, arm):
 
 def apply_native(root, arm):
     drive = arm['actuator']
+    root.find('option').set('timestep', POSITION_STEP)
     # The robot always feeds forward the torque that holds its own weight, tool included. Here that torque is part of the
     # joint's actuator torque, and their sum stays inside the torque limit.
     for body in root.find(f'.//joint[@name="{arm["joints"][0]}"]/..').iter('body'):
@@ -106,6 +112,7 @@ def apply_pd(root, arm):
     """A finished model -> the same arm in PD control, for a folder one level down (pd/)."""
     root.set('model', root.get('model')+'_PD')
     root.find('compiler').set('meshdir', '../assets')
+    root.find('option').set('timestep', PD_STEP)
     for texture in root.iterfind('asset/texture[@file]'):
         texture.set('file', '../'+texture.get('file'))
     for i, name in enumerate(arm['joints']):

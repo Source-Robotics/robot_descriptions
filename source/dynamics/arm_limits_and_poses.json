@@ -4,7 +4,7 @@
   "upstream": "RCB-Runtime",
   "upstream_files_sha256": {
     "robots/PAR6.xml": "9fd55e58ac1ad2f21ade7e460dfd38a23500ac3d8cd9097a924be1333087a264",
-    "robots/PAR6_actuators.json": "f612f5b52645fe08b40fa39bbb9392930ee40d8e5f2ae4b66a6c631b835e6517"
+    "robots/PAR6_actuators.json": "1e3f649c3ae4e9c9e1963b832f2ec765ef51c5156705e749a875a9c261e4b176"
   },
   "applies_to": [
     "par6",
@@ -100,7 +100,7 @@
     "armature_kg_m2": [
       0.000417792,
       0.006375,
-      0.00186639,
+      0.00333986,
       9.12e-05,
       9.12e-05,
       0.00015

@@ -1,5 +1,5 @@
 {
-  "visual_signature": "558e40591e58f9d650c005e292e1d6c64f6148c692ec2de63a0612b33a8aab6e",
+  "visual_signature": "01c2984bcbb11b602a97aad2bb8b8397fdaf6f892a3c9124e00e1eec40ff5804",
   "visual_inputs": {
     "mesh:arm/base_link.STL": "a775b6e791a3f8f49a669b20ad96bd9eb20544d9f54334a13f591034619d0931",
     "mesh:arm/L1.STL": "f4f7446b9fd8ddccee2e4948d14270d1bb1544ccc72d301315f316fe52d9d0db",
@@ -30,7 +30,7 @@
     "mesh:contacts/msg_solid/right_03.STL": "289ed4b29e2d2b94eee831dd8d034795a1913ab1f5adffd97b40f90a5c2b0500",
     "mesh:contacts/msg_solid/right_04.STL": "9226038de9cca7ef0f5f1b73eb2700093ccf1f508b5608b322491a02669eb598",
     "mesh:contacts/msg_solid/right_05.STL": "0f098090671076ee09b2ada15a5a8c7390a220b7e458f2371a766655d856cfb7",
-    "xml:parol6_msg.xml": "21eb7fdf2529eadfb6a6b7867eca4ea7db69305b60da8adb927b0f8aa1177859",
+    "xml:parol6_msg.xml": "151845958bd41192c3aa85eb9040f8565a210206264ebd8c32eeb36b6de57d8d",
     "xml:scene_msg.xml": "abe0ad9d9349ccfc14a3c8dd68c51a4a95dc8131f5ec16850aa037aa71d3f1e2"
   },
   "projection": {

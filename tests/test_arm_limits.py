@@ -99,8 +99,11 @@ def test_the_arm_carries_its_weight_inside_the_torque_limits(family, profile):
         assert abs(data.qfrc_actuator[i]) <= DATA['torque_limits_nm'][i]+1e-9
 
 
-@pytest.mark.parametrize('path', sorted(str(path.relative_to(ROOT)) for path in (
-    *(ROOT/'mujoco').glob('par*6/par*6_*.xml'), *(ROOT/'mujoco/par6/pd').glob('par6_*.xml'))))
+ARMS = sorted(path.relative_to(ROOT).as_posix() for path in (
+    *(ROOT/'mujoco').glob('par*6/par*6_*.xml'), *(ROOT/'mujoco/par6/pd').glob('par6_*.xml')))
+
+
+@pytest.mark.parametrize('path', ARMS)
 def test_the_elbow_folds_to_its_limit_with_contacts_on(path):
     """The hulls of the upper arm and wrist 1 met at 137 deg, where the parts themselves are 8 mm apart."""
     mujoco = pytest.importorskip('mujoco')
@@ -108,10 +111,46 @@ def test_the_elbow_folds_to_its_limit_with_contacts_on(path):
     data = mujoco.MjData(model)
     mujoco.mj_resetDataKeyframe(model, data, model.key('standby').id)
     start, goal = data.qpos[2], model.jnt_range[2, 1]-math.radians(2)
-    for step in range(1500):
-        data.ctrl[2] = start+(goal-start)*min(1, step/1000)
+    while data.time < 3.:
+        data.ctrl[2] = start+(goal-start)*min(1, data.time/2)
         mujoco.mj_step(model, data)
     assert data.qpos[2] == pytest.approx(goal, abs=math.radians(1))
+
+
+@pytest.mark.parametrize('path', ARMS)
+def test_the_wrist_comes_to_rest_after_a_jump_of_its_target(path):
+    """With 2 ms steps J6 of the position models shook for ever; with 0.5 ms the bare flange still did for 10 s and more after a
+    jump of about 0.6 or 1.9 deg. MuJoCo 3.5 and newer show it, 3.3.0 does not: models.yml runs this file on both."""
+    mujoco = pytest.importorskip('mujoco')
+    model = mujoco.MjModel.from_xml_path(str(ROOT/path))
+    data = mujoco.MjData(model)
+    for jump in (.55, -.7, 1, 1.6, -1.9, 2, -3, 4, 10, 30, -60):
+        mujoco.mj_resetDataKeyframe(model, data, model.key('standby').id)
+        data.ctrl[5] += math.radians(jump)
+        mujoco.mj_step(model, data, nstep=round(2./model.opt.timestep))
+        fastest = 0.
+        for _ in range(40):
+            mujoco.mj_step(model, data)
+            fastest = max(fastest, *abs(data.qvel[:6]))
+        assert fastest < .02, (jump, fastest)
+
+
+@pytest.mark.parametrize('path', ARMS)
+def test_the_time_step_is_short_enough_for_every_joint(path):
+    """the reason for the test above, on every MuJoCo version: at its torque limit a joint can swing back and forth from step to
+    step only if the step is longer than 2 * inertia / kv"""
+    mujoco = pytest.importorskip('mujoco')
+    import numpy as np
+    model = mujoco.MjModel.from_xml_path(str(ROOT/path))
+    data = mujoco.MjData(model)
+    rng, unit, inverse = np.random.default_rng(0), np.eye(model.nv), np.zeros((model.nv, model.nv))
+    longest = np.inf
+    for angles in (model.key('standby').qpos[:6], *rng.uniform(*model.jnt_range[:6].T, (300, 6))):
+        data.qpos[:6] = angles
+        mujoco.mj_forward(model, data)
+        mujoco.mj_solveM(model, data, inverse, unit)
+        longest = min(longest, *(-2/np.diag(inverse)[:6]/model.actuator_biasprm[:6, 2]))
+    assert model.opt.timestep < longest
 
 
 def test_tools_taken_from_the_arm_do_not_carry_themselves():
@@ -135,6 +174,7 @@ def test_pd_models_are_the_position_models_with_the_pd_gains(profile):
         actuator = model.actuator(name.replace('_joint', '_actuator'))
         assert actuator.gainprm[0] == -actuator.biasprm[1] == pytest.approx(DATA['pd_actuator']['kp_nm_per_rad'][i])
         assert -actuator.biasprm[2] == pytest.approx(DATA['pd_actuator']['kv_nm_s_per_rad'][i])
+    assert (plain.opt.timestep, model.opt.timestep) == (.00025, .002)
     for field in ('body_mass', 'body_inertia', 'body_gravcomp', 'dof_armature', 'dof_damping', 'dof_frictionloss', 'jnt_range',
                   'jnt_actfrcrange', 'actuator_forcerange', 'actuator_ctrlrange', 'key_qpos', 'geom_rgba', 'geom_contype'):
         assert (getattr(plain, field) == getattr(model, field)).all(), field
@@ -172,8 +212,8 @@ def test_the_speed_in_the_target_takes_the_lag_away():
     for sent in (0., 1.):
         data = mujoco.MjData(model)
         mujoco.mj_resetDataKeyframe(model, data, model.key('standby').id)
-        for step in range(500):
-            target = start[:6]+speed*step*model.opt.timestep
+        while data.time < 1.:
+            target = start[:6]+speed*data.time
             data.ctrl[:6] = target+sent*ratio*speed
             mujoco.mj_step(model, data)
         lag[sent] = target+speed*model.opt.timestep-data.qpos[:6]
