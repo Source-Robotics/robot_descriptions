@@ -8,9 +8,11 @@
 - New: PAR6 in PD control, `mujoco/par6/pd/`: the same six arms with the stiffness and damping the robot uses there, in the units
   of `robot.set_joint_stiffness()`.
 - The PAR6 and PAROL6 URDF files now have each arm joint's damping and friction (`<dynamics>`), the values the MuJoCo models have.
+- Fixed: with contacts on, J3 stopped at about 137° of its 196° in every PAR6 and PAROL6 MuJoCo model. The simplified shapes of the
+  upper arm and wrist 1 touched; the real parts stay at least 8 mm apart. That pair no longer collides.
 - [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md) says what to send to the MuJoCo actuators so that the arm
   follows as the real one, and how to use the same PD gains on the robot.
-- Geometry, masses, limits, position gains, the standalone grippers and RAFT are unchanged.
+- Shapes, masses, limits, position gains, the standalone grippers and RAFT are unchanged.
 
 ## 3.1.0 - 2026-12-19
 

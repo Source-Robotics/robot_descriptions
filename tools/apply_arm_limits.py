@@ -85,9 +85,12 @@ def apply_native(root, arm):
             root.remove(defaults)
     # The base is a body of its own and its bearing overlaps the shoulder's by 9 mm. Left in, that contact brakes J1
     # with more than its real torque.
+    # MuJoCo wraps each part in a convex hull. Those of the upper arm and wrist 1 meet with the elbow folded past about
+    # 130 deg and stopped J3 at 137 deg of its 196; the parts themselves never come closer than 8 mm.
     contact = root.find('contact')
-    if contact.find('exclude[@body1="base_link"]') is None:
-        ET.SubElement(contact, 'exclude', body1='base_link', body2='shoulder_link')
+    for one, other in (('base_link', 'shoulder_link'), ('upper_arm_link', 'wrist_1_link')):
+        if contact.find(f'exclude[@body1="{one}"]') is None:
+            ET.SubElement(contact, 'exclude', body1=one, body2=other)
     # The fingers stay as the model's own "home" keyframe has them (open).
     keyframe = root.find('keyframe')
     home = keyframe.find('key[@name="home"]')

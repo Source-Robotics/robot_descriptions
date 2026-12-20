@@ -49,7 +49,7 @@
   "snapshot_source": "mujoco/par6/scene_msg.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
   "urdf_sha256": "24f1deb73b91521849a503f6d95c90cd307553b0f6d5fd48da39ac7bd138d965",
-  "native_model_sha256": "f604bb6b65e1827f651a479b00f2bd104ff562546b235a3c522b87d9cef180f8",
+  "native_model_sha256": "c74c25b0de4f7f015f550dc4feb0eabfe3e48dab3f76346d91c58040849fd767",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

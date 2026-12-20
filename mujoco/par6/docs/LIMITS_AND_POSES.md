@@ -126,12 +126,22 @@ python -m mujoco.viewer --mjcf=par6/pd/scene_msg.xml
 ```
 
 The robot (RCB runtime 5.0.0 or newer) takes the same two numbers in the same units, so a gain found in simulation goes to
-the arm as it is:
+the arm as it is. It accepts a stiffness from 0.1 to 2 times the one in the table.
 
 ```python
-robot.set_exec_control_mode("pd")
 robot.set_joint_stiffness(3, 60.105, 3.11475)   # J3: stiffness, damping
+
+# programs (move_joints, move_linear, ...)
+robot.set_exec_control_mode("pd")
+
+# a real-time stream, such as a trained policy
+robot.rti_connect(rate_hz=50)
+robot.rti_set_control_mode("pd")                # after every rti_connect(), before rti_claim()
+robot.rti_claim()
 ```
+
+**A stream has its own switch.** `set_exec_control_mode()` does not reach it, and every `rti_connect()` goes back to position
+control. Without `rti_set_control_mode("pd")` the policy runs on an arm about 30 times stiffer on J1.
 
 The same gains act the same only when the same things are sent with them:
 
@@ -140,11 +150,27 @@ The same gains act the same only when the same things are sent with them:
   0.24 s on J1, 0.03 s on J6.
 - **Friction.** In PD control the robot also adds the torque each joint's friction takes at the target speed. The models do
   not. Add it with `data.qfrc_applied`, or switch it off on the robot (`robot.rti_set_dynamics_ff("off")`, streams only).
-- **At rest** nothing makes up for friction: a joint stops anywhere within friction / kp of its target, 0.4° to 1.4°. Friction
-  differs from arm to arm, so vary it when you train a policy.
+- **Acceleration.** The robot also adds the torque the planned acceleration takes (inertia and Coriolis). The same call switches
+  that off for a stream.
+- **At rest** nothing makes up for friction: a joint stops anywhere within friction / kp of its target, 0.4° to 1.4° with the
+  friction in these files and several degrees on a joint that rubs more.
 
-With the same gains and the same targets, these models stay within 0.02° RMS of an exact simulation of PAR6's drives. They have not
-been compared with a real arm in PD control yet. PAROL6's motors have no PD control, so its package has no `pd/` folder.
+For training:
+
+- Friction differs from arm to arm. Multiply each joint's `frictionloss` by its own random factor. A starting suggestion, from the
+  few arms measured so far:
+
+  | J1 | J2 | J3 | J4 | J5 | J6 |
+  | --- | --- | --- | --- | --- | --- |
+  | 0.8 to 1.7 | 0.9 to 1.4 | 0.8 to 2.5 | 0.6 to 1.5 | 0.8 to 4 | 0.8 to 2 |
+
+- Keep the files' time step of 2 ms. Steps of 4 to 5 ms are less exact, and the pneumatic gripper's fingers shake there.
+- Keep targets inside the joint limits. The robot ends a stream that sends one outside; the model only cuts it off.
+- With the speed in the command, J1 brakes late when a move ends within a few degrees of its limit, because MuJoCo cuts the
+  command off there. `model.actuator_ctrllimited[:6] = 0` removes that; then limit your targets yourself.
+
+With the same gains and the same targets, these models stay within 0.02° RMS of an exact simulation of PAR6's drives (recorded
+moves, 2 ms steps). They have not been compared with a real arm in PD control yet. PAROL6's motors have no PD control, so its package has no `pd/` folder.
 
 ## For maintainers
 

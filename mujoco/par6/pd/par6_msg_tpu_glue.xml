@@ -136,6 +136,7 @@
   <contact>
     <exclude body1="world" body2="shoulder_link" />
     <exclude body1="base_link" body2="shoulder_link" />
+    <exclude body1="upper_arm_link" body2="wrist_1_link" />
   </contact>
   <equality>
     <joint joint1="right_finger_joint" joint2="left_finger_joint" polycoef="0 -1 0 0 0" />

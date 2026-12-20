@@ -49,7 +49,7 @@
   "snapshot_source": "mujoco/parol6/scene_pneumatic.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
   "urdf_sha256": "c130e510d35d470a70f0965930c3e0edcc64b5db3e2c49578cb0c1ad53da9b64",
-  "native_model_sha256": "54362e63cb2ffbd00e733ec9a286296f721694ef9c09367e33fec0f8611273db",
+  "native_model_sha256": "e49a05fa394256151c36ce6ecd8a441a646cd2005f1bf9ef444078a54e5b7837",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

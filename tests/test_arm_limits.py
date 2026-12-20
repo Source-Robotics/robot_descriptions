@@ -99,6 +99,21 @@ def test_the_arm_carries_its_weight_inside_the_torque_limits(family, profile):
         assert abs(data.qfrc_actuator[i]) <= DATA['torque_limits_nm'][i]+1e-9
 
 
+@pytest.mark.parametrize('path', sorted(str(path.relative_to(ROOT)) for path in (
+    *(ROOT/'mujoco').glob('par*6/par*6_*.xml'), *(ROOT/'mujoco/par6/pd').glob('par6_*.xml'))))
+def test_the_elbow_folds_to_its_limit_with_contacts_on(path):
+    """The hulls of the upper arm and wrist 1 met at 137 deg, where the parts themselves are 8 mm apart."""
+    mujoco = pytest.importorskip('mujoco')
+    model = mujoco.MjModel.from_xml_path(str(ROOT/path))
+    data = mujoco.MjData(model)
+    mujoco.mj_resetDataKeyframe(model, data, model.key('standby').id)
+    start, goal = data.qpos[2], model.jnt_range[2, 1]-math.radians(2)
+    for step in range(1500):
+        data.ctrl[2] = start+(goal-start)*min(1, step/1000)
+        mujoco.mj_step(model, data)
+    assert data.qpos[2] == pytest.approx(goal, abs=math.radians(1))
+
+
 def test_tools_taken_from_the_arm_do_not_carry_themselves():
     paths = [*(ROOT/'mujoco/msg').glob('*.xml'), *(ROOT/'mujoco/ssg48').glob('*.xml'), *(ROOT/'mujoco').glob('par*6/bench/*.xml')]
     assert len(paths) > 16

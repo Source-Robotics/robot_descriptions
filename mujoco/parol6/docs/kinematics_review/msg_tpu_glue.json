@@ -49,7 +49,7 @@
   "snapshot_source": "mujoco/parol6/scene_msg_tpu_glue.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
   "urdf_sha256": "aafb8f3a06a81803165e983d480d4368762d6abe2959b4ec878ad5edb93870cc",
-  "native_model_sha256": "8ef44f37365c3bbef8771e8c362b09bb22e9bc84ad6ef395d6c6d8464bd97202",
+  "native_model_sha256": "28332d98fce8ccf58bfda0dfd058665f41268851d3eff1e416c17a42954f173a",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

@@ -68,6 +68,7 @@
   <contact>
     <exclude body1="world" body2="shoulder_link" />
     <exclude body1="base_link" body2="shoulder_link" />
+    <exclude body1="upper_arm_link" body2="wrist_1_link" />
   </contact>
   <actuator>
     <position name="base_actuator" joint="base_joint" kp="369.352" kv="2.93079" forcerange="-4.21478 4.21478" ctrlrange="-2.844887 2.86234" />

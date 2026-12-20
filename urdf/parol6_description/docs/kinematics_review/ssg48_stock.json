@@ -49,7 +49,7 @@
   "snapshot_source": "mujoco/parol6/scene_ssg48_stock.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
   "urdf_sha256": "eefa66936bda89337b64b646f75242360ab0165ff7616097b78ecf31e0df6a56",
-  "native_model_sha256": "6373e943371cacb456e7f9965efd0636d9b2221e04fc661f5842623b53eb9b98",
+  "native_model_sha256": "ab51959cc8c8fa3e1efb954384ca106622af14350f69934314effa99abb89646",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,
