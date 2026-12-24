@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "captured_date": "2026-12-20",
+  "captured_date": "2026-12-24",
   "upstream": "RCB-Runtime",
   "upstream_files_sha256": {
-    "robots/PAR6.xml": "9fd55e58ac1ad2f21ade7e460dfd38a23500ac3d8cd9097a924be1333087a264",
-    "robots/PAR6_actuators.json": "1e3f649c3ae4e9c9e1963b832f2ec765ef51c5156705e749a875a9c261e4b176"
+    "robots/PAR6.xml": "a9582621bf7b698da51cdfa442a98536bcd12e2f846da1e52c38415e9e660223",
+    "robots/PAR6_actuators.json": "9bb3478f97c64b2f83bad1200b19b3839f107e2be8123c574b045c21179de579"
   },
   "applies_to": [
     "par6",
@@ -110,7 +110,7 @@
       0.618,
       0.442,
       0.01,
-      0.041,
+      0.009,
       0.04
     ],
     "frictionloss_nm": [
@@ -118,7 +118,7 @@
       0.547,
       0.591,
       0.12,
-      0.104,
+      0.12,
       0.081
     ]
   },

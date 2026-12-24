@@ -15,6 +15,9 @@
   eight where it had one: `round(seconds / model.opt.timestep)` is right for both. An arm added to a scene of your own takes that
   scene's step, so set it there.
 - J3's armature is 0.00334 kg·m² instead of 0.00187: J3 has the same motor as J1 and J2. That is about 3 % of what J3 moves.
+- J5's friction is 0.120 Nm and its damping 0.009 Nm·s/rad instead of 0.104 and 0.041, in every PAR6 and PAROL6 model (MuJoCo
+  `frictionloss` and `damping`, URDF `<dynamics>`). The old damping came from slow slides and gave more than twice the real
+  friction at J5's top speed. The new values come from moves up to 169°/s on three arms; one arm confirms them up to 346°/s.
 - [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md) says what to send to the MuJoCo actuators so that the arm
   follows as the real one, and how to use the same PD gains on the robot.
 - Shapes, masses, limits, position gains, the standalone grippers and RAFT are unchanged.

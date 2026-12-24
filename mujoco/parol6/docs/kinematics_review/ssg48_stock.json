@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_ssg48_stock.urdf",
   "snapshot_source": "mujoco/parol6/scene_ssg48_stock.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "eefa66936bda89337b64b646f75242360ab0165ff7616097b78ecf31e0df6a56",
-  "native_model_sha256": "7d52ab1e976930282f145564cb741e1d2b5e6a1a8198bf2eb963ed3f1f02a74c",
+  "urdf_sha256": "4e8567e8c2dff040d987ca675d20489a1e376d7f2d42bb15c595d99c80234830",
+  "native_model_sha256": "01afae3e72527bbd55711498b42632525d6c695522adca71aa454009c22a4c42",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

@@ -197,7 +197,7 @@
     <child link="wrist_2_link" />
     <axis xyz="0 0 1" />
     <limit lower="-1.675516" upper="1.58825" effort="1.7934" velocity="7.7" />
-    <dynamics damping="0.041" friction="0.104" />
+    <dynamics damping="0.009" friction="0.12" />
   </joint>
   <link name="msg_gripper_link">
     <inertial>

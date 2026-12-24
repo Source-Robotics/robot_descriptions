@@ -47,7 +47,7 @@
               <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="wrist_1_link" />
               <body name="wrist_2_link" pos="0 0 -0.177" quat="0.707105 -0.707108 0 0" gravcomp="1">
                 <inertial mass="0.52381" pos="-5.3936154437558936e-07 -0.0035508136928119214 -0.00023852848940545109" quat="-0.49952562668094996 -0.50055209146268598 0.50254722259141493 0.49736107717330463" diaginertia="0.00018258716232339353 0.00040956445886035239 0.00041379123881625426" />
-                <joint name="wrist_2_joint" pos="0 0 0" axis="0 0 1" armature="9.12e-05" damping="0.041" frictionloss="0.104" actuatorgravcomp="true" actuatorfrcrange="-1.7934 1.7934" range="-1.675516 1.58825" solreffriction="0.004 1" solimpfriction="0.9999 0.9999" />
+                <joint name="wrist_2_joint" pos="0 0 0" axis="0 0 1" armature="9.12e-05" damping="0.009" frictionloss="0.12" actuatorgravcomp="true" actuatorfrcrange="-1.7934 1.7934" range="-1.675516 1.58825" solreffriction="0.004 1" solimpfriction="0.9999 0.9999" />
                 <geom type="mesh" rgba="0.792156863 0.819607843 0.933333333 1" mesh="wrist_2_link" />
                 <body name="wrist_3_link" quat="0 0 0.707105 0.707108" gravcomp="1">
                   <joint name="wrist_3_joint" pos="0 0 0" axis="0 0 -1" armature="0.00015" damping="0.04" frictionloss="0.081" actuatorgravcomp="true" actuatorfrcrange="-1.7214 1.7214" range="-3.316126 3.316126" solreffriction="0.004 1" solimpfriction="0.9999 0.9999" />

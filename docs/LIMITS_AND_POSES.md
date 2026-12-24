@@ -70,7 +70,7 @@ Real torque limits only work with real gains and friction, so all of them change
 | J2 | 2299.44 | 8.62292 | 0.618 | 0.547 | 0.006375 |
 | J3 | 1082.25 | 4.8668 | 0.442 | 0.591 | 0.00333986 |
 | J4 | 35.1483 | 0.299293 | 0.01 | 0.12 | 0.0000912 |
-| J5 | 16.8353 | 0.374117 | 0.041 | 0.104 | 0.0000912 |
+| J5 | 16.8353 | 0.374117 | 0.009 | 0.12 | 0.0000912 |
 | J6 | 194.978 | 0.897743 | 0.04 | 0.081 | 0.00015 |
 
 The gains come from the robot's drive settings and the friction from measurements. The armature is an estimate.
@@ -111,7 +111,7 @@ PAR6 (position control, 144 joint moves at 10 to 100 % speed, no payload), the s
 | Sent to the model | J1 | J2 | J3 | J4 | J5 | J6 |
 | --- | --- | --- | --- | --- | --- | --- |
 | Target position | 0.15° | 0.06° | 0.10° | 0.38° | 0.75° | 0.29° |
-| Target position and speed | 0.05° | 0.03° | 0.05° | 0.19° | 0.32° | 0.10° |
+| Target position and speed | 0.05° | 0.03° | 0.05° | 0.19° | 0.33° | 0.10° |
 
 - MuJoCo cuts the sum off at the joint's limits, so close to a limit the speed has less effect.
 - Send smooth targets. A sudden jump of the target hits the torque limit and the joint overshoots.

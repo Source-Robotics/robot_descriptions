@@ -48,8 +48,8 @@
   "dimension_source": "urdf/par6_description/par6_ssg48.urdf",
   "snapshot_source": "mujoco/par6/scene_ssg48.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "8e1a276210df652107d9a17d08fcddbfda3c902074284bc1b1164dbdc1577742",
-  "native_model_sha256": "b4b5659ab5205e3397356ed21cfab3b1fa12bb496b2fe04192374514eee29ce5",
+  "urdf_sha256": "ef9b10f69c88dd7a01bb583e6795d4e3b7f92bed6efd4dc73e5e527bbdb196d9",
+  "native_model_sha256": "a798474553a70d365fc4ac506f810845f80a712e3d14f0821c5912afc86bfadf",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

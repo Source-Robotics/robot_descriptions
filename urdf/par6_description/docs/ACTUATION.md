@@ -16,7 +16,7 @@ Both robots use PAR6's drive values, one set per joint (integrator `implicitfast
 | `shoulder_joint` | 2299.44 | 8.62292 | 0.618 | 0.547 | 20.5759 |
 | `elbow_joint` | 1082.25 | 4.8668 | 0.442 | 0.591 | 14.44 |
 | `wrist_1_joint` | 35.1483 | 0.299293 | 0.01 | 0.12 | 1.7934 |
-| `wrist_2_joint` | 16.8353 | 0.374117 | 0.041 | 0.104 | 1.7934 |
+| `wrist_2_joint` | 16.8353 | 0.374117 | 0.009 | 0.12 | 1.7934 |
 | `wrist_3_joint` | 194.978 | 0.897743 | 0.04 | 0.081 | 1.7214 |
 
 The gains and torque limits follow PAR6's drive settings and the friction was
