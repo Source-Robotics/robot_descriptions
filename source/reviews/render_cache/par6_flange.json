@@ -1,5 +1,5 @@
 {
-  "visual_signature": "5fe2823c19ca3cc295b9e949956d056936d4b2554ab43720a6154cafccfab873",
+  "visual_signature": "5703e01067796683715b15c5e5dc263e8fd4eeaa844904253f0cd8c078d735f0",
   "visual_inputs": {
     "mesh:base_link.STL": "916731a1863cc0b2b4da0b64942dcb25cafbf31ab1c7fef280218f038e1c26d4",
     "mesh:shoulder.STL": "4b774a3b0902aa79c10e799201ef72c554bd0eacfc17b144e992a81fa37d254e",
@@ -14,7 +14,7 @@
     "mesh:visual/j3_actuator_visual.STL": "5d9d4984006d0ab53cabc91c0aac348a46094f0df0d46819fa8ab7d07b79763b",
     "mesh:branding/upper_arm_structure_badged.obj": "0fc343dafb9cd9f556e5e3f737c76aaf1e59cff616c50a8e56a554c6a7d229f2",
     "texture:assets/branding/par6_badge.png": "70c52397ef3928c5c1cb144b4b76bd6537c736d6bf1ce5d3fb675492e0ca08b9",
-    "xml:par6_flange.xml": "a3f63000b2fb80af019e39c9e9b9fd1c8b1825e4cf4e7c75e0969b345848bb11",
+    "xml:par6_flange.xml": "d083e913ea3076932345e1e72c254cee10517713d05e1a3672932116b5469329",
     "xml:scene_flange.xml": "fd236f5f5f3dee1dd18bd643a44fba17d2a332ce785c204759c717c8f827398f"
   },
   "projection": {
