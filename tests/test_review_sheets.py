@@ -57,6 +57,34 @@ def test_render_signature_tracks_geometry_assets_and_ignores_inertia(tmp_path):
     assert visual_signature(scene) != first
 
 
+JOINT = dict(pos='0 0 0', axis='0 0 1', range='-1.6 1.6', armature='9.12e-05', damping='0.041', frictionloss='0.104',
+             actuatorgravcomp='true', actuatorfrcrange='-1.79 1.79')
+
+
+def joint_scene(path, default='armature="0.1" damping="10"', **changed):
+    attributes = ' '.join(f'{key}="{value}"' for key, value in {**JOINT, **changed}.items())
+    path.write_text(f'<mujoco><default><joint {default}/></default><worldbody><body>'
+                    f'<joint name="wrist_2_joint" {attributes}/></body></worldbody></mujoco>')
+    return visual_signature(path)
+
+
+@pytest.mark.parametrize('changed', [dict(damping='0.009'), dict(frictionloss='0.12'), dict(armature='0.00015'),
+                                     dict(actuatorfrcrange='-2 2'), dict(actuatorgravcomp='false'),
+                                     dict(default='armature="0.2" damping="5" frictionloss="0.01"')])
+def test_render_signature_ignores_a_joints_drive_data(tmp_path, changed):
+    """A new friction, damping, armature or torque limit cannot change a zero-pose picture: no new render."""
+    scene = tmp_path/'scene.xml'
+    first = joint_scene(scene)
+    assert joint_scene(scene, **changed) == first
+
+
+@pytest.mark.parametrize('changed', [dict(axis='0 1 0'), dict(pos='0 0 0.01'), dict(range='-1 1'), dict(ref='0.5')])
+def test_render_signature_tracks_where_a_joint_is(tmp_path, changed):
+    scene = tmp_path/'scene.xml'
+    first = joint_scene(scene)
+    assert joint_scene(scene, **changed) != first
+
+
 def test_all_profiles_share_one_camera_scale_and_have_passing_audits():
     from parol6_model import ROOT
     audits = json.loads((ROOT/'reports/kinematics/review/validation.json').read_text())

@@ -48,8 +48,8 @@
   "dimension_source": "urdf/par6_description/par6_flange.urdf",
   "snapshot_source": "mujoco/par6/scene_flange.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "ae02ca0cda91ddd71ccf14ba6ff4366445fb1ed35984fa659515d35b9ac6ea5f",
-  "native_model_sha256": "967fa3e3aaee50da72755d69a385428a174e1a9f54892a4f4eeac55ec77462f6",
+  "urdf_sha256": "47f00f4580810be340f0a1f93e27d0b6d3f81b3fc83c749cbf0fe754191e1733",
+  "native_model_sha256": "603a20a242d82f6e3713276bc29802abc6017630bd969c4f1fb03a9941d651d9",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

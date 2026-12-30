@@ -111,6 +111,8 @@ def build():
                 for path in (unpacked/'bench').glob('*.xml'):
                     mujoco.MjModel.from_xml_path(str(path));benches+=1
                 assert benches==8
+                pd=[mujoco.MjModel.from_xml_path(str(path)) for path in (unpacked/'pd').glob('scene_*.xml')]
+                assert len(pd)==(6 if package.name=='par6' else 0)
             result[filename]={'bytes':archive.stat().st_size,'variants_checked':len(metadata['variants']),'grasp_scenes_compiled':benches,'crc_and_assets_valid':True}
         print(filename,result[filename],flush=True)
     # Config-only MoveIt packages deliberately depend on the corresponding URDF

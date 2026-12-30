@@ -45,6 +45,8 @@ def build(models_only=False, render=False):
     arm_limits()
     for package in [ROOT/'mujoco/par6',ROOT/'urdf/par6_description']:
         apply_package(package, 'par6', palette)
+    from apply_arm_limits import build_pd
+    build_pd()
     benches();verify()
     import contextlib
     import io

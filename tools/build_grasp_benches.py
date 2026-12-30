@@ -59,6 +59,7 @@ def build():
         source=ET.parse(MJCF/f'par6_{profile}.xml').getroot()
         tool=copy.deepcopy(source.find(f'.//body[@name="{body_name}"]'))
         tool.set('pos','0 0 0.25');tool.set('quat','1 0 0 0')
+        for body in tool.iter('body'):body.attrib.pop('gravcomp',None)  # the arm's part, not the tool's
         tool.insert(0,ET.Element('freejoint',name='tool_free'))
         root=ET.Element('mujoco',model=f'Grasp check - {label}')
         ET.SubElement(root,'compiler',angle='radian',autolimits='true',meshdir='../assets')

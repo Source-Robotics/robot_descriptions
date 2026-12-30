@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_flange.urdf",
   "snapshot_source": "mujoco/parol6/scene_flange.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "755c97ebfda4d03b102feb6d38eae7eaf2645a80c319102ba97e01e7d68171d3",
-  "native_model_sha256": "3bead7342c2b66994755770ab177c82bec6723c931dfcd5b1f3a58629941972f",
+  "urdf_sha256": "3ce639ee6c3a5635f123379f491581439735b20a977f6bfab0740465783da9d4",
+  "native_model_sha256": "0d84d8eb245aaa7d6d2cacaf6022f6fb8d6af6d7f4a71e962d8b6be5864dc8d9",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

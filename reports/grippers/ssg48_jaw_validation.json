@@ -30,8 +30,8 @@
   ],
   "arm_and_tcp_kinematics_unchanged": true,
   "urdf_non_jaw_definitions_unchanged": true,
-  "jaw_closing_steps": 1000,
-  "closing_coupling_error_m": 6.637398796104088e-07,
+  "jaw_closing_steps": 8000,
+  "closing_coupling_error_m": 2.6334627395430132e-08,
   "geoms_before": 27,
   "geoms_after": 27,
   "meshes": {

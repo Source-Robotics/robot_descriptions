@@ -153,10 +153,13 @@ def visual_signature(scene, *, inputs=None):
         'camera': CAMERA, 'mujoco': mujoco.__version__}, sort_keys=True).encode())
     # Hash canonical source geometry instead of compiled floating-point arrays:
     # mesh principal-axis rounding may differ across operating systems. Ignore
-    # explicit inertia/drive data, which cannot change these zero-pose visuals.
+    # explicit inertia/drive data, which cannot change these zero-pose visuals:
+    # the elements in `hidden`, and a joint's own drive data (also in a default
+    # class). Where a joint is, its axis, type, range and ref stay in the hash.
     visited = set()
     hidden = {'inertial', 'actuator', 'sensor', 'tendon', 'equality', 'contact',
               'keyframe', 'option', 'position', 'velocity', 'motor', 'general'}
+    joint_drive_data = ('armature', 'damping', 'frictionloss', 'actuatorgravcomp', 'actuatorfrcrange')
     def visit(path):
         path = path.resolve()
         if path in visited:
@@ -184,6 +187,9 @@ def visual_signature(scene, *, inputs=None):
             for child in list(parent):
                 if child.tag in hidden:
                     parent.remove(child)
+            if parent.tag == 'joint':
+                for name in joint_drive_data:
+                    parent.attrib.pop(name, None)
             if not (parent.text or '').strip():
                 parent.text = None
             parent.tail = None

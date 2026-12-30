@@ -48,8 +48,8 @@
   "dimension_source": "urdf/parol6_description/parol6_msg_tpu_glue.urdf",
   "snapshot_source": "mujoco/parol6/scene_msg_tpu_glue.xml",
   "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-  "urdf_sha256": "f6b44f8fea5b30c9cd198dd4fd7fdedbddbb66358680d2ebc81aa7bb58a3b319",
-  "native_model_sha256": "e6739036db00e0fc87144abbc0f4dc4983b3f5904b816f3d76f5606b435a75ea",
+  "urdf_sha256": "18aae4de6aa3c1e0f43531d5213ce5baab701d1c7d81b44f93f9842166123f78",
+  "native_model_sha256": "596c62b5207c9570af0328bb8674a87b8ebb8120c4cd7019a79161059dab235a",
   "wrist3_to_configured_tcp_m": [
     [
       1.0,

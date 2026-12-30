@@ -212,7 +212,9 @@ and fixed TCP transforms; the snapshot uses native MuJoCo visual meshes.
 
 Normal builds validate the committed source snapshots in
 `source/reviews/render_cache/`. They fail with a refresh instruction if geometry,
-materials or camera settings change. To refresh them on a machine with OpenGL:
+materials or camera settings change. A new mass, friction, damping, armature
+or torque limit does not count: it cannot change the picture. To refresh them
+on a machine with OpenGL:
 
 ```bash
 python tools/build_review_sheets.py --render

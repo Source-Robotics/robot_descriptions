@@ -1,16 +1,16 @@
 {
   "reference": "RCB as currently configured, not modified. User prefers its arm link mass/COM/central inertia; motor rotor inertias are uncalibrated estimates.",
   "sources": {
-    "source/dynamics/rcb_reference.json": "6699a44fb80a7ed1901416b528316d105255e732cb43784f331b71b1bb7ea973"
+    "source/dynamics/rcb_reference.json": "607f715a0147f1b1678bfcf29d32b0c553c49316bc4adba1e3fb22baec65ea53"
   },
-  "reference_capture_date": "2026-10-31",
+  "reference_capture_date": "2026-12-20",
   "upstream_source_hashes": {
-    "robots/PAR6.py": "dab53204a7f105647e09f9f080396275159846f6dde52a43f7a4128cf9654ca5",
-    "robots/PAR6.xml": "11a08b9e9e365ddd491fee740d05316b24e20869ffa44a00302f5fa8b3119b29",
+    "robots/PAR6.py": "e0ef617907822bba600378cbf1cbdbc37e6d3ac75864efc75aa8806d9c468db8",
+    "robots/PAR6.xml": "9fd55e58ac1ad2f21ade7e460dfd38a23500ac3d8cd9097a924be1333087a264",
     "utility/pinocchio_attach.py": "c38cbe11bbcbd7dd4913b48171cef7ff433ba5611d15704317be83acd63a2142",
-    "grippers/Flange.xml": "04dbd6f7a98e8bc883e4d41b935e012bc19ed98f44507a2f08c5837a8ec19ef9",
-    "grippers/MSG_small_motor_150mm_rail.xml": "d29128adaeadafcb8d130b5ef7c7f52392fe04d4c01245873ca8a5225bd1df7b",
-    "grippers/SSG48.xml": "8b3f40824ff53ccead856507c63616ab882c1b0ea221c91106151e409814b108"
+    "grippers/Flange.xml": "09d0d9fc27934056f93ae9729b37923a1118d86fbe3d3b3c1b3d264f42af38cc",
+    "grippers/MSG_small_motor_150mm_rail.xml": "f4cb8e431ea8cf26fe781ad1902f5b0f08601fac4a039b22623fd6a8c0cc127e",
+    "grippers/SSG48.xml": "92b7ae60fcf65e7dd177d90117f1bd53984477e819651bc52c5928131b792613"
   },
   "frame_convention": "All COM and central inertia tensors expressed in the corresponding RCB DH link frame. Tool includes moving fingers and fixed tool bodies; static base excluded.",
   "physical_measurements": {
@@ -70,7 +70,7 @@
   "caveats": [
     "RCB combines the end effector into one rigid link; its reference jaw opening is not recorded.",
     "Rotor/gearbox inertia is compared separately from rigid-body inertia.",
-    "User reports current RCB motor rotor inertias are incorrect; calibration is deferred. They are not measured reference values.",
+    "User reports current RCB motor rotor inertias are incorrect; calibration is deferred. They are not measured reference values. J3 has had the value of J1 and J2, the same motor, since 2026-12-20.",
     "User-reported tool masses in physical_measurements supersede the older configured tool masses; no model values are changed by this audit.",
     "No reference or simulation inertial values were changed by this audit."
   ],
@@ -677,7 +677,7 @@
       "rotor_armature_rcb_kg_m2": [
         0.0004177920000000001,
         0.0063750000000000005,
-        0.0018663945578231292,
+        0.003339863945578232,
         9.12e-05,
         9.12e-05,
         0.00015000000000000001
@@ -685,7 +685,7 @@
       "rotor_armature_mujoco_kg_m2": [
         0.000417792,
         0.006375,
-        0.00186639,
+        0.00333986,
         9.12e-05,
         9.12e-05,
         0.00015
@@ -763,8 +763,8 @@
         0.004385138426399815,
         4.9566622409853555e-05
       ],
-      "mass_matrix_max_relative_difference": 0.004151101387199748,
-      "mass_matrix_without_rotor_max_relative_difference": 0.004390264905687759,
+      "mass_matrix_max_relative_difference": 0.004134748420920703,
+      "mass_matrix_without_rotor_max_relative_difference": 0.004390264905687716,
       "rotor_reference_status": "Uncalibrated estimates; correction deferred by user"
     },
     "msg": {
@@ -1444,7 +1444,7 @@
       "rotor_armature_rcb_kg_m2": [
         0.0004177920000000001,
         0.0063750000000000005,
-        0.0018663945578231292,
+        0.003339863945578232,
         9.12e-05,
         9.12e-05,
         0.00015000000000000001
@@ -1452,7 +1452,7 @@
       "rotor_armature_mujoco_kg_m2": [
         0.000417792,
         0.006375,
-        0.00186639,
+        0.00333986,
         9.12e-05,
         9.12e-05,
         0.00015
@@ -1530,7 +1530,7 @@
         0.021667976901964814,
         0.019656278907774462
       ],
-      "mass_matrix_max_relative_difference": 0.012753874165478483,
+      "mass_matrix_max_relative_difference": 0.012727191120142487,
       "mass_matrix_without_rotor_max_relative_difference": 0.01310437961443582,
       "rotor_reference_status": "Uncalibrated estimates; correction deferred by user"
     },
@@ -2211,7 +2211,7 @@
       "rotor_armature_rcb_kg_m2": [
         0.0004177920000000001,
         0.0063750000000000005,
-        0.0018663945578231292,
+        0.003339863945578232,
         9.12e-05,
         9.12e-05,
         0.00015000000000000001
@@ -2219,7 +2219,7 @@
       "rotor_armature_mujoco_kg_m2": [
         0.000417792,
         0.006375,
-        0.00186639,
+        0.00333986,
         9.12e-05,
         9.12e-05,
         0.00015
@@ -2297,8 +2297,8 @@
         0.06453794386741801,
         0.0011015477423448599
       ],
-      "mass_matrix_max_relative_difference": 0.049224286503314764,
-      "mass_matrix_without_rotor_max_relative_difference": 0.0508948397890172,
+      "mass_matrix_max_relative_difference": 0.04906476493254725,
+      "mass_matrix_without_rotor_max_relative_difference": 0.05089483978901718,
       "rotor_reference_status": "Uncalibrated estimates; correction deferred by user"
     }
   }

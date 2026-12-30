@@ -49,8 +49,8 @@
     "dimension_source": "urdf/par6_description/par6_flange.urdf",
     "snapshot_source": "mujoco/par6/scene_flange.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "ae02ca0cda91ddd71ccf14ba6ff4366445fb1ed35984fa659515d35b9ac6ea5f",
-    "native_model_sha256": "967fa3e3aaee50da72755d69a385428a174e1a9f54892a4f4eeac55ec77462f6",
+    "urdf_sha256": "47f00f4580810be340f0a1f93e27d0b6d3f81b3fc83c749cbf0fe754191e1733",
+    "native_model_sha256": "603a20a242d82f6e3713276bc29802abc6017630bd969c4f1fb03a9941d651d9",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -219,8 +219,8 @@
     "dimension_source": "urdf/par6_description/par6_msg.urdf",
     "snapshot_source": "mujoco/par6/scene_msg.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "a35658a4f058c434d56dcd9f7b7476a70360535c42e3f3ec1576db6421c2187a",
-    "native_model_sha256": "6e7e5d2be7f5d1384a7905d976b2e59c35f16ff929f47b7fed353923d4d26ebd",
+    "urdf_sha256": "f03cf077a498b00324f45fa67e9346b2469eaa977072d6acfd1de023b7b7bf60",
+    "native_model_sha256": "eea362602db5524c9d15507318fed245829ca3a7aaefa67fb98626ace05b5714",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -389,8 +389,8 @@
     "dimension_source": "urdf/par6_description/par6_msg_tpu_glue.urdf",
     "snapshot_source": "mujoco/par6/scene_msg_tpu_glue.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "56ddfff536678bee0ac0cf9ac37a4a25e6b32538f98cf01ea71f6cd45612ba93",
-    "native_model_sha256": "e46315a94141dc74456be0875f3bad9fdb0bf956a5b8d38629a3f5b1798f8a5e",
+    "urdf_sha256": "0839a1b2eb1641549267249bdb3702d96ff5bd84007234182b4a17ddfe5c71ab",
+    "native_model_sha256": "d1ea4e36a0fa59560559ce6fff49b8eb8efe595009e4a2ccad413dec889bdd04",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -559,8 +559,8 @@
     "dimension_source": "urdf/par6_description/par6_ssg48.urdf",
     "snapshot_source": "mujoco/par6/scene_ssg48.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "02b668509cb713e315adbc4465815da5bf01bd7d5b753fc713a3e8f79b260b4e",
-    "native_model_sha256": "61984c58b8caef9b80eed4dd73eddeb6cd8b9b6badb813b361725c4fbe72bb4a",
+    "urdf_sha256": "ef9b10f69c88dd7a01bb583e6795d4e3b7f92bed6efd4dc73e5e527bbdb196d9",
+    "native_model_sha256": "a798474553a70d365fc4ac506f810845f80a712e3d14f0821c5912afc86bfadf",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -729,8 +729,8 @@
     "dimension_source": "urdf/par6_description/par6_ssg48_stock.urdf",
     "snapshot_source": "mujoco/par6/scene_ssg48_stock.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "ce27f6095ce04512af45ab0e4b97c98f26494b5a0f6bad4767c084f242ed7c4e",
-    "native_model_sha256": "11d70a463d089ce3dace6962acbea173aeda45c39a21caa9e6376c89a6768eeb",
+    "urdf_sha256": "49f3570259378920a085257f85a88632edd8276a144d7c011f9586cd4f1996b1",
+    "native_model_sha256": "2539884ec4b9d605a300cbd169883c23f74217f832a85b74eb64ed630974d5fb",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -899,8 +899,8 @@
     "dimension_source": "urdf/par6_description/par6_pneumatic.urdf",
     "snapshot_source": "mujoco/par6/scene_pneumatic.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "6a243911762b6af8201dc1c67a165a372d354991dc9770fed025b767d8350099",
-    "native_model_sha256": "8e2fab595879d6f313c2c3c7d0bf5c7b692af0fc46bf697ea73ab7cf6821071c",
+    "urdf_sha256": "7f2f33dd623fd2795cbc922da3f9858bd3b39caaa2e82a7732dff546e5ab7a80",
+    "native_model_sha256": "ea0967d741f745fc037838172e7f91f65c61c473274ed4f3c3453ca83c8d4bb6",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1069,8 +1069,8 @@
     "dimension_source": "urdf/parol6_description/parol6_flange.urdf",
     "snapshot_source": "mujoco/parol6/scene_flange.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "755c97ebfda4d03b102feb6d38eae7eaf2645a80c319102ba97e01e7d68171d3",
-    "native_model_sha256": "3bead7342c2b66994755770ab177c82bec6723c931dfcd5b1f3a58629941972f",
+    "urdf_sha256": "3ce639ee6c3a5635f123379f491581439735b20a977f6bfab0740465783da9d4",
+    "native_model_sha256": "0d84d8eb245aaa7d6d2cacaf6022f6fb8d6af6d7f4a71e962d8b6be5864dc8d9",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1239,8 +1239,8 @@
     "dimension_source": "urdf/parol6_description/parol6_msg.urdf",
     "snapshot_source": "mujoco/parol6/scene_msg.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "d10031764966ce84ac4255835e5f33d65fd73ca54ec563e6ceecb4916a76dfa5",
-    "native_model_sha256": "9866fe0ce103dc1d34a2b1921e736aa2b81dd0ac13e7097c881b6d98ec83e619",
+    "urdf_sha256": "1a9e1ae21b928ea3328484f1c4e30b3882e138feea85a907976eecfa45b60b84",
+    "native_model_sha256": "4cf8ee13b1751c2b066bccb5c0136e969ffbc2d959222cab29d4a27baef44f51",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1409,8 +1409,8 @@
     "dimension_source": "urdf/parol6_description/parol6_msg_tpu_glue.urdf",
     "snapshot_source": "mujoco/parol6/scene_msg_tpu_glue.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "f6b44f8fea5b30c9cd198dd4fd7fdedbddbb66358680d2ebc81aa7bb58a3b319",
-    "native_model_sha256": "e6739036db00e0fc87144abbc0f4dc4983b3f5904b816f3d76f5606b435a75ea",
+    "urdf_sha256": "18aae4de6aa3c1e0f43531d5213ce5baab701d1c7d81b44f93f9842166123f78",
+    "native_model_sha256": "596c62b5207c9570af0328bb8674a87b8ebb8120c4cd7019a79161059dab235a",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1579,8 +1579,8 @@
     "dimension_source": "urdf/parol6_description/parol6_ssg48.urdf",
     "snapshot_source": "mujoco/parol6/scene_ssg48.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "13124616abf929501b75794b24e35cf5dfd6f2639520d5144cf67a175b0d352f",
-    "native_model_sha256": "511071f98ca9e24ed071006c3d7ae9be65a90f247ecdc1cda7065a0b573a2abb",
+    "urdf_sha256": "4fe162aca79cac6a0b0e27c9610a11484d8497f32a983e257ef1cdec7513322d",
+    "native_model_sha256": "35bd010a15498cdf90bd18a9216ac51d56db638cd2f44ea00bf71ec190567fd0",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1749,8 +1749,8 @@
     "dimension_source": "urdf/parol6_description/parol6_ssg48_stock.urdf",
     "snapshot_source": "mujoco/parol6/scene_ssg48_stock.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "ac111e753a47db87052b171f7f8eecddb64299f5134f1b539f27f25a99a2f457",
-    "native_model_sha256": "22b63bb066f1fc7b39f5699187397b81d9c6be2e0e0f50bbe75c9b8775f78e92",
+    "urdf_sha256": "4e8567e8c2dff040d987ca675d20489a1e376d7f2d42bb15c595d99c80234830",
+    "native_model_sha256": "01afae3e72527bbd55711498b42632525d6c695522adca71aa454009c22a4c42",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,
@@ -1919,8 +1919,8 @@
     "dimension_source": "urdf/parol6_description/parol6_pneumatic.urdf",
     "snapshot_source": "mujoco/parol6/scene_pneumatic.xml",
     "source_hash_encoding": "SHA-256 of source text bytes with CRLF normalized to LF",
-    "urdf_sha256": "87055e334c8c8f7ec72909bd1c17f1c57f61ed1b3ab7452ab801e42119314d86",
-    "native_model_sha256": "74bc9ada977795a46ccd000705ca75b66cd48386347da2c95e99bf6a959a8b2d",
+    "urdf_sha256": "a2d20575edf6b0a3d1469a02a51aca6411c8b04f10925c54f3d8a7d3f61112c5",
+    "native_model_sha256": "9c3601612e51acf91b4ac9f1ab52652b4d2222be71a8514e12aaf10705c6175e",
     "wrist3_to_configured_tcp_m": [
       [
         1.0,

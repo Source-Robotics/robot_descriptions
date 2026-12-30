@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "captured_date": "2026-12-17",
+  "captured_date": "2026-12-24",
   "upstream": "RCB-Runtime",
   "upstream_files_sha256": {
-    "robots/PAR6.xml": "c51183d31304a8581e42330e282c6e9656eae2d9d390580ee1c8976e566fc988",
-    "robots/PAR6_actuators.json": "8cb6b997fab2b3a4b599420c636c5446196e6274f218ded18f6c42469b6ff86e"
+    "robots/PAR6.xml": "a9582621bf7b698da51cdfa442a98536bcd12e2f846da1e52c38415e9e660223",
+    "robots/PAR6_actuators.json": "9bb3478f97c64b2f83bad1200b19b3839f107e2be8123c574b045c21179de579"
   },
   "applies_to": [
     "par6",
@@ -100,7 +100,7 @@
     "armature_kg_m2": [
       0.000417792,
       0.006375,
-      0.00186639,
+      0.00333986,
       9.12e-05,
       9.12e-05,
       0.00015
@@ -110,7 +110,7 @@
       0.618,
       0.442,
       0.01,
-      0.041,
+      0.009,
       0.04
     ],
     "frictionloss_nm": [
@@ -118,8 +118,26 @@
       0.547,
       0.591,
       0.12,
-      0.104,
+      0.12,
       0.081
+    ]
+  },
+  "pd_actuator": {
+    "kp_nm_per_rad": [
+      11.9869,
+      80.0015,
+      60.105,
+      4.9982,
+      4.9982,
+      5.0124
+    ],
+    "kv_nm_s_per_rad": [
+      2.93079,
+      6.94624,
+      3.11475,
+      0.294804,
+      0.317251,
+      0.149624
     ]
   },
   "named_poses_rad": {

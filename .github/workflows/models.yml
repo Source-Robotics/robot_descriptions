@@ -35,6 +35,11 @@ jobs:
         run: python -m pip install -r requirements-build.lock.txt
       - name: Portable reference regression tests
         run: python -I -m pytest tests -q -p no:cacheprovider
+      - name: Arm models on a newer MuJoCo
+        run: |
+          python -m venv "$RUNNER_TEMP/mujoco_4_1"
+          "$RUNNER_TEMP/mujoco_4_1/bin/python" -m pip install mujoco==4.1.0 pytest==8.3.5
+          "$RUNNER_TEMP/mujoco_4_1/bin/python" -I -m pytest tests/test_arm_limits.py -q -p no:cacheprovider
       - name: Full independent build and validation
         run: python -I tools/build.py
       - name: Save portability diagnostics on failure

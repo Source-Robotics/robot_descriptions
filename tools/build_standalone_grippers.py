@@ -44,10 +44,13 @@ def native_model(family, profile, destination):
     package = ROOT / 'mujoco/par6'
     source = ET.parse(package / f'par6_{profile}.xml').getroot()
     flange = copy.deepcopy(source.find('.//body[@name="flange"]'))
+    for body in flange.iter('body'):  # carrying the tool's weight is the arm's part, not the gripper's
+        body.attrib.pop('gravcomp', None)
     flange.set('pos', '0 0 0')
     result = ET.Element('mujoco', model=f'{GRIPPERS[family]["label"]} standalone gripper')
     ET.SubElement(result, 'compiler', angle='radian', autolimits='true')
     result.append(copy.deepcopy(source.find('option')))
+    result.find('option').attrib.pop('timestep', None)  # the short steps are for the arm's J6, not for a gripper
     defaults = ET.SubElement(result, 'default')
     classes = {x.get('class') for x in flange.iter() if x.get('class')}
     for entry in source.find('default'):

@@ -1,10 +1,10 @@
 # RCB / MuJoCo / URDF mass-property comparison
 
 RCB arm link mass, COM and central inertia are the user-preferred reference. This report changes no dynamics data.
-Motor rotor inertias in RCB and simulation are uncalibrated estimates; the user has deferred correcting them.
+Motor rotor inertias in RCB and simulation are uncalibrated estimates; the user has deferred calibrating them. J3 has had the value of J1 and J2, the same motor, since 2026-12-20.
 COM and inertia are transformed into matching DH frames before comparison.
 
-Reference: the versioned `source/dynamics/rcb_reference.json` snapshot captured 2026-10-31. Builds do not import a local runtime or motion application.
+Reference: the versioned `source/dynamics/rcb_reference.json` snapshot captured 2026-12-20. Builds do not import a local runtime or motion application.
 Upstream arm data originates in `robots/PAR6.py`, tool data in `grippers/*.xml`. Joint limits come from `source/dynamics/arm_limits_and_poses.json`. Source hashes are recorded in the snapshot. Refresh only with `tools/import_rcb_reference.py --rcb-root PATH --date YYYY-MM-DD`.
 The live dynamics builder is `utility/pinocchio_attach.py::build_pinocchio_dynamics`; it consumes those RTB link mass/COM/inertia values and reflected rotor inertia. A separate kinematic helper uses placeholder inertias and is not the measured dynamics reference.
 

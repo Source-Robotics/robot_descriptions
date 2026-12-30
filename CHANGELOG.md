@@ -1,5 +1,28 @@
 # Changelog - Source Robotics robot descriptions
 
+## Unreleased
+
+- **The MuJoCo arms now carry their own weight**, as the robot does: `gravcomp="1"` on every moving body, inside the joint's torque
+  limit. The joints no longer sag without a payload. A simulation that adds a gravity torque itself must stop doing so, or
+  the arm carries its weight twice; `model.body_gravcomp[:] = 0` gives the arm from before.
+- New: PAR6 in PD control, `mujoco/par6/pd/`: the same six arms with the stiffness and damping the robot uses there, in the units
+  of `robot.set_joint_stiffness()`.
+- The PAR6 and PAROL6 URDF files now have each arm joint's damping and friction (`<dynamics>`), the values the MuJoCo models have.
+- Fixed: with contacts on, J3 stopped at about 137° of its 196° in every PAR6 and PAROL6 MuJoCo model. The simplified shapes of the
+  upper arm and wrist 1 touched; the real parts stay at least 8 mm apart. That pair no longer collides.
+- Fixed: on MuJoCo 3.5 and newer, J6 could shake for ever after a jump of its target. **The PAR6 and PAROL6 arm files now step at
+  0.25 ms** instead of 2 ms; the ones in `pd/` and `bench/` and the standalone grippers keep 2 ms. A simulation that counts steps needs
+  eight where it had one: `round(seconds / model.opt.timestep)` is right for both. An arm added to a scene of your own takes that
+  scene's step, so set it there.
+- J3's armature is 0.00334 kg·m² instead of 0.00187: J3 has the same motor as J1 and J2. That is about 3 % of what J3 moves.
+- J5's friction is 0.120 Nm and its damping 0.009 Nm·s/rad instead of 0.104 and 0.041, in every PAR6 and PAROL6 model (MuJoCo
+  `frictionloss` and `damping`, URDF `<dynamics>`). The old damping came from slow slides and gave more than twice the real
+  friction at J5's top speed. The new values come from moves up to 169°/s on three arms; one arm confirms them up to 346°/s.
+- [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md) says what to send to the MuJoCo actuators so that the arm
+  follows as the real one, and how to use the same PD gains on the robot. It also says how far the `pd/` files are from a real arm
+  in PD control: 0.04° to 0.48° RMS on five joints and 1.2° on J5, whose friction on that arm was about twice the files'.
+- Shapes, masses, limits, position gains, the standalone grippers and RAFT are unchanged.
+
 ## 3.1.0 - 2026-12-19
 
 - New: every URDF and MuJoCo model as one Python package, `pip install source-robotics-descriptions`. It holds the

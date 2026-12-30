@@ -114,7 +114,7 @@ def audit():
             'physical_measurements':measurements,
             'caveats':['RCB combines the end effector into one rigid link; its reference jaw opening is not recorded.',
                        'Rotor/gearbox inertia is compared separately from rigid-body inertia.',
-                       'User reports current RCB motor rotor inertias are incorrect; calibration is deferred. They are not measured reference values.',
+                       'User reports current RCB motor rotor inertias are incorrect; calibration is deferred. They are not measured reference values. J3 has had the value of J1 and J2, the same motor, since 2026-12-20.',
                        'User-reported tool masses in physical_measurements supersede the older configured tool masses; no model values are changed by this audit.',
                        'No reference or simulation inertial values were changed by this audit.'],
             'variants':{}}
@@ -182,7 +182,7 @@ def audit():
     (output/'rcb_model_comparison.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     lines=['# RCB / MuJoCo / URDF mass-property comparison','',
            'RCB arm link mass, COM and central inertia are the user-preferred reference. This report changes no dynamics data.',
-           'Motor rotor inertias in RCB and simulation are uncalibrated estimates; the user has deferred correcting them.',
+           'Motor rotor inertias in RCB and simulation are uncalibrated estimates; the user has deferred calibrating them. J3 has had the value of J1 and J2, the same motor, since 2026-12-20.',
            'COM and inertia are transformed into matching DH frames before comparison.','',
            f'Reference: the versioned `source/dynamics/rcb_reference.json` snapshot captured {REFERENCE["captured_date"]}. Builds do not import a local runtime or motion application.',
            'Upstream arm data originates in `robots/PAR6.py`, tool data in `grippers/*.xml`. Joint limits come from `source/dynamics/arm_limits_and_poses.json`. Source hashes are recorded in the snapshot. Refresh only with `tools/import_rcb_reference.py --rcb-root PATH --date YYYY-MM-DD`.',

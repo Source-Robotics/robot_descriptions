@@ -8,7 +8,7 @@ position tracking, not evidence that the real arm has a position PID loop.
 
 ## Current finite simulation settings
 
-Both robots use PAR6's drive values, one set per joint (integrator `implicitfast`):
+Both robots use PAR6's drive values, one set per joint (integrator `implicitfast`, time step 0.25 ms):
 
 | Joint | Kp, Nm/rad | Kv, Nms/rad | Damping, Nms/rad | Friction loss, Nm | Torque limit, Nm |
 | --- | --- | --- | --- | --- | --- |
@@ -16,12 +16,14 @@ Both robots use PAR6's drive values, one set per joint (integrator `implicitfast
 | `shoulder_joint` | 2299.44 | 8.62292 | 0.618 | 0.547 | 20.5759 |
 | `elbow_joint` | 1082.25 | 4.8668 | 0.442 | 0.591 | 14.44 |
 | `wrist_1_joint` | 35.1483 | 0.299293 | 0.01 | 0.12 | 1.7934 |
-| `wrist_2_joint` | 16.8353 | 0.374117 | 0.041 | 0.104 | 1.7934 |
+| `wrist_2_joint` | 16.8353 | 0.374117 | 0.009 | 0.12 | 1.7934 |
 | `wrist_3_joint` | 194.978 | 0.897743 | 0.04 | 0.081 | 1.7214 |
 
 The gains and torque limits follow PAR6's drive settings and the friction was
 measured on PAR6 arms. They are not measured PAROL6 motor specifications.
-A position actuator has no integral term: a loaded joint sags by load / Kp.
+The arm carries its own weight (`gravcomp`), as the robot's software does for PAR6.
+A position actuator has no integral term: a joint sags under a payload by load / Kp.
+What to send to the actuators, and PAR6's gains in PD control: LIMITS_AND_POSES.md.
 Gripper actuators keep their separate existing settings.
 No gains were increased solely because PAROL6 uses open-loop hardware.
 For PAROL6 the user selected finite position control with torque limits as
@@ -48,8 +50,8 @@ separate from the frame convention and package actuation described here.
 
 ## URDF
 
-Standard URDF describes joint structure, inertias, limits and optional passive
-damping/friction. Position PID gains belong in the selected simulator/controller
+Standard URDF describes joint structure, inertias, limits and passive damping and
+friction, which the arm's joints have. Position PID gains belong in the selected simulator/controller
 configuration, for example a ROS controller YAML file. A position-command
 interface may prescribe positions directly, or a simulator adapter may implement
 a finite servo. Therefore a URDF alone cannot promise a particular stiffness.
