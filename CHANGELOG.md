@@ -19,7 +19,8 @@
   `frictionloss` and `damping`, URDF `<dynamics>`). The old damping came from slow slides and gave more than twice the real
   friction at J5's top speed. The new values come from moves up to 169°/s on three arms; one arm confirms them up to 346°/s.
 - [Joint limits, speeds, torques and named poses](docs/LIMITS_AND_POSES.md) says what to send to the MuJoCo actuators so that the arm
-  follows as the real one, and how to use the same PD gains on the robot.
+  follows as the real one, and how to use the same PD gains on the robot. It also says how far the `pd/` files are from a real arm
+  in PD control: 0.04° to 0.48° RMS on five joints and 1.2° on J5, whose friction on that arm was about twice the files'.
 - Shapes, masses, limits, position gains, the standalone grippers and RAFT are unchanged.
 
 ## 3.1.0 - 2026-12-19

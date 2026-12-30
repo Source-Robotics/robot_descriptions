@@ -179,8 +179,24 @@ For training:
 - With the speed in the command, J1 brakes late when a move ends within a few degrees of its limit, because MuJoCo cuts the
   command off there. `model.actuator_ctrllimited[:6] = 0` removes that; then limit your targets yourself.
 
-With the same gains and the same targets, these models stay within 0.02° RMS of an exact simulation of PAR6's drives (recorded
-moves, 2 ms steps). They have not been compared with a real arm in PD control yet. PAROL6's motors have no PD control, so its package has no `pd/` folder.
+Compared with recordings of a real PAR6 in PD control (one arm with the MSG gripper, no payload, 192 joint moves around standby at
+10 to 100 % speed), the joints of `pd/par6_msg.xml` are off by this much, RMS. The model got the target position and speed as
+above, and on `data.qfrc_applied` the friction and acceleration torques the robot added in those moves.
+
+| Friction in the file | J1 | J2 | J3 | J4 | J5 | J6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| The package's | 0.23° | 0.04° | 0.15° | 0.48° | 1.22° | 0.30° |
+| That arm's own | 0.21° | 0.04° | 0.13° | 0.46° | 0.62° | 0.20° |
+
+- For scale: the real joints were 0.29°, 0.09°, 0.16°, 0.51°, 1.35° and 0.28° from their own targets, the simulated ones 0.11°,
+  0.06°, 0.07°, 0.13°, 0.34° and 0.08°. The model follows its target more closely than a real arm does.
+- PD control has no integral. A joint is off by the torque nobody supplied, divided by its stiffness: on J4 to J6, 0.01 Nm is 0.1°.
+  So friction that differs from these files' shows at once. That arm's J5 took 0.23 Nm where the files have 0.12 Nm. With the
+  friction measured on that arm in the same recordings (the second row), J5's gap halves.
+- J4's gap has a steady part of 0.33°, about 0.03 Nm, that friction does not explain.
+
+With the same gains, targets and torques, these models stay within 0.02° RMS on J1 to J3 and 0.07° on J4 to J6 of an exact
+simulation of PAR6's drives (the same moves, 2 ms steps). PAROL6's motors have no PD control, so its package has no `pd/` folder.
 
 ## For maintainers
 

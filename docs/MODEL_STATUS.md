@@ -20,7 +20,7 @@ and are the same on PAR6 and PAROL6: [limits and poses](LIMITS_AND_POSES.md).
 | PAROL6's torque, friction and drive gains | Not measured. PAROL6 uses PAR6's values, because the arms are mechanically the same. |
 | Gripper speed and effort limits in URDF | Still zero placeholders on the electric grippers. |
 | Motor rotor inertia | The robot's own estimate, not measured. |
-| PAR6 in PD control (`mujoco/par6/pd/`) | Agrees with an exact simulation of the drives. Not compared with a real arm yet. |
+| PAR6 in PD control (`mujoco/par6/pd/`) | Compared with one real arm around standby, without a payload: [limits and poses](LIMITS_AND_POSES.md#pd-control). Not compared at other poses, with a payload or with a second arm. |
 | Tool COM and inertia | Measured total/moving masses do not yet supply verified CAD mass distributions for every tool/jaw option. |
 | Jaw gripping points | Confirm a contact/grasp target for each jaw option; existing operational TCPs are retained for compatibility. |
 | Pneumatic gripper | Its 195 g total and actuation data remain estimates. |
