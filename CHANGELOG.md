@@ -1,6 +1,6 @@
 # Changelog - Source Robotics robot descriptions
 
-## Unreleased
+## 4.0.0 - 2026-12-31
 
 - **The MuJoCo arms now carry their own weight**, as the robot does: `gravcomp="1"` on every moving body, inside the joint's torque
   limit. The joints no longer sag without a payload. A simulation that adds a gravity torque itself must stop doing so, or

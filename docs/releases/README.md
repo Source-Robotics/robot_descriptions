@@ -2,6 +2,7 @@
 
 [Changelog](../../CHANGELOG.md) · [Publishing instructions](../maintenance/RELEASING.md)
 
+- [v4.0.0](v4.0.0.md)
 - [v3.1.0](v3.1.0.md)
 - [v3.0.0](v3.0.0.md)
 - [v2.19.1](v2.19.1.md)
