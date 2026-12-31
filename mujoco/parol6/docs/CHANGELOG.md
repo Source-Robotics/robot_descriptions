@@ -1,5 +1,11 @@
 # PAROL6 description changelog
 
+## 4.0.0 - 2026-12-31
+
+- The MuJoCo arm carries its own weight (`gravcomp`), and the arm files step at 0.25 ms instead of 2 ms.
+- Fixed: with contacts on, J3 stopped at about 137 of its 196 degrees.
+- J3's armature and J5's friction and damping have PAR6's new values; the URDF arm joints have `<dynamics>`.
+
 ## 3.0.0 - 2026-12-17
 
 - PAR6's joint limits, speeds, torques, drive values and named poses replace those of the original export.
